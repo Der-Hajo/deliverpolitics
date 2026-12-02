@@ -2,6 +2,17 @@
 
 Hier steht jede Änderung an der veröffentlichten Website mit Datum und einem Satz. Neueste Einträge zuerst. Inhaltliche und methodische Änderungen stehen zusätzlich im Abschnitt „Korrekturen“ der Seite „So messen wir“ bzw. im monatlichen Update.
 
+## 2026-12-02
+
+- Monatsupdate November 2026 (Stand 30.11.2026), festgestellt: SPD 37,9 % (66 von 174 Zusagen, vorher 37,4 %), CDU/CSU 30,1 % (101 von 335, vorher 29,9 %), Kernversprechen CDU/CSU 35,1 %, SPD 0 %; Baden-Württemberg: Grüne 13,6 % (30 von 221), CDU 10,5 % (27 von 256), beide unverändert.
+- Neu erfüllt: SPD-14 T6 und CDU-10 T7 (wirksam ab 01.11.2026). Neu „beschlossen, Verkündung ausstehend“: Frühstart-Rente (CDU-07 T13), Notfallreform (CDU-19 T11), Cybersicherheitsgesetz (CDU-09 T20), jeweils Bundesrat 20.11.2026. Baden-Württemberg: neue Mietpreisbremse (BW-GRU-4.2 T1) beschlossen, gilt ab 01.01.2027. Weitere Rechtsakt-Angaben aktualisiert (u. a. DIdG, Netzentgelt-Zuschuss, Omnibus IV und V).
+- Spotlights getrennt je Parlament (neue Regel E35 Nr. 6): Spotlight November für den Bund („Zwei Zusagen im November wirksam“) und erstmals für Baden-Württemberg („Ab 1. Januar: neue Mietpreisbremse“). Das Archiv zeigt alle Spotlights mit Parlament; die Länderkarte auf der Startseite verlinkt das Spotlight des Landes.
+- Bei beschlossenen, noch nicht verkündeten Zusagen steht jetzt der Verfahrensschritt mit Datum (neue Spalte `verfahrensstand` in `teilzusagen.csv`).
+- Neues Erscheinungsbild: Der Bund erscheint in Nachtblau, hell mit Rahmen, statt Schwarz. „So messen wir“, „Projekt“, „Daten“ und das Spotlight-Archiv haben ein Kopfband mit Reitern zu den Abschnitten und weiße Karten; „So messen wir“ beginnt mit einer Kurzfassung in drei Schritten und den vier Status. Texte unverändert.
+- Suchmaschinen: Beschreibung der Startseite und strukturierte Daten nennen auch Baden-Württemberg.
+- Handy: Lange Statusangaben brechen um, statt die Seite zu verbreitern.
+- Weitere Programme in `tools/`: `data_build.py` (Monatsreihen), `qa_static.py` und `qa_dyn.js` (Prüfung), `make_icons.py` (Symbole).
+
 ## 2026-11-15
 
 - Neues Erscheinungsbild, Etappe 2: Jede Partei hat eine eigene Seite „alle Zusagen“ mit zugeklappten Kapiteln (Balken und „x von y“), Filter nach Status (erfüllt, beschlossen, gebrochen oder Frist verfehlt, offen), „Alle aufklappen“ und Link zum Vorhaben je Kapitel.

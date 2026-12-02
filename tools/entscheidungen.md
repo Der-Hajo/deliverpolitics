@@ -383,6 +383,7 @@ Enthält ein Satz neben einem Ziel eine Handlungszusage, zählt diese.
 3. *Beschreiben, nicht bewerten:* Überschrift und Text geben das Spotlight wieder („Frist verfehlt“), nicht ein Urteil („Wortbruch“).
 4. *Gleiche Datengrundlage:* Ein Spotlight verwendet nur Werte und Bewertungen aus dem Index zum genannten Stand; er ändert keine Bewertung.
 5. *Gestaltung:* im Design der Website, ohne Parteilogos und Parteifarben.
+6. *Je Parlament getrennt* (ergänzt 02.12.2026): Bund und jedes Land haben eigene Spotlights. Ein Spotlight zeigt nur Zusagen und Werte eines Parlaments; die Ausgewogenheit (Nr. 2) gilt je Parlament.
 
 **Begründung:** Spotlights machen den Index verständlich und teilbar. Weil jede Auswahl Gewicht erzeugt, ist sie an feste Anlässe gebunden und öffentlich nachprüfbar (Leitplanke: keine neuen Ermessensspielräume).
 
