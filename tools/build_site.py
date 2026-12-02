@@ -326,7 +326,7 @@ footer.foot a{color:var(--acc)}
 .prow .pb{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:12px}
 .pbz{display:flex;flex-direction:column;gap:5px}
 .pbl{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mut)}.pbl>span:last-child{white-space:nowrap}
-.stk{display:flex;height:18px;background:var(--soft)}.stk span{display:block}.stk .br{margin-left:auto}.stk.h8{height:8px}.stk.h10{height:10px}.stk.h20{height:20px}
+.stk{display:flex;height:18px;background:var(--soft)}.stk>span{display:block}.stk>.br{margin-left:auto}.stk.h8{height:8px}.stk.h10{height:10px}.stk.h20{height:20px}
 .stk .ok,.vb .ok,.tb .ok,.leg i.ok,.kach i.ok{background:var(--ok)}.stk .be,.vb .be,.leg i.be,.kach i.be{background:var(--be)}.stk .br,.vb .br,.leg i.br,.kach i.br{background:var(--br)}
 .prow .pp{font-family:Georgia,serif;font-size:52px;line-height:1;flex:0 0 120px;text-align:right}
 .prow .ps{display:flex;flex-direction:column;gap:4px;align-items:flex-end;font-size:13px;color:var(--ink2)}
@@ -428,6 +428,8 @@ a.vrow:hover{background:#FAFBFB;color:var(--ink)}a.vrow:hover>span:first-child{t
 .pc2 .pz.kl{font-size:68px;white-space:nowrap}
 .kach div{border:1px solid var(--line);padding:10px 12px;display:flex;flex-direction:column;gap:4px}
 .stk.h12{height:12px}
+.stk.mo{overflow:visible}.stk.mo .gseg{min-width:3px}.stk.mo .gseg.of{background:transparent;box-shadow:none}.stk.mo .gseg.br{margin-left:auto}
+.prow{position:relative}.prow a.pn{color:var(--ink);text-decoration:none}.prow a.pn::after{content:"";position:absolute;inset:0;z-index:1}.prow .stk.mo{position:relative;z-index:2}.stk.mo:hover,.stk.mo:focus-within{position:relative;z-index:40}
 .note2{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--ink2);max-width:800px}.note2.ende{margin:16px 0 0}
 .knopf.hell{background:#fff;color:var(--ink);border:1px solid var(--ink)}.knopf.hell:hover{background:var(--soft);color:var(--ink)}
 .anker{position:absolute;top:0;left:0}.abs[id],.anker{scroll-margin-top:8px}
@@ -994,11 +996,24 @@ def lauf(MONTH, OUT, EXTERN):
     def delta(q):
         d = stat[q]["kpi"] - stat[q]["start"]
         return f"{'+' if d >= 0 else '−'}{pct(abs(d))} Punkte seit Wahltag"
-    def stk(c, n, kl=""):
+    def stk(c, n, kl="", tl=None, rel=""):
         """Gestapelter Balken: erfüllt und beschlossen links, gebrochen oder Frist verfehlt am rechten Rand (Entscheidung 15.11.2026), dazwischen offen.
         Gilt für alle Balken, die auf 100 % der Zusagen gerechnet sind (Parteien, Kernversprechen, Kapitel)."""
-        seg = "".join(f'<span class="{cl}" style="width:{100 * c[cl] / n:.2f}%"></span>' for cl in ("ok", "be", "br") if c[cl])
-        return f'<span class="stk{" " + kl if kl else ""}" aria-hidden="true">{seg}</span>'
+        if tl is None:
+            seg = "".join(f'<span class="{cl}" style="width:{100 * c[cl] / n:.2f}%"></span>' for cl in ("ok", "be", "br") if c[cl])
+            return f'<span class="stk{" " + kl if kl else ""}" aria-hidden="true">{seg}</span>'
+        # mit Liste (Nr. 34): Mouseover, Antippen oder Tab-Fokus zeigt die Zusagen des Abschnitts als Links
+        rows = zrows(tl); n = len(rows); segs, pos, zus = [], 0, []
+        for cl, lab in GRUPPEN_B:
+            g = [r for r in rows if r[3] == cl]
+            if not g: continue
+            mitte = (pos + len(g) / 2) / n; pos += len(g); zus.append(f"{len(g)} {lab}")
+            li = "".join(f'<span class="gli"><a href="{zlink_tz(tid, rel)}">{e(gross(txt))}</a>' + (f' <span class="gst">· {e(st)}</span>' if cl else "") + "</span>" for tid, txt, st, _ in g)
+            segs.append(f'<span class="gseg {cl or "of"}{" r" if mitte > 0.5 else ""}" style="width:{100 * len(g) / n:.2f}%" tabindex="0" aria-label="{len(g)} {lab}: Liste anzeigen">'
+                        f'<span class="gpop"><span class="gin"><b>{len(g)} {lab}</b>{li}</span></span></span>')
+        return f'<span class="stk mo{" " + kl if kl else ""}" role="group" aria-label="{e(", ".join(zus))}">{"".join(segs)}</span>'
+    def ktl(q):
+        return [TZM[k["tz_id"]] for k in KS[q]["rows"]]
     def spark(q):
         r = REIHE[q]; n = len(r)
         pts = " ".join(f"{(k * 150 / (n - 1) if n > 1 else 75):.1f},{46 - v / YMAX * 42:.1f}" for k, v in enumerate(r))
@@ -1009,10 +1024,10 @@ def lauf(MONTH, OUT, EXTERN):
         cfg, s, c = IDX[q], stat[q], stat[q]["c"]
         det = f"{c['be']} beschlossen · {c['br']} gebrochen" if c["be"] + c["br"] else "erfüllt"
         kern = (f'<span class="pbz"><span class="pbl"><span>Kernversprechen · von der Partei selbst herausgestellt</span><span>{KS[q]["k"]} von {KS[q]["n"]}</span></span>'
-                f'{stk(KS[q]["c"], KS[q]["n"], "h8") if KS[q]["n"] else ""}</span>') if KERN else ""
-        return (f'<a class="prow" href="{pre}{cfg["slug"]}.html"><span class="pn">{e(cfg["name"])}</span>'
-                f'<span class="pb"><span class="pbz"><span class="pbl"><span>Gesamtprogramm · {det}</span><span>{s["k"]} von {s["n"]}</span></span>{stk(c, s["n"])}</span>{kern}</span>'
-                f'<span class="pp">{s["rund"]} %</span><span class="ps">{spark(q)}<span>{delta(q)}</span></span></a>')
+                f'{stk(KS[q]["c"], KS[q]["n"], "h8", ktl(q), pre) if KS[q]["n"] else ""}</span>') if KERN else ""
+        return (f'<div class="prow"><a class="pn" href="{pre}{cfg["slug"]}.html">{e(cfg["name"])}</a>'
+                f'<span class="pb"><span class="pbz"><span class="pbl"><span>Gesamtprogramm · {det}</span><span>{s["k"]} von {s["n"]}</span></span>{stk(c, s["n"], "", s["tl"], pre)}</span>{kern}</span>'
+                f'<span class="pp">{s["rund"]} %</span><span class="ps">{spark(q)}<span>{delta(q)}</span></span></div>')
     HAT_BE = any(stat[q]["c"]["be"] for q in IDX); HAT_BR = any(stat[q]["c"]["br"] for q in IDX)
     def legende(kurve=True, offen="of"):
         return ('<div class="leg"><span><i class="ok"></i>erfüllt</span>' + ('<span><i class="be"></i>beschlossen</span>' if HAT_BE else "")
@@ -1079,7 +1094,7 @@ def lauf(MONTH, OUT, EXTERN):
                        f'<span class="zt">{e(gross(t["text_de"]))}{marken(t)}</span><span class="zs"><i></i>{e(gross(st_))}</span></a>')
             kaps.append(f'<div class="kap {" ".join("hat-" + k for k in ("ok", "be", "br", "of") if cc[k])}" id="{slug}"><input type="checkbox" id="k-{slug}" class="sr">'
                         f'<div class="kk"><label for="k-{slug}" class="klab"><span class="kz" aria-hidden="true"></span><span class="kid">{e(iid)}</span><span class="kt">{e(it["title_de"])}</span><span class="vh"> – Zusagen ein- oder ausblenden</span></label>'
-                        f'<span class="kb">{stk(cc, len(tl), "h12")}<span class="kv">{cc["ok"]} von {len(tl)}</span></span>'
+                        f'<span class="kb">{stk(cc, len(tl), "h12", tl)}<span class="kv">{cc["ok"]} von {len(tl)}</span></span>'
                         f'<a class="kzv" href="vorhaben/{slug}.html" aria-label="Zum Vorhaben {e(iid)}">Zum Vorhaben →</a></div><div class="zl">{zl}</div></div>')
             # --- Vorhaben-Seite: Prüfmaßstab und Beleg bei jeder Zusage sofort sichtbar
             nb = sum(1 for t in tl if t["typ_zusage"] == "Bestand"); nk = sum(1 for t in tl if t["tz_id"] in KERNSET)
@@ -1110,7 +1125,7 @@ def lauf(MONTH, OUT, EXTERN):
 <a class="mehr" href="../{cfg['pdf']}">Kapitel im {PWORT[p]} {e(PGEN[p])} nachlesen (PDF, {e(it['fundstelle'])}) →</a></div>
 <article class="pcard"><div class="pc1"><span class="lab">Erfüllt in diesem Vorhaben</span><span>Stand {STD}</span></div>
 <div class="pc2"><span class="pz kl">{cc['ok']} von {len(tl)}</span><span class="pv">Zusage{"" if len(tl) == 1 else "n"} erfüllt</span></div>
-{stk(cc, len(tl), "h20")}<div class="kach">{kach}</div>{verl}</article>
+{stk(cc, len(tl), "h20", tl, "../")}<div class="kach">{kach}</div>{verl}</article>
 </section>
 <section class="abs"><div class="spalte" style="gap:6px"><h2 class="h34">Zusage für Zusage</h2><span class="sub15">Zu jeder Zusage: der vorab festgelegte Prüfmaßstab und der Rechtsakt, an dem sie gemessen wurde.</span></div>
 {LEG4.replace('class="leg"', 'class="leg frei"')}
@@ -1126,7 +1141,7 @@ def lauf(MONTH, OUT, EXTERN):
                  + "".join((f'<a class="chip c-{cl}" href="#{ank}"><i class="{cl}"></i>{lab}<span>{nz[cl]}</span></a>' if nz[cl] else
                             f'<span class="chip leer"><i class="{cl}"></i>{lab}<span>0</span></span>') for cl, ank, lab in FILTER))
         kern = (f'<div class="pkern"><span class="pbl"><span><strong><a href="kernversprechen.html#{cfg["slug"]}">Kernversprechen</a></strong> · von der Partei selbst herausgestellt</span><span>{KS[p]["k"]} von {KS[p]["n"]} erfüllt</span></span>'
-                f'{stk(KS[p]["c"], KS[p]["n"], "h10") if KS[p]["n"] else ""}</div>') if KERN else ""
+                f'{stk(KS[p]["c"], KS[p]["n"], "h10", ktl(p)) if KS[p]["n"] else ""}</div>') if KERN else ""
         ausn = ("" if not aus else (f"Das Kapitel „{e(aus[0]['title_de'])}“ enthält keine wertbare Zusage und ist deshalb nicht aufgeführt. " if len(aus) == 1 else
                                     "Die Kapitel " + ", ".join(f"„{e(i['title_de'])}“" for i in aus) + " enthalten keine wertbare Zusage und sind deshalb nicht aufgeführt. "))
         body = f"""<section class="khead">
@@ -1135,7 +1150,7 @@ def lauf(MONTH, OUT, EXTERN):
 <span class="plinks"><a class="mehr" href="{cfg['pdf']}">{PWORT[p]} {e(PGEN[p])} (Kopie als PDF) →</a>{f'<a href="{e(cfg["url"])}" rel="noopener">Original bei {e(cfg["url_label"])} ↗</a>' if cfg["url"] else ""}</span></div>
 <article class="pcard"><div class="pc1"><span class="lab">Gesamtprogramm</span><span>{delta(p)}</span></div>
 <div class="pc2"><span class="pz">{s['rund']} %</span><span class="pv">{s['k']} von {s['n']} Zusagen erfüllt<br>Stand {STD}</span></div>
-{stk(c, s['n'], "h20")}{kern}</article>
+{stk(c, s['n'], "h20", s["tl"])}{kern}</article>
 </section>
 <section class="abs" id="kapitel">
 {"".join(f'<span class="anker" id="{ank}"></span>' for _, ank, _ in FILTER)}<input type="checkbox" id="alle" class="sr">
@@ -1162,10 +1177,10 @@ def lauf(MONTH, OUT, EXTERN):
         kach = "".join(f'<a href="{cfg["slug"]}.html{anker}"><span class="kl"><i class="{cl}"></i>{lab}</span><span class="kn">{n}</span></a>'
                        for cl, lab, n, anker in (("ok", "erfüllt", c["ok"], "#erfuellt"), ("be", "beschlossen", c["be"], "#beschlossen"), ("br", "gebrochen", c["br"], "#gebrochen"), ("of", "offen", offen, "#offen")))
         kern = (f'<div class="pkern"><span class="pbl"><span><strong><a href="kernversprechen.html#{cfg["slug"]}">Kernversprechen</a></strong> · von der Partei selbst herausgestellt</span><span>{KS[q]["k"]} von {KS[q]["n"]} erfüllt</span></span>'
-                f'{stk(KS[q]["c"], KS[q]["n"], "h10") if KS[q]["n"] else ""}</div>') if KERN else ""
+                f'{stk(KS[q]["c"], KS[q]["n"], "h10", ktl(q)) if KS[q]["n"] else ""}</div>') if KERN else ""
         return (f'<article class="pcard"><div class="pc1"><h2>{e(cfg["name"])}</h2><span>{delta(q)}</span></div>'
                 f'<div class="pc2"><span class="pz">{s["rund"]} %</span><span class="pv">{s["k"]} von {s["n"]} Zusagen erfüllt<br>Gesamtprogramm</span></div>'
-                f'{stk(c, s["n"], "h20")}<div class="kach">{kach}</div>{kern}<a class="mehr" href="{cfg["slug"]}.html">Alle Zusagen der {e(cfg["name"] + ("n" if cfg["name"].endswith("e") else ""))} →</a></article>')
+                f'{stk(c, s["n"], "h20", s["tl"])}<div class="kach">{kach}</div>{kern}<a class="mehr" href="{cfg["slug"]}.html">Alle Zusagen der {e(cfg["name"] + ("n" if cfg["name"].endswith("e") else ""))} →</a></article>')
     def verlauf_neu(REIHE=REIHE, YMAX=YMAX, rund=None, anmerkung=True):
         """Liniendiagramm Gesamtprogramm vom Wahlmonat bis zum Stand. Anmerkung am Monat mit den meisten wirksam gewordenen Zusagen
         (ab 10; nur die Zahl, aus den Daten gerechnet – Entscheidung 12.11.2026)."""
@@ -1322,7 +1337,7 @@ def lauf(MONTH, OUT, EXTERN):
                        for cl, ank, lab in (("ok", "erfuellt", "erfüllt"), ("be", "beschlossen", "beschlossen"), ("br", "gebrochen", "gebrochen"), ("", "offen", "offen")))
         return (f'<article class="pcard"><div class="pc1"><h2>{e(cfg["name"])}</h2><span>Gesamtprogramm: <a href="{cfg["slug"]}.html">{stat[q]["rund"]} %</a></span></div>'
                 f'<div class="pc2"><span class="pz">{k["rund"]} %</span><span class="pv">{k["k"]} von {k["n"]} Kernversprechen erfüllt<br>Stand {STD}</span></div>'
-                f'{stk(c, k["n"], "h20") if k["n"] else ""}<div class="kach">{kach}</div><a class="mehr" href="#{cfg["slug"]}">Alle Kernversprechen {e(PGEN[q])} ↓</a></article>')
+                f'{stk(c, k["n"], "h20", ktl(q)) if k["n"] else ""}<div class="kach">{kach}</div><a class="mehr" href="#{cfg["slug"]}">Alle Kernversprechen {e(PGEN[q])} ↓</a></article>')
     def kvabschnitt(q):
         cfg, k = IDX[q], KS[q]
         grp = "".join(f'<h3 class="kvh" id="{cfg["slug"]}-{ank}">{ti} ({sum(1 for r in k["rows"] if r["cl"] == cl)})</h3><div class="klist">{"".join(kvzeile(r) for r in k["rows"] if r["cl"] == cl)}</div>'
