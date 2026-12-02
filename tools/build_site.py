@@ -86,7 +86,8 @@ def status(t, st):
     if ea and ea <= st and (not en or en > st):
         return "erfüllt seit " + de(ea) + (" (befristet)" if en else ""), "ok"
     if ea and ea > st: return "beschlossen, gilt ab " + de(ea), "be"
-    if t["bewertung"].startswith("beschlossen"): return "beschlossen, Verkündung ausstehend", "be"
+    if t["bewertung"].startswith("beschlossen"):  # letzter Verfahrensschritt mit Datum (Spalte verfahrensstand, ergänzt 02.12.2026)
+        return ("beschlossen (" + t["verfahrensstand"] + "), Verkündung ausstehend" if t.get("verfahrensstand") else "beschlossen, Verkündung ausstehend"), "be"
     if fr and fr < st: return "Frist verfehlt", "br"
     if fr: return "nicht erfüllt · Frist " + de(fr), ""
     return "nicht erfüllt", ""
@@ -137,7 +138,7 @@ THEMEN_DA = False  # wird in lauf() gesetzt: gibt es für das Parlament Themen (
 
 
 CSS = """
-:root{--bg:#F6F7F7;--ink:#16191C;--ink2:#39424A;--mut:#5F6A72;--line:#DEE3E6;--line2:#BFC9CE;--card:#FFFFFF;--acc:#2F5D62;--acc2:#1F4F47;--ok:#28695E;--be:#875C08;--br:#B0362A;--no:#AAB4BA;--soft:#E9EDEF;--landbg:#E4EEEC}
+:root{--bg:#F6F7F7;--ink:#16191C;--ink2:#39424A;--mut:#5F6A72;--line:#DEE3E6;--line2:#BFC9CE;--card:#FFFFFF;--acc:#2F5D62;--acc2:#1F4F47;--ok:#28695E;--be:#875C08;--br:#B0362A;--no:#AAB4BA;--soft:#E9EDEF;--landbg:#E4EEEC;--bund:#1F3A5F;--bund2:#162C49;--bundbg:#E8EDF3;--bundband:#F3F6F9}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
 a{color:var(--acc);text-underline-offset:3px}a:hover{color:var(--ink)}
@@ -291,7 +292,13 @@ a.brlink{color:var(--br)}
 footer.foot{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:14px;color:var(--mut);line-height:1.9}
 footer.foot a{color:var(--acc)}
 /* ---- Erscheinungsbild 11/2026: Startseite und Parlamentsübersichten ---- */
-.band{background:var(--card);border-top:8px solid var(--ink);border-bottom:1px solid var(--line)}
+.band{background:var(--bundband);border-top:8px solid var(--bund);border-bottom:1px solid var(--line)}
+.band.kopf{background:var(--card)}
+.band.kopf.neutral{border-top-color:var(--line2)}.ebene.neutral{color:var(--ink2);border-color:var(--ink2)}
+.blatt{background:#fff;border:1px solid var(--line);padding:28px 30px;margin-top:24px;scroll-margin-top:12px}.blatt:last-child{margin-bottom:56px}
+.blatt>h2.bt{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:28px;margin:0 0 14px;color:var(--ink)}
+.schritte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin:18px 0}
+.schritte>div{border:1px solid var(--line);padding:18px 20px;display:flex;flex-direction:column;gap:8px}.schritte b{font-family:Georgia,serif;font-size:20px}.schritte span{font-size:15px;color:var(--ink2)}
 .band.land{background:var(--landbg);border-top-color:var(--acc);border-bottom:0}
 .band.land.kopf{background:var(--card);border-bottom:1px solid var(--line)}
 .bandin{max-width:1180px;margin:0 auto;padding:40px 24px 56px;display:flex;flex-direction:column;gap:28px}
@@ -299,7 +306,7 @@ footer.foot a{color:var(--acc)}
 .pfad{font-size:14px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap}
 .pkopf{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px}
 .pk1{display:flex;flex-direction:column;gap:8px;min-width:0}
-.ebene{align-self:flex-start;background:var(--ink);color:#fff;font-size:13px;font-weight:700;letter-spacing:.1em;padding:4px 10px}
+.ebene{align-self:flex-start;background:#fff;color:var(--bund);border:1.5px solid var(--bund);font-size:13px;font-weight:700;letter-spacing:.1em;padding:3px 9px}
 .ebene.land{background:#fff;color:var(--acc2);border:1.5px solid var(--acc);padding:3px 9px}
 .ptit{display:flex;align-items:center;gap:16px}.ptit svg{color:var(--acc);flex:none}
 .ptit h1,.ptit h2,.ptit h3{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-weight:700;margin:0;line-height:1.05}
@@ -308,7 +315,7 @@ footer.foot a{color:var(--acc)}
 .flagge{display:flex;flex-direction:column;width:60px;height:40px;border:1px solid var(--line2);box-sizing:content-box;flex:none}
 .flagge span{display:block;flex:1}.flagge.kl{width:48px;height:32px}.flagge.gr{width:66px;height:44px}
 .wpz{display:flex;flex-direction:column;gap:6px;min-width:260px;font-size:14px;color:var(--ink2)}
-.wpb{display:flex;height:8px;background:var(--soft)}.wpb span{display:block;background:var(--ink)}.wpb.land span{background:var(--acc)}
+.wpb{display:flex;height:8px;background:var(--soft)}.wpb span{display:block;background:var(--bund)}.wpb.land span{background:var(--acc)}
 .h26,.h28,.h34{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-weight:700;margin:0;line-height:1.2}
 .h26{font-size:26px}.h28{font-size:28px}.h34{font-size:34px}
 .sub{font-size:14px;color:var(--mut)}.sub15{font-size:15px;color:var(--mut)}
@@ -341,23 +348,24 @@ footer.foot a{color:var(--acc)}
 .tli:hover{color:var(--ink)}.tli:hover .tlt>span:first-child{text-decoration:underline}
 .tld{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:14px;color:var(--mut);min-width:52px;padding-top:2px;flex:none}.tld.lang{min-width:84px}
 .tlt{display:flex;flex-direction:column;gap:3px;font-size:16px;line-height:1.35;min-width:0}.tlw{font-size:13px;color:var(--mut)}
-.knopf{align-self:flex-start;background:var(--ink);color:#fff;padding:12px 20px;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-.knopf:hover{color:#fff;background:#000}.knopf.land{background:var(--acc)}.knopf.land:hover{background:var(--acc2)}
+.knopf{align-self:flex-start;background:var(--bund);color:#fff;padding:12px 20px;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.knopf:hover{color:#fff;background:var(--bund2)}.knopf.land{background:var(--acc)}.knopf.land:hover{background:var(--acc2)}
 .hero2{padding:52px 0 28px;display:flex;flex-direction:column;gap:16px;max-width:800px}
 .hero2 h1{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:64px;line-height:1.02;font-weight:700}
 .hero2 p{margin:0;font-size:20px;line-height:1.5;color:var(--ink2)}.hero2 a{font-weight:600;font-size:17px}
 .ecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;padding-bottom:20px}
-.ecard{background:var(--ink);color:#fff;padding:24px 28px;display:flex;flex-direction:column;gap:10px;text-decoration:none}
-.ecard:hover{color:#fff;background:#000}
+.ecard{background:var(--bundbg);color:var(--ink);border:2px solid var(--bund);padding:22px 26px;display:flex;flex-direction:column;gap:10px;text-decoration:none}
+.ecard:hover{color:var(--ink);background:#DCE4EE}
 .ecard .ek{display:flex;align-items:center;gap:10px}.ecard .ekt{font-size:13px;letter-spacing:.1em;font-weight:700}
-.ecard .ef{margin-left:auto;display:flex;gap:6px}.ecard .flagge{border-color:#fff}
-.ecard .et{font-family:Georgia,serif;font-size:30px;font-weight:700}.ecard .es{font-size:16px;color:#DEE3E6}.ecard .ew{font-weight:600}
+.ecard .ef{margin-left:auto;display:flex;gap:6px}.ecard .flagge{border-color:var(--mut)}
+.ecard .et{font-family:Georgia,serif;font-size:30px;font-weight:700}.ecard .es{font-size:16px;color:var(--ink2)}.ecard .ew{font-weight:600}
+.ecard .ekt,.ecard .ew{color:var(--bund)}.ecard svg{color:var(--bund)}
 .ecard.land{background:var(--landbg);color:var(--ink);border:2px solid var(--acc);padding:22px 26px}.ecard.land:hover{color:var(--ink);background:#D9E7E4}
 .ecard.land .ekt,.ecard.land .ew{color:var(--acc2)}.ecard.land .es{color:var(--ink2)}.ecard.land .flagge{border-color:var(--mut)}.ecard.land svg{color:var(--acc)}
 .neu{background:#fff;border:1px solid var(--line);padding:16px 24px;display:flex;gap:12px 28px;flex-wrap:wrap;align-items:center;margin-bottom:56px;font-size:16px}
 .neu .nl{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
 .neu .nz{display:flex;align-items:center;gap:8px}.neu .mehr{margin-left:auto}
-.marke{background:var(--ink);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;padding:3px 8px}
+.marke{background:#fff;color:var(--bund);border:1.5px solid var(--bund);font-size:12px;font-weight:700;letter-spacing:.06em;padding:2px 7px}
 .marke.land{background:#fff;color:var(--acc2);border:1.5px solid var(--acc);padding:2px 7px}
 .lzahl{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--ink2)}
 .lseg{display:flex;gap:6px}.lseg span{width:34px;height:12px;display:block;box-sizing:border-box;border:1.5px dashed var(--mut)}.lseg .an{background:var(--acc);border:0}
@@ -485,6 +493,8 @@ a.chip:hover{background:var(--soft);color:var(--ink)}.chip.leer{border-color:var
 .umon{padding-top:36px;scroll-margin-top:8px}.ubox{padding:0 20px}.ubox .ch:last-child{border-bottom:0}
 .weiter{padding:32px 0 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.weiter .knopf{align-self:auto}
 @media (max-width:640px){
+ .zs,.st{white-space:normal;flex:0 1 auto;min-width:0}
+ .blatt{padding:20px 18px}.blatt>h2.bt{font-size:24px}
  header.top{padding:18px 0 12px}.brand{font-size:21px}
  nav.main{gap:2px 18px}nav.main a{font-size:15px;padding:8px 0 4px}
  .tabs{font-size:15px}.tabs a{padding:10px 10px}.subw .subtitel{flex-basis:100%;padding-top:8px}
@@ -549,6 +559,15 @@ def sanduhr(stichtag_iso, w=96, h=160):
 
 TABORD = []   # wird in lauf() gesetzt: Parteien in der Reihenfolge der Reiter (führende zuerst)
 KOPF = {}     # wird in lauf() gesetzt: Angaben für das Kopfband (Stand)
+
+def seitenkopf(marke, titel, meta, abschnitte=()):
+    """Kopfband für Seiten außerhalb der Parlamente (So messen wir, Projekt, Daten, Spotlight): wie die Parlamentsseiten,
+    neutral gefärbt; Reiter springen zu den Abschnitten der Seite (Entscheidung Hajo 02.12.2026)."""
+    reiter = ("<nav class=\"tabs\" aria-label=\"Abschnitte\">" + "".join(
+        f'<a href="#{a}"{" aria-current=\"true\"" if i == 0 else ""}>{e(l)}</a>' for i, (a, l) in enumerate(abschnitte)) + "</nav>") if abschnitte else ""
+    return (f'<section class="band kopf neutral"><div class="bandin"><nav class="pfad" aria-label="Pfad"><a href="_aktuell.html">Start</a><span>›</span>'
+            f'<span style="color:var(--ink)">{e(titel)}</span></nav><div class="pkopf"><div class="pk1"><span class="ebene neutral">{e(marke)}</span>'
+            f'<span class="ptit"><h1>{e(titel)}</h1></span><span class="pmeta">{meta}</span></div></div>{reiter}</div></section>')
 
 def page(title, body, rel="", cur="", og=None, ogalt=None, pub=None, frei=False, tab=None, pfad=None):
     # frei=True: Seite mit Bändern über die ganze Breite; der Inhalt bringt seine .wrap-Bereiche selbst mit.
@@ -674,7 +693,7 @@ def befund_bild(ziel, b, punkte, idx, fmt):
     except Exception:
         return False
     W, H = {"quadrat": (1080, 1080), "story": (1080, 1920), "quer": (1200, 630)}[fmt]
-    BG, INK, MUT, LINE, OK = "#F6F7F7", "#16191C", "#5F6A72", "#DEE3E6", "#28695E"
+    BG, INK, MUT, LINE, OK, BE = "#F6F7F7", "#16191C", "#5F6A72", "#DEE3E6", "#28695E", "#875C08"
     quer = fmt == "quer"
     k = {"quadrat": 1.0, "story": 1.3, "quer": 0.7}[fmt]
     M = 72 if not quer else 72
@@ -683,14 +702,20 @@ def befund_bild(ziel, b, punkte, idx, fmt):
     # Kopf
     yk = 64 if fmt != "story" else 120
     d.text((M, yk), "DELIVERPOLITICS", font=F("serif", 30 if not quer else 26), fill=INK)
-    lab = f"SPOTLIGHT · {b['monat'].upper()}"; f_l = F("sb", 24 if not quer else 21)
-    d.text((W - M - d.textlength(lab, font=f_l), yk + 4), lab, font=f_l, fill=OK)
+    lab = f"SPOTLIGHT · {b['_parl'].upper() + ' · ' if b.get('_parl') else ''}{b['monat'].upper()}"; f_l = F("sb", 24 if not quer else 21)
+    logo_b = d.textlength("DELIVERPOLITICS", font=F("serif", 30 if not quer else 26))
+    if b.get("_parl") and M + logo_b + 32 + d.textlength(lab, font=f_l) > W - M:
+        # zu breit (Land): Parlament in eine zweite Zeile unter Spotlight und Monat
+        for i_, z_ in enumerate((f"SPOTLIGHT · {b['monat'].upper()}", b["_parl"].upper())):
+            d.text((W - M - d.textlength(z_, font=f_l), yk + 4 + i_ * round(f_l.size * 1.35)), z_, font=f_l, fill=OK)
+    else:
+        d.text((W - M - d.textlength(lab, font=f_l), yk + 4), lab, font=f_l, fill=OK)
     # Fuß: Indexwerte mit Balken
     f_n, f_v, f_u = F("sb", 26 * min(k, 1.15) if not quer else 20), F("sb", 26 * min(k, 1.15) if not quer else 20), F("sb", 28 * min(k, 1.15) if not quer else 22)
     if quer:
         yb = H - 70
         d.line([(M, yb - 22), (W - M, yb - 22)], fill=LINE, width=2)
-        d.text((M, yb), "Delivery Index: " + " · ".join(f"{n} {pr} % (Kern {kp} %)" for n, pr, _, kp in idx), font=F("rg", 21), fill=INK)
+        d.text((M, yb), "Delivery Index: " + " · ".join(f"{n} {pr} %" + (f" (Kern {kp} %)" if kp is not None else "") for n, pr, _, kp in idx), font=F("rg", 21), fill=INK)
         d.text((W - M - d.textlength(DOMAIN, font=f_u), yb), DOMAIN, font=f_u, fill=OK)
         fuss_oben = yb - 40
     else:
@@ -701,10 +726,10 @@ def befund_bild(ziel, b, punkte, idx, fmt):
         lw = d.textlength("CDU/CSU", font=f_n) + 24
         for n, pr, ant, kp in idx:
             d.text((M, y), n, font=f_n, fill=INK)
-            bx0, bx1 = M + lw, W - M - d.textlength("100 %  ·  Kern 100 %", font=f_v) - 20
+            bx0, bx1 = M + lw, W - M - d.textlength("100 %  ·  Kern 100 %" if kp is not None else "100 %", font=f_v) - 20
             by = y + f_n.size * 0.35
             d.rectangle([bx0, by, bx1, by + 12], fill=LINE); d.rectangle([bx0, by, bx0 + (bx1 - bx0) * ant, by + 12], fill=OK)
-            t = f"{pr} %  ·  Kern {kp} %"; d.text((W - M - d.textlength(t, font=f_v), y), t, font=f_v, fill=INK)
+            t = f"{pr} %" + (f"  ·  Kern {kp} %" if kp is not None else ""); d.text((W - M - d.textlength(t, font=f_v), y), t, font=f_v, fill=INK)
             y += zh
         d.text((M, y - zh * 0.2), "Delivery Index (Balken: Gesamtprogramm) · " + DOMAIN, font=F("sb", f_u.size * 0.8), fill=OK)
         fuss_oben = yb - 28
@@ -726,10 +751,14 @@ def befund_bild(ziel, b, punkte, idx, fmt):
             x = M + (i % spalten) * (sw + 40)
             yy = y0 if spalten == 2 else y
             cx, cy = x + r, yy + r
-            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=OK)
-            d.line([(cx - r * .45, cy + r * .02), (cx - r * .1, cy + r * .38), (cx + r * .48, cy - r * .35)], fill="white", width=max(3, round(r * .22)), joint="curve")
+            if pt.get("_kl") == "be":  # beschlossen, gilt noch nicht: Ocker, Uhrzeiger statt Haken
+                d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=BE)
+                d.line([(cx, cy - r * .55), (cx, cy), (cx + r * .4, cy + r * .25)], fill="white", width=max(3, round(r * .2)), joint="curve")
+            else:
+                d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=OK)
+                d.line([(cx - r * .45, cy + r * .02), (cx - r * .1, cy + r * .38), (cx + r * .48, cy - r * .35)], fill="white", width=max(3, round(r * .22)), joint="curve")
             tx = x + 2 * r + round(22 * k if not quer else 14); tw = x + sw - tx
-            d.text((tx, yy - 2), partei.upper(), font=f_p, fill=OK); yy += round(f_p.size * 1.5)
+            d.text((tx, yy - 2), partei.upper(), font=f_p, fill=BE if pt.get("_kl") == "be" else OK); yy += round(f_p.size * 1.5)
             for z in _umbruch(d, pt["titel"], f_t, tw):
                 d.text((tx, yy), z, font=f_t, fill=INK); yy += round(f_t.size * 1.2)
             yy += 6
@@ -842,6 +871,15 @@ def lauf(MONTH, OUT, EXTERN):
            "temporalCoverage": f"2025-02-23/{ST}", "spatialCoverage": "Deutschland", "isAccessibleForFree": True,
            "keywords": ["Wahlversprechen", "Wahlprogramm", "Bundestag", "SPD", "CDU/CSU", "Umsetzung", "Delivery Index"],
            "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"https://{DOMAIN}/daten/{f}"} for f in ("teilzusagen.csv", "kpi_history.csv", "kernversprechen.csv")]}]
+    for x_ in EXTERN:  # je weiterem Parlament ein eigener Datensatz (ergänzt 02.12.2026)
+        P_ = x_["P"]; namen_ = " und ".join(x_["IDX"][q]["name"] for q in x_["ORD"])
+        ld.append({"@context": "https://schema.org", "@type": "Dataset", "name": f"Delivery Index {P_['name']} – Umsetzung der Wahlprogramme von {namen_} ({P_['wahlperiode']}. Wahlperiode)",
+                   "description": f"Monatlicher Index, wie viele Zusagen aus den Wahlprogrammen von {namen_} im Landtag {P_['name']} umgesetzt sind – jede Zusage mit Prüfmaßstab und amtlichem Beleg. "
+                                  + ", ".join(f"{x_['IDX'][q]['name']} {pct(x_['stat'][q]['kpi'])} %" for q in x_["ORD"]) + f" (Stand {STD}).",
+                   "url": f"https://{DOMAIN}/{P_['parlament_id']}/", "inLanguage": "de", "creator": {"@type": "Person", "name": "Hajo Warmbier"},
+                   "temporalCoverage": f"{P_['wahltag']}/{ST}", "spatialCoverage": P_["name"], "isAccessibleForFree": True,
+                   "keywords": ["Wahlversprechen", "Wahlprogramm", "Landtag", P_["name"]] + [x_["IDX"][q]["name"] for q in x_["ORD"]] + ["Umsetzung", "Delivery Index"],
+                   "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"https://{DOMAIN}/daten/{f}"} for f in ("teilzusagen.csv", "kpi_history.csv")]})
     JSONLD = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
 
 
@@ -883,6 +921,7 @@ def lauf(MONTH, OUT, EXTERN):
 """
     KORR = """<section id="korrekturen" class="plain" style="margin-top:48px;max-width:76ch"><h2 class="serif" style="font-size:24px;margin-bottom:8px">Korrekturen</h2>
 <p style="font-size:15px;color:var(--ink2);margin:0">Die Werte bis September 2026 sind rückwirkend berechnet, ab Oktober 2026 werden sie monatlich festgestellt. Korrekturen und Änderungen der Methodik erscheinen hier mit Datum und Begründung.</p>
+<div class="ch" style="grid-template-columns:110px minmax(0,1fr);margin-top:12px"><span class="mono" style="font-size:13px;color:var(--mut)">02.12.2026</span><span><b>Methodik:</b> Spotlights erscheinen getrennt je Parlament; ein Spotlight zeigt nur Zusagen und Werte des Bundes oder eines Landes, die Ausgewogenheit gilt je Parlament (<a href="methodik.html#e35">E35</a> Nr. 6).</span></div>
 <div class="ch" style="grid-template-columns:110px minmax(0,1fr);margin-top:12px"><span class="mono" style="font-size:13px;color:var(--mut)">13.11.2026</span><span><b>Korrektur:</b> Die Zusage CDU-09 T17 („keine Entlassung von Beamten und Soldaten durch Verwaltungsakt ohne richterlichen Beschluss“) war als erfüllte Bestandszusage gezählt, obwohl sie als nicht erfüllt bewertet ist. Oktober 2026 korrigiert: CDU/CSU 30,1 → 29,9 % (100 statt 101 von 335 Zusagen), Werte rückwirkend ab Februar 2025. SPD und Kernversprechen unverändert.</span></div>
 <div class="ch" style="grid-template-columns:110px minmax(0,1fr);margin-top:12px"><span class="mono" style="font-size:13px;color:var(--mut)">08.11.2026</span><span><b>Methodik:</b> Zusagen zählen jetzt unabhängig davon, ob EU, Bund oder Länder sie beschließen müssen; erfüllt, wenn der Rechtsakt gilt (<a href="methodik.html#e40">E40</a>). Bisher zählten Maßnahmen, die nur die EU beschließen kann, nicht (<a href="methodik.html#e27">E27</a>). Dadurch kommen 17 Teilzusagen hinzu (CDU/CSU 11, SPD 6), Werte rückwirkend ab Februar 2025. Oktober 2026 korrigiert: CDU/CSU 28,4 → 30,1 %, SPD 36,9 → 37,4 %. Kernversprechen unverändert.</span></div>
 <div class="ch" style="grid-template-columns:110px minmax(0,1fr);margin-top:12px"><span class="mono" style="font-size:13px;color:var(--mut)">21.10.2026</span><span><b>Methodik:</b> zweiter Index <a href="kernversprechen.html">Kernversprechen</a> eingeführt (<a href="methodik.html#e36">E36</a>), Werte rückwirkend ab Februar 2025. Die Werte des Gesamtprogramms ändern sich dadurch nicht.</span></div></section>"""
@@ -1208,7 +1247,7 @@ def lauf(MONTH, OUT, EXTERN):
 
     # ---------- Aktuell (Startseite): Ebenen-Karten, Neu im Monat, Band Bund, Band Länder, So entsteht die Zahl
     BF = json.load(open(os.path.join(D, "befunde.json"), encoding="utf-8")) if os.path.exists(os.path.join(D, "befunde.json")) else []
-    if not HAUPT: BF = []  # Spotlights gehören zum Hauptlauf
+    BF = [b_ for b_ in BF if b_.get("parlament", HP["parlament_id"]) == PDIR]  # nur Spotlights dieses Parlaments
     spot = max((b for b in BF if b["stand"] <= MONTH), key=lambda b: b["id"], default=None)
     ST_TEILE = startteile("" if HAUPT else PDIR + "/", "@@H@@")
     LORD = sorted(LAENDER, key=lambda r: (r["wahltag"], r["name"]))
@@ -1220,7 +1259,9 @@ def lauf(MONTH, OUT, EXTERN):
             r = x["P"]; t = x["teile"]
             return (f'<article class="lart"><div class="lkopf"><div class="pk1"><span class="ptit">{flagge(r["parlament_id"], "kl")}<h{hl + 1}>{e(r["name"])}</h{hl + 1}></span>'
                     f'<span class="pmeta">{x["pmeta"]}</span></div>{x["wpz"]}</div>{t["zeilen"]}{t["legende"]}{t["duo"].replace("@@H@@", str(hl + 2))}'
-                    f'<div class="lfuss"><a class="knopf land" href="{r["parlament_id"]}/index.html">Alles zu {e(r["name"])} →</a></div></article>')
+                    f'<div class="lfuss"><a class="knopf land" href="{r["parlament_id"]}/index.html">Alles zu {e(r["name"])} →</a>'
+                    + (f'<a class="mehr" style="margin-left:20px;align-self:center" href="befunde/{x["spot"]["id"]}.html">Spotlight {e(x["spot"]["monat"])} →</a>' if x.get("spot") else "")
+                    + '</div></article>')
         vor = (f'<div class="vorb"><h{hl + 1} class="vtit">In Vorbereitung</h{hl + 1}><div class="vgrid">'
                + "".join(f'<div class="vk"><b>{e(r["name"])}</b><span>{r["wahlperiode"]}. WP · Wahltag {de(r["wahltag"])}</span></div>' for r in L_VOR) + '</div></div>') if L_VOR else ""
         return (f'<section id="laender" class="band land"><div class="bandin"><div class="pkopf"><div class="pk1"><span class="ebene land">LÄNDER</span>'
@@ -1342,16 +1383,28 @@ def lauf(MONTH, OUT, EXTERN):
     TEILZUSAGE = (f'<div class="plain" id="teilzusage" style="margin-top:16px"><div class="label">Was als Zusage zählt</div>'
                   f'<p style="font-size:15px;color:var(--ink2);margin:8px 0 0">{e(W_SATZ1)}</p>{W_LAND}'
                   f'<p style="font-size:15px;color:var(--ink2);margin:8px 0 0">{e(W_SATZ3)}</p></div>')
-    body = f"""<section style="padding-top:40px"><h1 class="h48" style="margin-bottom:12px">So messen wir</h1>
-<p class="lead">So entstehen die Indizes: oben die Kurzfassung, darunter das vollständige Regelwerk mit Begründungen.</p>
-<div class="card" style="margin-top:20px"><div class="label">Kurzfassung</div><p style="font-size:15px;color:var(--ink2);margin:8px 0 0">Grundlage ist das vollständige Wahlprogramm (E25). Jedes Kapitel ist ein Vorhaben und wird in einzelne Zusagen zerlegt. Im Regelwerk unten heißen sie „Teilzusagen“, weil sie Teile eines Vorhabens sind; auf der übrigen Website steht dafür kurz „Zusagen“. Gezählt werden Handlungs- und Bestandszusagen mit benanntem Instrument (E5, E20, E23); Ziele, Absichten, Beispiele und Zwischenüberschriften zählen nicht (E28–E30). Für jede Zusage gilt ein vorab festgelegter Prüfmaßstab (E22, E24). Erfüllt ist eine Zusage ab Geltung der Vorschrift (E4, E14), auch wenn EU oder Länder sie beschließen müssen (E40). Index = Anteil erfüllter Zusagen am ganzen Programm; jede Zusage zählt gleich (E3, E19, E34). Zweiter Index <b>Kernversprechen</b>: dieselben Zusagen, soweit sie in den zusammenfassenden Abschnitten der Partei mit eigenem Instrument stehen; Hauptzahl bleibt das Gesamtprogramm (E36).</p></div>
-<div class="plain" id="programmgrundlage" style="margin-top:16px"><div class="label">Programmgrundlage</div><ul style="font-size:15px;color:var(--ink2);margin:8px 0 0;padding-left:18px">{''.join(f"<li style='margin-bottom:6px'>{IDX[q]['name']}: {proglink(IDX[q])}. {e(IDX[q]['basis'])}</li>" for q in ORD)}{PG_EXT}</ul><p class="note" style="margin:8px 0 0">Die Kopien sichern die Nachprüfbarkeit, falls die Parteien ihre Dokumente ändern oder entfernen. Ziele, Absichten („wir wollen“), Beispiele und Zwischenüberschriften zählen nicht (E28–E30).</p></div>
-{TEILZUSAGE}
-<div class="plain" id="bestand" style="margin-top:16px"><div class="label">Bestandszusagen</div><p style="font-size:15px;color:var(--ink2);margin:8px 0 0">„Bestand“ ist eine Zusage, einen Zustand zu erhalten oder etwas fortzuführen („bleibt“, „wird fortgesetzt“, „kein …“). Sie zählt ab dem Wahltag als erfüllt, solange kein geltender Rechtsakt den Zustand ändert; ein Bruch ist endgültig (E23, E32, E33). Daraus ergeben sich die unterschiedlichen Startwerte im Februar 2025:</p><ul style="font-size:15px;color:var(--ink2);margin:8px 0 0;padding-left:18px">{''.join(f"<li>{IDX[q]['name']}: {stat[q]['c']['B']} von {stat[q]['n']} Zusagen sind Bestandszusagen ({round(100 * stat[q]['c']['B'] / stat[q]['n'])} %), Startwert {pct(stat[q]['start'])} %</li>" for q in ORD)}{BE_EXT}</ul></div>
-</section>
-<section class="prose" style="margin-top:20px">{htm}</section>
-{KORR}"""
-    open(os.path.join(OUT, "methodik.html"), "w", encoding="utf-8").write(page("So messen wir", body, "", "methodik.html"))
+    KORR_B = KORR.replace('<section id="korrekturen" class="plain" style="margin-top:48px;max-width:76ch"><h2 class="serif" style="font-size:24px;margin-bottom:8px">Korrekturen</h2>',
+                          '<section id="korrekturen" class="blatt"><h2 class="bt">Korrekturen</h2><div style="max-width:76ch">').replace("</section>", "</div></section>", 1)
+    STATUS = ('<div class="kach" style="margin-top:6px">'
+              '<a href="#e14"><span class="kl"><i class="ok"></i>erfüllt</span><span style="font-size:14px;color:var(--ink2)">Die Vorschrift gilt</span></a>'
+              '<a href="#e14"><span class="kl"><i class="be"></i>beschlossen</span><span style="font-size:14px;color:var(--ink2)">Beschlossen, gilt aber noch nicht</span></a>'
+              '<a href="#e23"><span class="kl"><i class="br"></i>gebrochen</span><span style="font-size:14px;color:var(--ink2)">Zustand geändert oder Frist verfehlt</span></a>'
+              '<a href="#e32"><span class="kl"><i class="of"></i>offen</span><span style="font-size:14px;color:var(--ink2)">Kein Beleg einer beschlossenen Maßnahme</span></a></div>')
+    SMW_KOPF = seitenkopf("METHODIK", "So messen wir", f"Gleiche Regeln für Bund und Länder · Regelwerk E1–E40 · Stand {STD}",
+                          [("kurz", "Kurzfassung"), ("teilzusage", "Was zählt"), ("programmgrundlage", "Programmgrundlage"), ("bestand", "Bestandszusagen"), ("regelwerk", "Regelwerk"), ("korrekturen", "Korrekturen")])
+    body = f"""{SMW_KOPF}
+<div class="wrap grau seite">
+<section id="kurz" class="blatt"><h2 class="bt">Kurzfassung</h2><p class="lead" style="margin:0;max-width:76ch">So entstehen die Indizes: oben die Kurzfassung, darunter das vollständige Regelwerk mit Begründungen.</p>
+<div class="schritte"><div><b>1 · Zerlegen</b><span>Das Wahlprogramm wird in überprüfbare Zusagen zerlegt.</span></div><div><b>2 · Prüfen</b><span>Für jede Zusage steht vorab fest, wann sie erfüllt ist. Maßgeblich ist geltendes Recht.</span></div><div><b>3 · Zählen</b><span>Der Index ist der Anteil erfüllter Zusagen. Jede zählt gleich.</span></div></div>
+<p style="font-size:15px;color:var(--ink2);margin:0 0 18px;max-width:82ch">Grundlage ist das vollständige Wahlprogramm (E25). Jedes Kapitel ist ein Vorhaben und wird in einzelne Zusagen zerlegt. Im Regelwerk unten heißen sie „Teilzusagen“, weil sie Teile eines Vorhabens sind; auf der übrigen Website steht dafür kurz „Zusagen“. Gezählt werden Handlungs- und Bestandszusagen mit benanntem Instrument (E5, E20, E23); Ziele, Absichten, Beispiele und Zwischenüberschriften zählen nicht (E28–E30). Für jede Zusage gilt ein vorab festgelegter Prüfmaßstab (E22, E24). Erfüllt ist eine Zusage ab Geltung der Vorschrift (E4, E14), auch wenn EU oder Länder sie beschließen müssen (E40). Index = Anteil erfüllter Zusagen am ganzen Programm; jede Zusage zählt gleich (E3, E19, E34). Zweiter Index <b>Kernversprechen</b>: dieselben Zusagen, soweit sie in den zusammenfassenden Abschnitten der Partei mit eigenem Instrument stehen; Hauptzahl bleibt das Gesamtprogramm (E36).</p>
+<div class="label">Status einer Zusage</div>{STATUS}</section>
+<section id="teilzusage" class="blatt"><h2 class="bt">Was als Zusage zählt</h2><div style="max-width:82ch"><p style="font-size:15px;color:var(--ink2);margin:0">{e(W_SATZ1)}</p>{W_LAND}<p style="font-size:15px;color:var(--ink2);margin:8px 0 0">{e(W_SATZ3)}</p></div></section>
+<section id="programmgrundlage" class="blatt"><h2 class="bt">Programmgrundlage</h2><div style="max-width:90ch"><ul style="font-size:15px;color:var(--ink2);margin:8px 0 0;padding-left:18px">{''.join(f"<li style='margin-bottom:6px'>{IDX[q]['name']}: {proglink(IDX[q])}. {e(IDX[q]['basis'])}</li>" for q in ORD)}{PG_EXT}</ul><p class="note" style="margin:8px 0 0">Die Kopien sichern die Nachprüfbarkeit, falls die Parteien ihre Dokumente ändern oder entfernen. Ziele, Absichten („wir wollen“), Beispiele und Zwischenüberschriften zählen nicht (E28–E30).</p></div></section>
+<section id="bestand" class="blatt"><h2 class="bt">Bestandszusagen</h2><div style="max-width:90ch"><p style="font-size:15px;color:var(--ink2);margin:0">„Bestand“ ist eine Zusage, einen Zustand zu erhalten oder etwas fortzuführen („bleibt“, „wird fortgesetzt“, „kein …“). Sie zählt ab dem Wahltag als erfüllt, solange kein geltender Rechtsakt den Zustand ändert; ein Bruch ist endgültig (E23, E32, E33). Daraus ergeben sich die unterschiedlichen Startwerte im Februar 2025:</p><ul style="font-size:15px;color:var(--ink2);margin:8px 0 0;padding-left:18px">{''.join(f"<li>{IDX[q]['name']}: {stat[q]['c']['B']} von {stat[q]['n']} Zusagen sind Bestandszusagen ({round(100 * stat[q]['c']['B'] / stat[q]['n'])} %), Startwert {pct(stat[q]['start'])} %</li>" for q in ORD)}{BE_EXT}</ul></div></section>
+<section id="regelwerk" class="blatt"><h2 class="bt">Regelwerk</h2><div class="prose">{htm}</div></section>
+{KORR_B}
+</div>"""
+    open(os.path.join(OUT, "methodik.html"), "w", encoding="utf-8").write(page("So messen wir", body, "", "methodik.html", frei=True))
 
     # ---------- Daten
     qs = list(csv.DictReader(open(os.path.join(D, "quellen.csv"), encoding="utf-8")))
@@ -1374,26 +1427,28 @@ def lauf(MONTH, OUT, EXTERN):
         ("kpi_history.csv", "Indizes Gesamtprogramm und Kernversprechen je Partei und Monat (rekonstruiert oder festgestellt)"), ("item_history.csv", "Wert je Vorhaben und Monat"),
         ("items.csv", "Vorhaben (Kapitel) mit Fundstelle"), ("teilzusagen.csv", "Alle Zusagen (Teilzusagen der Vorhaben) mit Typ, Prüfmaßstab, Geltungsdatum und Beleg"),
         ("quellen.csv", "Belege"), ("kernversprechen.csv", "Kernversprechen: Satz der Verdichtung und zugehörige Zusage (E36)"), ("themen_cap.csv", "Thema je Zusage nach CAP-Codebuch, beide Codierungen und Entscheidungen (E38)"), ("indizes.csv", "Indizes und Programmgrundlage")))
-    body = f"""<section style="padding-top:40px"><h1 class="h48" style="margin-bottom:12px">Daten</h1><p class="lead">Alle Daten des Index als CSV (UTF-8, Komma, Datumsformat JJJJ-MM-TT). Festgestellte Monate werden nicht mehr verändert; Korrekturen erscheinen unter <a href="methodik.html#korrekturen">Korrekturen</a>.</p></section>
-<section style="margin-top:24px;border-top:1px solid var(--line2)">{dl}</section>"""
-    open(os.path.join(OUT, "daten.html"), "w", encoding="utf-8").write(page("Daten", body))
+    body = f"""{seitenkopf("DATEN", "Daten", "CSV-Dateien zum Download · Stand " + STD)}
+<div class="wrap grau seite"><section class="blatt"><p class="lead" style="margin:0 0 16px;max-width:76ch">Alle Daten des Index als CSV (UTF-8, Komma, Datumsformat JJJJ-MM-TT). Festgestellte Monate werden nicht mehr verändert; Korrekturen erscheinen unter <a href="methodik.html#korrekturen">Korrekturen</a>.</p>
+<div style="border-top:1px solid var(--line2)">{dl}</div></section></div>"""
+    open(os.path.join(OUT, "daten.html"), "w", encoding="utf-8").write(page("Daten", body, frei=True))
 
     # ---------- Über, Impressum, Datenschutz
-    body = f"""<section id="warum" style="padding-top:40px;max-width:70ch"><h1 class="h48" style="margin-bottom:16px">Warum es diesen Index gibt</h1>
-<h2 class="serif" style="font-size:26px;margin:36px 0 10px">Warum Wahlversprechen zählen</h2><p class="lead" style="font-size:16.5px">Bei einer Bundestagswahl entscheiden Wählerinnen und Wähler auch zwischen Programmen. Das Wahlprogramm ist das Dokument, in dem eine Partei vor der Wahl vollständig darlegt, was sie tun will, wenn sie regiert. Ob sie es danach tut, ist eine Grundfrage demokratischer Verantwortlichkeit.</p><p class="lead" style="font-size:16.5px">Die Forschung zeichnet dabei ein besseres Bild, als viele vermuten. Eine internationale Vergleichsstudie mit über 20.000 Wahlversprechen zeigt, dass Regierungsparteien die meisten ihrer Zusagen zumindest teilweise einlösen; Parteien, die allein regieren, gelingt das deutlich häufiger als Parteien in Koalitionen. Die Bürger unterschätzen diese Bilanz erheblich: Die Große Koalition 2013–2017 hat knapp 80 % ihres Koalitionsvertrags ganz oder teilweise umgesetzt, aber nur etwa jeder Achte hat das richtig eingeschätzt. Zugleich halten 85 % der Befragten es für wichtig, dass Wahlversprechen eingehalten werden.</p><p class="lead" style="font-size:16.5px">Versprechen haben Folgen: Regierungsparteien, die mehr von ihren Zusagen einlösen, verlieren bei der nächsten Wahl seltener Stimmen. Experimente zeigen außerdem, dass gebrochene Versprechen das Urteil über eine Regierung stärker prägen als gehaltene.</p>
-<h2 class="serif" style="font-size:26px;margin:36px 0 10px">Was dieser Index leisten will</h2><p class="lead" style="font-size:16.5px">Bisherige Bilanzen in Deutschland messen meist den Koalitionsvertrag. DeliverPolitics misst, was jede Partei vor der Wahl in ihrem eigenen Programm versprochen hat. Jede Zusage wird anhand des Bundesgesetzblatts und amtlicher Quellen geprüft; der Stand wird monatlich fortgeschrieben.</p><p class="lead" style="font-size:16.5px">Der Index bewertet nicht, ob ein Versprechen gute Politik war oder ob ein Bruch gerechtfertigt war, etwa durch einen Koalitionskompromiss oder eine veränderte Lage. Er macht sichtbar, was eingelöst wurde und was nicht, damit diese Debatte auf überprüfbaren Fakten stattfindet.</p><p class="lead" style="font-size:16.5px">Zur Einordnung: In einer Koalition sind niedrigere Werte zu erwarten als bei einer Alleinregierung. Und die Werte anderer Studien sind nicht direkt vergleichbar, weil diese meist den Koalitionsvertrag messen und teilweise Erfülltes mitzählen. DeliverPolitics zählt nur vollständig erfüllte Zusagen.</p><p class="lead" style="font-size:16.5px">Wer weiß, dass seine Versprechen nachgeprüft werden, hat einen Anreiz, nur zu versprechen, was er halten kann.</p>
-<div class="plain" style="margin-top:28px"><div class="label">Quellen</div><ul style="font-size:13.5px;color:var(--mut);margin:8px 0 0;padding-left:18px"><li style="margin-bottom:6px">Thomson, R. u. a. (2017): The Fulfillment of Parties’ Election Pledges: A Comparative Study on the Impact of Power Sharing. American Journal of Political Science 61(3). <a href="https://ajps.org/2017/06/07/the-fulfillment-of-parties-election-pledges-a-comparative-study-on-the-impact-of-power-sharing/" rel="noopener">Link ↗</a></li><li style="margin-bottom:6px">Vehrkamp, R. / Matthieß, T. (2018): Koalitionsvertrag auf dem Prüfstand. Bertelsmann Stiftung. <a href="https://www.bertelsmann-stiftung.de/de/themen/aktuelle-meldungen/2018/februar/koalitionsvertrag-auf-dem-pruefstand-groko-hielt-zum-grossteil-ihr-wort" rel="noopener">Link ↗</a></li><li style="margin-bottom:6px">Vehrkamp, R. / Matthieß, T. (2023): Mehr Koalition wagen – Halbzeitbilanz der Ampel-Koalition. Bertelsmann Stiftung (Umfrage: Institut für Demoskopie Allensbach). <a href="https://www.uni-trier.de/fileadmin/organisation/Presse/Dokumente/Studie_Koalitionsversprechen_Halbzeitbilanz.pdf" rel="noopener">Link ↗</a></li><li style="margin-bottom:6px">Matthieß, T. (2020): Retrospective pledge voting: A comparative study of the electoral consequences of government parties’ pledge fulfilment. European Journal of Political Research 59. <a href="https://www.deutsche-digitale-bibliothek.de/item/2MGNHRA7P2YWCL4XC24PGAX7EBF7YQSM" rel="noopener">Link ↗</a></li><li style="margin-bottom:6px">Naurin, E. / Soroka, S. / Markwat, N. (2019): Asymmetric Accountability: An Experimental Investigation of Biases in Evaluations of Governments’ Election Pledges. Comparative Political Studies 52(13–14).</li></ul></div></section>
-<section id="offenlegung" class="steps" style="margin-top:32px"><div><div class="label">Herausgeber</div><p>Hajo Warmbier, unabhängig: ohne Auftrag, ohne Partei, ohne Stiftung.</p></div>
+    body = f"""{seitenkopf("PROJEKT", "Projekt", "Unabhängig · werbefrei · privat finanziert · Beta", [("warum", "Warum"), ("offenlegung", "Herausgeber und Offenlegung"), ("ki", "Künstliche Intelligenz"), ("feedback", "Feedback")])}
+<div class="wrap grau seite"><section id="warum" class="blatt"><h2 class="bt">Warum es diesen Index gibt</h2><div style="max-width:70ch">
+<h3 class="serif" style="font-size:22px;margin:8px 0 10px">Warum Wahlversprechen zählen</h3><p class="lead" style="font-size:16.5px">Bei einer Bundestagswahl entscheiden Wählerinnen und Wähler auch zwischen Programmen. Das Wahlprogramm ist das Dokument, in dem eine Partei vor der Wahl vollständig darlegt, was sie tun will, wenn sie regiert. Ob sie es danach tut, ist eine Grundfrage demokratischer Verantwortlichkeit.</p><p class="lead" style="font-size:16.5px">Die Forschung zeichnet dabei ein besseres Bild, als viele vermuten. Eine internationale Vergleichsstudie mit über 20.000 Wahlversprechen zeigt, dass Regierungsparteien die meisten ihrer Zusagen zumindest teilweise einlösen; Parteien, die allein regieren, gelingt das deutlich häufiger als Parteien in Koalitionen. Die Bürger unterschätzen diese Bilanz erheblich: Die Große Koalition 2013–2017 hat knapp 80 % ihres Koalitionsvertrags ganz oder teilweise umgesetzt, aber nur etwa jeder Achte hat das richtig eingeschätzt. Zugleich halten 85 % der Befragten es für wichtig, dass Wahlversprechen eingehalten werden.</p><p class="lead" style="font-size:16.5px">Versprechen haben Folgen: Regierungsparteien, die mehr von ihren Zusagen einlösen, verlieren bei der nächsten Wahl seltener Stimmen. Experimente zeigen außerdem, dass gebrochene Versprechen das Urteil über eine Regierung stärker prägen als gehaltene.</p>
+<h3 class="serif" style="font-size:22px;margin:28px 0 10px">Was dieser Index leisten will</h3><p class="lead" style="font-size:16.5px">Bisherige Bilanzen in Deutschland messen meist den Koalitionsvertrag. DeliverPolitics misst, was jede Partei vor der Wahl in ihrem eigenen Programm versprochen hat. Jede Zusage wird anhand des Bundesgesetzblatts und amtlicher Quellen geprüft; der Stand wird monatlich fortgeschrieben.</p><p class="lead" style="font-size:16.5px">Der Index bewertet nicht, ob ein Versprechen gute Politik war oder ob ein Bruch gerechtfertigt war, etwa durch einen Koalitionskompromiss oder eine veränderte Lage. Er macht sichtbar, was eingelöst wurde und was nicht, damit diese Debatte auf überprüfbaren Fakten stattfindet.</p><p class="lead" style="font-size:16.5px">Zur Einordnung: In einer Koalition sind niedrigere Werte zu erwarten als bei einer Alleinregierung. Und die Werte anderer Studien sind nicht direkt vergleichbar, weil diese meist den Koalitionsvertrag messen und teilweise Erfülltes mitzählen. DeliverPolitics zählt nur vollständig erfüllte Zusagen.</p><p class="lead" style="font-size:16.5px">Wer weiß, dass seine Versprechen nachgeprüft werden, hat einen Anreiz, nur zu versprechen, was er halten kann.</p>
+<div class="plain" style="margin-top:28px"><div class="label">Quellen</div><ul style="font-size:13.5px;color:var(--mut);margin:8px 0 0;padding-left:18px"><li style="margin-bottom:6px">Thomson, R. u. a. (2017): The Fulfillment of Parties’ Election Pledges: A Comparative Study on the Impact of Power Sharing. American Journal of Political Science 61(3). <a href="https://ajps.org/2017/06/07/the-fulfillment-of-parties-election-pledges-a-comparative-study-on-the-impact-of-power-sharing/" rel="noopener">Link ↗</a></li><li style="margin-bottom:6px">Vehrkamp, R. / Matthieß, T. (2018): Koalitionsvertrag auf dem Prüfstand. Bertelsmann Stiftung. <a href="https://www.bertelsmann-stiftung.de/de/themen/aktuelle-meldungen/2018/februar/koalitionsvertrag-auf-dem-pruefstand-groko-hielt-zum-grossteil-ihr-wort" rel="noopener">Link ↗</a></li><li style="margin-bottom:6px">Vehrkamp, R. / Matthieß, T. (2023): Mehr Koalition wagen – Halbzeitbilanz der Ampel-Koalition. Bertelsmann Stiftung (Umfrage: Institut für Demoskopie Allensbach). <a href="https://www.uni-trier.de/fileadmin/organisation/Presse/Dokumente/Studie_Koalitionsversprechen_Halbzeitbilanz.pdf" rel="noopener">Link ↗</a></li><li style="margin-bottom:6px">Matthieß, T. (2020): Retrospective pledge voting: A comparative study of the electoral consequences of government parties’ pledge fulfilment. European Journal of Political Research 59. <a href="https://www.deutsche-digitale-bibliothek.de/item/2MGNHRA7P2YWCL4XC24PGAX7EBF7YQSM" rel="noopener">Link ↗</a></li><li style="margin-bottom:6px">Naurin, E. / Soroka, S. / Markwat, N. (2019): Asymmetric Accountability: An Experimental Investigation of Biases in Evaluations of Governments’ Election Pledges. Comparative Political Studies 52(13–14).</li></ul></div></div></section>
+<section id="offenlegung" class="blatt"><h2 class="bt">Herausgeber und Offenlegung</h2><div class="steps"><div><div class="label">Herausgeber</div><p>Hajo Warmbier, unabhängig: ohne Auftrag, ohne Partei, ohne Stiftung.</p></div>
 <div><div class="label">Offenlegung</div><p>Parteimitgliedschaft: keine.</p><p>Finanzierung: privat aus eigenen Mitteln; keine Spenden, Werbung oder Fördermittel.</p><p>Interessen: keine beruflichen oder finanziellen Verbindungen zu Parteien, Fraktionen, Ministerien oder Interessenverbänden. Beruf: Diplom-Kaufmann, angestellt in der Privatwirtschaft.</p></div>
-<div><div class="label">Beta</div><p>Die Methodik wird mit Fachpublikum geprüft. Änderungen erscheinen datiert und begründet unter <a href="methodik.html#korrekturen">Korrekturen</a>.</p></div></section>
-<section id="ki" style="margin-top:64px;max-width:70ch"><h2 class="serif" style="font-size:26px;margin-bottom:10px">Einsatz künstlicher Intelligenz</h2>
+<div><div class="label">Beta</div><p>Die Methodik wird mit Fachpublikum geprüft. Änderungen erscheinen datiert und begründet unter <a href="methodik.html#korrekturen">Korrekturen</a>.</p></div></div></section>
+<section id="ki" class="blatt"><h2 class="bt">Einsatz künstlicher Intelligenz</h2><div style="max-width:70ch">
 <p class="lead" style="font-size:15.5px">Bei der Erstellung dieser Website wurde künstliche Intelligenz eingesetzt – in allen Bereichen: Technik (Programmierung der Seite und der Berechnung), Design, Methodik (Ausarbeitung und Prüfung der Regeln) sowie Recherche (Zerlegung der Wahlprogramme, Suche und Auswertung von Belegen).</p>
-<p class="lead" style="font-size:15.5px">Die Verantwortung liegt beim Betreiber: Jede Regel der Methodik wurde von ihm entschieden und ist im <a href="methodik.html">Entscheidungsprotokoll</a> festgehalten. Jede Bewertung nennt ihren Prüfmaßstab und ihre Quelle, damit sie unabhängig nachgeprüft werden kann. Fehler, auch solche der KI, korrigieren wir nach Hinweis datiert unter <a href="methodik.html#korrekturen">Korrekturen</a> – <a href="#feedback">Feedback</a> ist ausdrücklich erwünscht.</p></section>
-<section class="plain" style="margin-top:32px;max-width:82ch"><div class="label">Leitplanke für Methodikänderungen</div><p style="font-size:15px;color:var(--ink2);margin:8px 0 0">Ein Vorschlag wird übernommen, wenn er die Messung genauer macht, ohne neue Ermessensspielräume oder Sonderregeln zu schaffen. Im Zweifel gilt die einfachere Regel.</p></section>
-<section id="feedback" style="margin-top:48px;max-width:70ch"><h2 class="serif" style="font-size:28px;margin-bottom:12px">Feedback</h2>
+<p class="lead" style="font-size:15.5px">Die Verantwortung liegt beim Betreiber: Jede Regel der Methodik wurde von ihm entschieden und ist im <a href="methodik.html">Entscheidungsprotokoll</a> festgehalten. Jede Bewertung nennt ihren Prüfmaßstab und ihre Quelle, damit sie unabhängig nachgeprüft werden kann. Fehler, auch solche der KI, korrigieren wir nach Hinweis datiert unter <a href="methodik.html#korrekturen">Korrekturen</a> – <a href="#feedback">Feedback</a> ist ausdrücklich erwünscht.</p></div>
+<div class="plain" style="margin-top:24px;max-width:82ch"><div class="label">Leitplanke für Methodikänderungen</div><p style="font-size:15px;color:var(--ink2);margin:8px 0 0">Ein Vorschlag wird übernommen, wenn er die Messung genauer macht, ohne neue Ermessensspielräume oder Sonderregeln zu schaffen. Im Zweifel gilt die einfachere Regel.</p></div></section>
+<section id="feedback" class="blatt"><h2 class="bt">Feedback</h2><div style="max-width:70ch">
 <p class="lead" style="font-size:15.5px">Hinweise auf Fehler, fehlende Belege oder Schwächen der Methodik – bitte mit der Nummer des Vorhabens oder der Zusage (z. B. CDU-06 T3) und möglichst mit Quelle (Bundesgesetzblatt, Drucksache, amtliche Seite). Jede Rückmeldung wird gelesen; berechtigte Korrekturen erscheinen mit Datum.</p>
-<p><a class="btn on" href="mailto:{KONTAKT}?subject=DeliverPolitics%20Feedback">Feedback per E-Mail senden</a></p></section>"""
-    open(os.path.join(OUT, "ueber.html"), "w", encoding="utf-8").write(page("Projekt", body, "", "ueber.html"))
+<p><a class="btn on" href="mailto:{KONTAKT}?subject=DeliverPolitics%20Feedback">Feedback per E-Mail senden</a></p></div></section></div>"""
+    open(os.path.join(OUT, "ueber.html"), "w", encoding="utf-8").write(page("Projekt", body, "", "ueber.html", frei=True))
     ANSCHRIFT = "Hajo Warmbier<br>c/o Autorenglück #74087<br>Albert-Einstein-Str. 47<br>02977 Hoyerswerda"
     body = f"""<section class="prose" style="padding-top:40px"><h1 class="serif" style="font-size:40px;color:var(--ink)">Impressum</h1>
 <p>{ANSCHRIFT}</p>
@@ -1410,24 +1465,31 @@ def lauf(MONTH, OUT, EXTERN):
         os.chmod(os.path.join(OUT, f), 0o644)
     # ---------- Befunde
     os.makedirs(os.path.join(OUT, "befunde"), exist_ok=True)
-    bf = json.load(open(os.path.join(D, "befunde.json"), encoding="utf-8")) if os.path.exists(os.path.join(D, "befunde.json")) else []
-    if not HAUPT: bf = []
+    bf_alle = json.load(open(os.path.join(D, "befunde.json"), encoding="utf-8")) if os.path.exists(os.path.join(D, "befunde.json")) else []
+    # Spotlights je Parlament (Entscheidung 02.12.2026): Feld „parlament“ (Standard: Bund); jeder Lauf erzeugt nur die eigenen, das Archiv zeigt alle.
+    pname = {r["parlament_id"]: r["name"] for r in PARLAMENTE}
+    bpid = lambda b_: b_.get("parlament", HP["parlament_id"])
+    bf = [b_ for b_ in bf_alle if bpid(b_) == PDIR]
     tzmap = {t["tz_id"]: t for t in tzs}
     karten = []
     for b in sorted(bf, key=lambda x: x["id"], reverse=True):
         kh_m = {q: kh[(IDX[q]["index_id"], b["stand"])] for q in IDX}
         ordb = sorted(IDX, key=lambda q: -float(kh_m[q]["actual_exact"]))
-        izeile = "Delivery Index: " + " · ".join(f"{IDX[q]['name']} {kh_m[q]['actual']} % (Kernversprechen {kh[(IDX[q]['index_id'] + '-KERN', b['stand'])]['actual']} %)" for q in ordb)
+        kk_m = {q: kh[(IDX[q]["index_id"] + "-KERN", b["stand"])] for q in IDX} if KERN else {}
+        izeile = (("Delivery Index: " if HAUPT else f"Delivery Index {PARL['name']}: ")
+                  + " · ".join(f"{IDX[q]['name']} {kh_m[q]['actual']} %" + (f" (Kernversprechen {kk_m[q]['actual']} %)" if KERN else "") for q in ordb))
+        b = dict(b, _parl=None if HAUPT else PARL["name"])
+        for pt in b["punkte"]:
+            pt["_kl"] = status(tzmap[pt["tz"]], ST)[1] if pt["tz"] in tzmap else "ok"
         punkte = [(pt, IDX[pk(pt["tz"])]["name"]) for pt in b["punkte"]]
-        kk_m = {q: kh[(IDX[q]["index_id"] + "-KERN", b["stand"])] for q in IDX}
-        idxb = [(IDX[q]["name"], kh_m[q]["actual"], int(kh_m[q]["erfuellt"]) / int(kh_m[q]["gesamt"]), kk_m[q]["actual"]) for q in ordb]
+        idxb = [(IDX[q]["name"], kh_m[q]["actual"], int(kh_m[q]["erfuellt"]) / int(kh_m[q]["gesamt"]), kk_m[q]["actual"] if KERN else None) for q in ordb]
         for fmt in ("quadrat", "story", "quer"):
             if befund_bild(os.path.join(OUT, "befunde", f"{b['id']}-{fmt}.png"), b, punkte, idxb, fmt):
                 os.chmod(os.path.join(OUT, "befunde", f"{b['id']}-{fmt}.png"), 0o644)
         li = ""
         for pt, partei in punkte:
             t = tzmap.get(pt["tz"], {}); tid = pt["tz"]; kurz = tid.rsplit("-", 1)[0] + " " + tid.rsplit("-", 1)[1]
-            li += (f'<div class="tz ok" style="grid-template-columns:110px minmax(0,1fr) 250px"><a class="id" href="../vorhaben/{tid.rsplit("-", 1)[0].lower()}.html#{tid.rsplit("-", 1)[1].lower()}">{e(kurz)}</a>'
+            li += (f'<div class="tz {pt.get("_kl") or "of"}" style="grid-template-columns:110px minmax(0,1fr) 250px"><a class="id" href="../vorhaben/{tid.rsplit("-", 1)[0].lower()}.html#{tid.rsplit("-", 1)[1].lower()}">{e(kurz)}</a>'
                    f'<span><b style="font-weight:600">{e(pt["titel"])}</b> <span style="color:var(--mut)">· {e(partei)}</span><br><span style="font-size:14px;color:var(--ink2)">{e(pt["text"])}</span>'
                    f'<br><span style="font-size:13px;color:var(--mut)">Zusage: „{e(t.get("text_de", ""))}“ · {e(BELEG.get(tid, ""))}</span>{qlink(tid)}</span>'
                    f'<span class="st">{e(status(t, ST)[0]) if t else ""}</span></div>')
@@ -1447,7 +1509,7 @@ def lauf(MONTH, OUT, EXTERN):
         teilen = (f'<section class="plain" id="teilen" style="margin-top:24px"><h2 class="serif" style="font-size:22px">Zum Teilen</h2>'
                   f'<p class="note" style="margin:4px 0 12px">Texte für soziale Netzwerke. Ins Feld klicken, alles markieren (Strg+A bzw. ⌘+A) und kopieren.</p>{felder}</section>') if felder else ""
         body_b = f"""<nav class="pfad" style="padding-top:24px" aria-label="Pfad"><a href="../_aktuell.html">Start</a><span>›</span><a href="../befunde.html">Spotlight</a><span>›</span><span style="color:var(--ink)">{e(b['monat'])}</span></nav>
-<section style="padding-top:26px;max-width:76ch"><div class="label">Spotlight · {e(b['monat'])}</div><h1 class="serif" style="font-size:40px;line-height:1.1;margin:10px 0 12px">{e(b['titel'])}</h1>
+<section style="padding-top:26px;max-width:76ch"><div class="label">Spotlight · {e(PARL['name'])} · {e(b['monat'])}</div><h1 class="serif" style="font-size:40px;line-height:1.1;margin:10px 0 12px">{e(b['titel'])}</h1>
 <p class="lead">{e(b['einleitung'])}</p></section>
 <section style="margin-top:28px"><div style="border-top:1px solid var(--line2)">{li}</div>
 <p class="note" style="margin-top:14px">{e(izeile)} (Stand {de(stichtag_str(b['stand']))}). Spotlights beschreiben, sie bewerten nicht. Auswahl nach festen Anlässen, siehe <a href="../befunde.html#regeln">Regeln</a> (E35).</p></section>
@@ -1455,15 +1517,19 @@ def lauf(MONTH, OUT, EXTERN):
 {teilen}"""
         open(os.path.join(OUT, "befunde", b["id"] + ".html"), "w", encoding="utf-8").write(
             page(f"Spotlight {b['monat']}: {b['titel']}", body_b, "../", "befunde.html", og=f"befunde/{b['id']}-quer.png", ogalt=f"{b['titel']} – {izeile}", pub=b.get("datum")))
-        karten.append(f'<div class="lc" style="grid-template-columns:150px minmax(0,1fr)"><span style="font-size:13px;color:var(--mut)">{e(b["monat"])}</span><span><a href="befunde/{b["id"]}.html" style="font-weight:600">{e(b["titel"])}</a><br><span style="font-size:14px;color:var(--ink2)">{e(b["einleitung"])}</span></span></div>')
-    body_a = f"""<section style="padding-top:40px;max-width:76ch"><h1 class="h48" style="margin-bottom:12px">Spotlight</h1>
-<p class="lead">Jeden Monat ein Ausschnitt aus dem Index – kurz, belegt und zum Teilen.</p></section>
-<section style="margin-top:28px"><div style="border-top:1px solid var(--line2)">{"".join(karten) or '<p class="note">Noch keine Spotlights.</p>'}</div></section>
-<section id="regeln" class="plain" style="margin-top:48px;max-width:76ch"><div class="label">Regeln für Spotlights</div>
+    # Archiv „Alle Spotlights“: alle Parlamente, je Eintrag gekennzeichnet (Seiten der Länder erzeugt deren Lauf)
+    psort = {r["parlament_id"]: int(r["sortierung"]) for r in PARLAMENTE}
+    for b in sorted(bf_alle, key=lambda x: (-int(x["stand"].replace("-", "")), psort.get(bpid(x), 99), x["id"])):
+        karten.append(f'<div class="lc" style="grid-template-columns:150px minmax(0,1fr)"><span style="font-size:13px;color:var(--mut)">{e(b["monat"])}<br>{e(pname.get(bpid(b), ""))}</span><span><a href="befunde/{b["id"]}.html" style="font-weight:600">{e(b["titel"])}</a><br><span style="font-size:14px;color:var(--ink2)">{e(b["einleitung"])}</span></span></div>')
+    body_a = f"""{seitenkopf("SPOTLIGHT", "Spotlight", "Jeden Monat ein Ausschnitt aus dem Index – kurz, belegt und zum Teilen", [("alle", "Alle Spotlights"), ("regeln", "Regeln")])}
+<div class="wrap grau seite"><section id="alle" class="blatt"><h2 class="bt">Alle Spotlights</h2><p class="lead" style="margin:0 0 16px">Bund und Länder haben jeweils eigene Spotlights.</p>
+<div style="border-top:1px solid var(--line2)">{"".join(karten) or '<p class="note">Noch keine Spotlights.</p>'}</div></section>
+<section id="regeln" class="blatt"><h2 class="bt">Regeln für Spotlights</h2>
 <ul style="font-size:15px;color:var(--ink2);margin:8px 0 0;padding-left:18px"><li>Auswahl nach festen Anlässen: neu erfüllt, neu gebrochen oder Frist verfehlt, demnächst wirksam, auffällige Kapitelwerte, Kernversprechen erfüllt oder gebrochen, Monatsbilanz.</li>
 <li>Alle gemessenen Parteien kommen über die Zeit etwa gleich oft vor, mit positiven wie negativen Spotlights. Das Archiv auf dieser Seite macht das nachprüfbar.</li>
-<li>Spotlights beschreiben, sie bewerten nicht. Jedes Spotlight verweist auf die Zusagen und ihre Belege.</li></ul></section>"""
-    open(os.path.join(OUT, "befunde.html"), "w", encoding="utf-8").write(page("Spotlight", body_a, "", "befunde.html"))
+<li>Spotlights beschreiben, sie bewerten nicht. Jedes Spotlight verweist auf die Zusagen und ihre Belege.</li>
+<li>Bund und jedes Land haben eigene Spotlights; ein Spotlight zeigt nur ein Parlament. Die Ausgewogenheit gilt je Parlament.</li></ul></section></div>"""
+    open(os.path.join(OUT, "befunde.html"), "w", encoding="utf-8").write(page("Spotlight", body_a, "", "befunde.html", frei=True))
 
     global OGALT
     eintr = [(IDX[q]["name"], stat[q]["rund"], stat[q]["k"], stat[q]["n"]) for q in ORD]
@@ -1509,7 +1575,9 @@ def lauf(MONTH, OUT, EXTERN):
     def beschreibung(rel_, h):
         st_ = f"Stand {STD}"
         if rel_ == "index.html":
-            return f"Versprochen. Gehalten? Delivery Index ({st_}): {gw} der Zusagen aus dem eigenen Wahlprogramm erfüllt – jede Zusage gegen geltendes Recht geprüft."
+            land_ = "".join(f"; {x_['P']['name']}: " + ", ".join(f"{x_['IDX'][q]['name']} {x_['stat'][q]['rund']} %" for q in x_["ORD"]) for x_ in EXTERN)
+            return (f"Versprochen. Gehalten? Delivery Index ({st_}) – Bund: {gw}{land_} der Zusagen aus dem eigenen Wahlprogramm erfüllt – jede Zusage gegen geltendes Recht geprüft."
+                    if EXTERN else f"Versprochen. Gehalten? Delivery Index ({st_}): {gw} der Zusagen aus dem eigenen Wahlprogramm erfüllt – jede Zusage gegen geltendes Recht geprüft.")
         if rel_ == f"{PDIR}/index.html":
             return f"{PARL['langname']}, {PARL['wahlperiode']}. Wahlperiode: Delivery Index {gw} ({st_}), Verlauf seit der Wahl, Themen und demnächst wirksame Zusagen."
         for q in IDX:
@@ -1557,13 +1625,13 @@ def lauf(MONTH, OUT, EXTERN):
     if not HAUPT:
         # weiteres Parlament: nur dessen Ordner (und Programmkopien) behalten; alles Übrige erzeugt der Hauptlauf
         for name in os.listdir(OUT):
-            if name not in (PDIR, "programme"):
+            if name not in (PDIR, "programme", "spotlight"):
                 p_ = os.path.join(OUT, name)
                 shutil.rmtree(p_) if os.path.isdir(p_) else os.remove(p_)
         if not KERN and os.path.exists(os.path.join(OUT, PDIR, "kernversprechen.html")): os.remove(os.path.join(OUT, PDIR, "kernversprechen.html"))
         if fehlende_pdf: print("Hinweis – Programmkopien nicht im Build enthalten:", ", ".join(fehlende_pdf))
         return dict(P=PARL, dir=OUT, IDX=dict(IDX), ORD=list(ORD), stat=stat, monat=sorted(changes.get(MONTH, [])), start=months[0],
-                    teile=ST_TEILE, pmeta=PMETA, wpz=WPZ, neu=len(NEU_MONAT))
+                    teile=ST_TEILE, pmeta=PMETA, wpz=WPZ, neu=len(NEU_MONAT), spot=spot)
     for x in EXTERN:  # Ordner der weiteren Parlamente übernehmen
         shutil.copytree(x["dir"], OUT, dirs_exist_ok=True); shutil.rmtree(x["dir"])
     PRIO9 = {f"{PDIR}/index.html"} | {x["P"]["parlament_id"] + "/index.html" for x in EXTERN}

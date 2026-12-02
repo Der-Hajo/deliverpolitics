@@ -1,4 +1,4 @@
-:root{--bg:#F6F7F7;--ink:#16191C;--ink2:#39424A;--mut:#5F6A72;--line:#DEE3E6;--line2:#BFC9CE;--card:#FFFFFF;--acc:#2F5D62;--acc2:#1F4F47;--ok:#28695E;--be:#875C08;--br:#B0362A;--no:#AAB4BA;--soft:#E9EDEF;--landbg:#E4EEEC}
+:root{--bg:#F6F7F7;--ink:#16191C;--ink2:#39424A;--mut:#5F6A72;--line:#DEE3E6;--line2:#BFC9CE;--card:#FFFFFF;--acc:#2F5D62;--acc2:#1F4F47;--ok:#28695E;--be:#875C08;--br:#B0362A;--no:#AAB4BA;--soft:#E9EDEF;--landbg:#E4EEEC;--bund:#1F3A5F;--bund2:#162C49;--bundbg:#E8EDF3;--bundband:#F3F6F9}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
 a{color:var(--acc);text-underline-offset:3px}a:hover{color:var(--ink)}
@@ -152,7 +152,13 @@ a.brlink{color:var(--br)}
 footer.foot{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:14px;color:var(--mut);line-height:1.9}
 footer.foot a{color:var(--acc)}
 /* ---- Erscheinungsbild 11/2026: Startseite und Parlamentsübersichten ---- */
-.band{background:var(--card);border-top:8px solid var(--ink);border-bottom:1px solid var(--line)}
+.band{background:var(--bundband);border-top:8px solid var(--bund);border-bottom:1px solid var(--line)}
+.band.kopf{background:var(--card)}
+.band.kopf.neutral{border-top-color:var(--line2)}.ebene.neutral{color:var(--ink2);border-color:var(--ink2)}
+.blatt{background:#fff;border:1px solid var(--line);padding:28px 30px;margin-top:24px;scroll-margin-top:12px}.blatt:last-child{margin-bottom:56px}
+.blatt>h2.bt{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:28px;margin:0 0 14px;color:var(--ink)}
+.schritte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin:18px 0}
+.schritte>div{border:1px solid var(--line);padding:18px 20px;display:flex;flex-direction:column;gap:8px}.schritte b{font-family:Georgia,serif;font-size:20px}.schritte span{font-size:15px;color:var(--ink2)}
 .band.land{background:var(--landbg);border-top-color:var(--acc);border-bottom:0}
 .band.land.kopf{background:var(--card);border-bottom:1px solid var(--line)}
 .bandin{max-width:1180px;margin:0 auto;padding:40px 24px 56px;display:flex;flex-direction:column;gap:28px}
@@ -160,7 +166,7 @@ footer.foot a{color:var(--acc)}
 .pfad{font-size:14px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap}
 .pkopf{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px}
 .pk1{display:flex;flex-direction:column;gap:8px;min-width:0}
-.ebene{align-self:flex-start;background:var(--ink);color:#fff;font-size:13px;font-weight:700;letter-spacing:.1em;padding:4px 10px}
+.ebene{align-self:flex-start;background:#fff;color:var(--bund);border:1.5px solid var(--bund);font-size:13px;font-weight:700;letter-spacing:.1em;padding:3px 9px}
 .ebene.land{background:#fff;color:var(--acc2);border:1.5px solid var(--acc);padding:3px 9px}
 .ptit{display:flex;align-items:center;gap:16px}.ptit svg{color:var(--acc);flex:none}
 .ptit h1,.ptit h2,.ptit h3{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-weight:700;margin:0;line-height:1.05}
@@ -169,7 +175,7 @@ footer.foot a{color:var(--acc)}
 .flagge{display:flex;flex-direction:column;width:60px;height:40px;border:1px solid var(--line2);box-sizing:content-box;flex:none}
 .flagge span{display:block;flex:1}.flagge.kl{width:48px;height:32px}.flagge.gr{width:66px;height:44px}
 .wpz{display:flex;flex-direction:column;gap:6px;min-width:260px;font-size:14px;color:var(--ink2)}
-.wpb{display:flex;height:8px;background:var(--soft)}.wpb span{display:block;background:var(--ink)}.wpb.land span{background:var(--acc)}
+.wpb{display:flex;height:8px;background:var(--soft)}.wpb span{display:block;background:var(--bund)}.wpb.land span{background:var(--acc)}
 .h26,.h28,.h34{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-weight:700;margin:0;line-height:1.2}
 .h26{font-size:26px}.h28{font-size:28px}.h34{font-size:34px}
 .sub{font-size:14px;color:var(--mut)}.sub15{font-size:15px;color:var(--mut)}
@@ -202,23 +208,24 @@ footer.foot a{color:var(--acc)}
 .tli:hover{color:var(--ink)}.tli:hover .tlt>span:first-child{text-decoration:underline}
 .tld{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:14px;color:var(--mut);min-width:52px;padding-top:2px;flex:none}.tld.lang{min-width:84px}
 .tlt{display:flex;flex-direction:column;gap:3px;font-size:16px;line-height:1.35;min-width:0}.tlw{font-size:13px;color:var(--mut)}
-.knopf{align-self:flex-start;background:var(--ink);color:#fff;padding:12px 20px;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-.knopf:hover{color:#fff;background:#000}.knopf.land{background:var(--acc)}.knopf.land:hover{background:var(--acc2)}
+.knopf{align-self:flex-start;background:var(--bund);color:#fff;padding:12px 20px;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.knopf:hover{color:#fff;background:var(--bund2)}.knopf.land{background:var(--acc)}.knopf.land:hover{background:var(--acc2)}
 .hero2{padding:52px 0 28px;display:flex;flex-direction:column;gap:16px;max-width:800px}
 .hero2 h1{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:64px;line-height:1.02;font-weight:700}
 .hero2 p{margin:0;font-size:20px;line-height:1.5;color:var(--ink2)}.hero2 a{font-weight:600;font-size:17px}
 .ecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;padding-bottom:20px}
-.ecard{background:var(--ink);color:#fff;padding:24px 28px;display:flex;flex-direction:column;gap:10px;text-decoration:none}
-.ecard:hover{color:#fff;background:#000}
+.ecard{background:var(--bundbg);color:var(--ink);border:2px solid var(--bund);padding:22px 26px;display:flex;flex-direction:column;gap:10px;text-decoration:none}
+.ecard:hover{color:var(--ink);background:#DCE4EE}
 .ecard .ek{display:flex;align-items:center;gap:10px}.ecard .ekt{font-size:13px;letter-spacing:.1em;font-weight:700}
-.ecard .ef{margin-left:auto;display:flex;gap:6px}.ecard .flagge{border-color:#fff}
-.ecard .et{font-family:Georgia,serif;font-size:30px;font-weight:700}.ecard .es{font-size:16px;color:#DEE3E6}.ecard .ew{font-weight:600}
+.ecard .ef{margin-left:auto;display:flex;gap:6px}.ecard .flagge{border-color:var(--mut)}
+.ecard .et{font-family:Georgia,serif;font-size:30px;font-weight:700}.ecard .es{font-size:16px;color:var(--ink2)}.ecard .ew{font-weight:600}
+.ecard .ekt,.ecard .ew{color:var(--bund)}.ecard svg{color:var(--bund)}
 .ecard.land{background:var(--landbg);color:var(--ink);border:2px solid var(--acc);padding:22px 26px}.ecard.land:hover{color:var(--ink);background:#D9E7E4}
 .ecard.land .ekt,.ecard.land .ew{color:var(--acc2)}.ecard.land .es{color:var(--ink2)}.ecard.land .flagge{border-color:var(--mut)}.ecard.land svg{color:var(--acc)}
 .neu{background:#fff;border:1px solid var(--line);padding:16px 24px;display:flex;gap:12px 28px;flex-wrap:wrap;align-items:center;margin-bottom:56px;font-size:16px}
 .neu .nl{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
 .neu .nz{display:flex;align-items:center;gap:8px}.neu .mehr{margin-left:auto}
-.marke{background:var(--ink);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;padding:3px 8px}
+.marke{background:#fff;color:var(--bund);border:1.5px solid var(--bund);font-size:12px;font-weight:700;letter-spacing:.06em;padding:2px 7px}
 .marke.land{background:#fff;color:var(--acc2);border:1.5px solid var(--acc);padding:2px 7px}
 .lzahl{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--ink2)}
 .lseg{display:flex;gap:6px}.lseg span{width:34px;height:12px;display:block;box-sizing:border-box;border:1.5px dashed var(--mut)}.lseg .an{background:var(--acc);border:0}
@@ -346,6 +353,8 @@ a.chip:hover{background:var(--soft);color:var(--ink)}.chip.leer{border-color:var
 .umon{padding-top:36px;scroll-margin-top:8px}.ubox{padding:0 20px}.ubox .ch:last-child{border-bottom:0}
 .weiter{padding:32px 0 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.weiter .knopf{align-self:auto}
 @media (max-width:640px){
+ .zs,.st{white-space:normal;flex:0 1 auto;min-width:0}
+ .blatt{padding:20px 18px}.blatt>h2.bt{font-size:24px}
  header.top{padding:18px 0 12px}.brand{font-size:21px}
  nav.main{gap:2px 18px}nav.main a{font-size:15px;padding:8px 0 4px}
  .tabs{font-size:15px}.tabs a{padding:10px 10px}.subw .subtitel{flex-basis:100%;padding-top:8px}

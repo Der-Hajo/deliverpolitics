@@ -45,10 +45,19 @@ Das Programm, das die Seiten erzeugt, und seine Eingabedaten liegen seit Novembe
 Mit Python 3 und den Paketen `markdown` und `Pillow` (für die Vorschaubilder), im Repo-Ordner:
 
 ```
-python3 tools/build_site.py --stand 2026-10 --out ../site-build
+python3 tools/build_site.py --stand 2026-11 --out ../site-build
 ```
 
 `--stand` ist der letzte ausgewiesene Monat. Der Zielordner muss außerhalb des Repos liegen; er wird vor jedem Lauf gelöscht. Danach wird sein Inhalt in den Repo-Ordner übernommen (ohne `tools/`, `CNAME`, `README.md`, `CHANGELOG.md`). Welche Parlamente erzeugt werden, steht in `tools/daten/parlamente.csv` (Status „aktiv“).
+
+Weitere Programme in `tools/` (seit Dezember 2026):
+
+| Aufruf | Zweck |
+|---|---|
+| `python3 tools/data_build.py --bis 2026-11` | Monatsreihe berechnen (`kpi_history.csv`, `item_history.csv`) und Daten prüfen; mit `--feststellen` wird der letzte Monat eingefroren |
+| `python3 tools/qa_static.py ../site-build` | Erzeugte Seiten prüfen: Links, Anker, IDs, Überschriften, Titel (braucht `beautifulsoup4`) |
+| `node tools/qa_dyn.js ../site-build` | Erzeugte Seiten im Browser prüfen: Handy-Breite, Konsolenfehler, Kontrast, Tastaturfokus (braucht Node.js und Playwright) |
+| `python3 tools/make_icons.py` | Ersatz-Icons erzeugen, nur falls die Originale in `tools/icon/` fehlen |
 
 ## Wie werden Änderungen veröffentlicht?
 

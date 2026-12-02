@@ -62,5 +62,55 @@
       "whatsapp": "Versprochen. Gehalten? Im Oktober wurden vier Wahlversprechen wirksam – drei der SPD, eins der CDU/CSU. Mit Belegen: https://deliverpolitics.org/spotlight/2026-10.html",
       "status": "Versprochen. Gehalten? Mehr auf deliverpolitics.org"
     }
+  },
+  {
+    "id": "2026-11",
+    "datum": "2026-12-02",
+    "monat": "November 2026",
+    "stand": "2026-11",
+    "titel": "Zwei Zusagen im November wirksam",
+    "einleitung": "Im November 2026 sind zwei weitere Zusagen aus den Wahlprogrammen wirksam geworden – je eine der SPD und der CDU/CSU.",
+    "punkte": [
+      {
+        "tz": "SPD-14-T6",
+        "titel": "Ausländerzentralregister modernisiert",
+        "text": "Automatisierte Datenübermittlung über das Register. Gilt seit 01.11.2026."
+      },
+      {
+        "tz": "CDU-10-T7",
+        "titel": "Berufsanerkennung beschleunigt",
+        "text": "Schnellere Anerkennung ausländischer Abschlüsse in Heilberufen. Gilt seit 01.11.2026."
+      }
+    ],
+    "beitraege": {
+      "linkedin": "Versprochen. Gehalten?\n\nIm November 2026 sind zwei weitere Zusagen aus den Wahlprogrammen wirksam geworden – je eine der SPD und der CDU/CSU:\n\n✅ SPD: Das Ausländerzentralregister wird zur Informationsplattform ausgebaut. Seit 01.11.2026 läuft die Datenübermittlung automatisiert.\n✅ CDU/CSU: Die Anerkennung ausländischer Berufsabschlüsse in Heilberufen ist beschleunigt (gilt seit 01.11.2026).\n\nStand des Delivery Index (30.11.2026): Die SPD hat 38 %, die CDU/CSU 30 % der Zusagen aus ihrem eigenen Wahlprogramm eingelöst.\n\nDeliverPolitics prüft jede Zusage gegen geltendes Recht und verlinkt den Beleg. Ein unabhängiges Projekt in der Beta-Phase – Feedback ist willkommen.\n\n👉 https://deliverpolitics.org/spotlight/2026-11.html\n\n#Wahlversprechen #Bundestag #Transparenz #Politik",
+      "instagram": "Versprochen. Gehalten? Zwei Zusagen aus den Wahlprogrammen sind im November wirksam geworden – je eine der SPD und der CDU/CSU.\n\n✅ SPD: Ausländerzentralregister modernisiert\n✅ CDU/CSU: Berufsanerkennung in Heilberufen beschleunigt\n\nDelivery Index am 30.11.2026: SPD 38 %, CDU/CSU 30 % des eigenen Wahlprogramms umgesetzt. Jede Zusage mit Beleg auf deliverpolitics.org (Link in der Bio).\n\n#Wahlversprechen #Bundestag #Politik #Transparenz #Demokratie",
+      "story": "Link-Sticker auf: https://deliverpolitics.org/spotlight/2026-11.html",
+      "whatsapp": "Versprochen. Gehalten? Im November wurden zwei Wahlversprechen wirksam – je eins der SPD und der CDU/CSU. Mit Belegen: https://deliverpolitics.org/spotlight/2026-11.html",
+      "status": "Versprochen. Gehalten? Mehr auf deliverpolitics.org"
+    }
+  },
+  {
+    "id": "2026-11-bw",
+    "parlament": "baden-wuerttemberg-18",
+    "datum": "2026-12-02",
+    "monat": "November 2026",
+    "stand": "2026-11",
+    "titel": "Ab 1. Januar: neue Mietpreisbremse",
+    "einleitung": "In Baden-Württemberg gilt ab 1. Januar 2027 eine neue Gebietskulisse für die Mietpreisbremse – eine Zusage der Grünen. Die Verordnung ist seit 12.11.2026 verkündet.",
+    "punkte": [
+      {
+        "tz": "BW-GRU-4.2-T1",
+        "titel": "Neue Gebietskulisse für die Mietpreisbremse",
+        "text": "133 Gemeinden, neu sind Mannheim, Konstanz und Kehl. Gilt ab 01.01.2027."
+      }
+    ],
+    "beitraege": {
+      "linkedin": "Versprochen. Gehalten? – Baden-Württemberg\n\nAb 1. Januar 2027 gilt in Baden-Württemberg eine neue Gebietskulisse für die Mietpreisbremse. Die Grünen hatten im Wahlprogramm zugesagt, angespannte Wohnungsmärkte zu identifizieren und eine belastbare Gebietskulisse zu erarbeiten.\n\n🕑 Die Verordnung ist seit 12.11.2026 verkündet und umfasst 133 Gemeinden, neu sind Mannheim, Konstanz und Kehl. Im Index zählt die Zusage ab dem Tag, an dem die Verordnung gilt.\n\nStand des Delivery Index Baden-Württemberg (30.11.2026): Die Grünen haben 14 %, die CDU 11 % der Zusagen aus ihrem eigenen Wahlprogramm eingelöst.\n\nDeliverPolitics prüft jede Zusage gegen geltendes Recht und verlinkt den Beleg. Ein unabhängiges Projekt in der Beta-Phase – Feedback ist willkommen.\n\n👉 https://deliverpolitics.org/spotlight/2026-11-bw.html\n\n#Wahlversprechen #Landtag #BadenWürttemberg #Transparenz",
+      "instagram": "Versprochen. Gehalten? Ab 1. Januar 2027 gilt in Baden-Württemberg eine neue Gebietskulisse für die Mietpreisbremse – eine Zusage der Grünen.\n\n🕑 133 Gemeinden, neu sind Mannheim, Konstanz und Kehl\n\nDelivery Index Baden-Württemberg am 30.11.2026: Grüne 14 %, CDU 11 % des eigenen Wahlprogramms umgesetzt. Jede Zusage mit Beleg auf deliverpolitics.org (Link in der Bio).\n\n#Wahlversprechen #Landtag #BadenWürttemberg #Politik #Transparenz",
+      "story": "Link-Sticker auf: https://deliverpolitics.org/spotlight/2026-11-bw.html",
+      "whatsapp": "Versprochen. Gehalten? Ab 1. Januar gilt in Baden-Württemberg eine neue Mietpreisbremse – eine Zusage der Grünen. Mit Beleg: https://deliverpolitics.org/spotlight/2026-11-bw.html",
+      "status": "Versprochen. Gehalten? Mehr auf deliverpolitics.org"
+    }
   }
 ]
