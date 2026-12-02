@@ -1,5 +1,5 @@
 # DeliverPolitics – statische Prüfung der erzeugten Website: python3 tools/qa_static.py <site-ordner>
-# Prüft: tote interne Links, fehlende Anker, doppelte IDs, Überschriftenfolge, lang, alt, Seitentitel, Dateigrößen, externe Domains.
+# Prüft: Mouseover an allen Statusbalken (Nr. 34), tote interne Links, fehlende Anker, doppelte IDs, Überschriftenfolge, lang, alt, Seitentitel, Dateigrößen, externe Domains.
 import os, re, sys
 from collections import Counter, defaultdict
 from bs4 import BeautifulSoup
@@ -11,6 +11,7 @@ for dp, _, fs in os.walk(OUT):
             rel = os.path.relpath(os.path.join(dp, f), OUT).replace(os.sep, "/")
             pages[rel] = BeautifulSoup(open(os.path.join(dp, f), encoding="utf-8").read(), "html.parser")
 ids = {r: {t["id"] for t in s.find_all(id=True)} for r, s in pages.items()}
+mo_fehler = []; mo_ok = [0]
 probleme = defaultdict(list); extern = Counter(); titles = Counter(); nlinks=0
 for r, s in pages.items():
     if s.html.get("lang") != "de": probleme[r].append("lang fehlt")
@@ -38,9 +39,17 @@ for r, s in pages.items():
             probleme[r].append(f"toter Link {h}")
         elif anker and ziel in ids and anker not in ids[ziel]:
             probleme[r].append(f"Anker fehlt {h}")
+    # Mouseover (Nr. 34): jeder Statusbalken muss je Abschnitt eine Liste mit Links zu den Zusagen haben
+    for bar in s.select("span.stk, span.gbar"):
+        segs = bar.select(".gseg")
+        if segs and not bar.select("[tabindex]"): continue  # leerer Balken („keine Zusage“), nichts aufzulisten
+        if not segs or any(not g.select(".gpop a") for g in segs):
+            probleme[r].append("Balken ohne Mouseover"); mo_fehler.append(r)
+        else: mo_ok[0] += 1
     for d in s.find_all("details"):
         if not d.find("summary"): probleme[r].append("details ohne summary")
 print("Seiten:", len(pages), "interne Links/Anker:", nlinks)
+print("Balken mit Mouseover:", mo_ok[0], "· ohne:", len(mo_fehler), ("FEHLER " + ", ".join(sorted(set(mo_fehler))[:5])) if mo_fehler else "")
 dup = [t for t, n in titles.items() if n > 1]
 print("Doppelte Titel:", dup or "keine")
 n = sum(len(v) for v in probleme.values())

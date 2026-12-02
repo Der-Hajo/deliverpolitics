@@ -999,9 +999,8 @@ def lauf(MONTH, OUT, EXTERN):
     def stk(c, n, kl="", tl=None, rel=""):
         """Gestapelter Balken: erfüllt und beschlossen links, gebrochen oder Frist verfehlt am rechten Rand (Entscheidung 15.11.2026), dazwischen offen.
         Gilt für alle Balken, die auf 100 % der Zusagen gerechnet sind (Parteien, Kernversprechen, Kapitel)."""
-        if tl is None:
-            seg = "".join(f'<span class="{cl}" style="width:{100 * c[cl] / n:.2f}%"></span>' for cl in ("ok", "be", "br") if c[cl])
-            return f'<span class="stk{" " + kl if kl else ""}" aria-hidden="true">{seg}</span>'
+        if tl is None:  # Pflicht seit 02.12.2026: jeder Balken braucht die Liste der Zusagen für das Mouseover (Nr. 34)
+            raise SystemExit("Abbruch – stk() ohne Liste der Zusagen aufgerufen: Balken hätte kein Mouseover. Bitte tl (und rel) mitgeben.")
         # mit Liste (Nr. 34): Mouseover, Antippen oder Tab-Fokus zeigt die Zusagen des Abschnitts als Links
         rows = zrows(tl); n = len(rows); segs, pos, zus = [], 0, []
         for cl, lab in GRUPPEN_B:
