@@ -2,6 +2,10 @@
 
 Hier steht jede Änderung an der veröffentlichten Website mit Datum und einem Satz. Neueste Einträge zuerst. Inhaltliche und methodische Änderungen stehen zusätzlich im Abschnitt „Korrekturen“ der Seite „So messen wir“ bzw. im monatlichen Update.
 
+## 2026-12-02 (2)
+
+- Korrektur: Die Balken auf Startseite, Länderseite, Übersichten, Partei-, Kernversprechen- und Vorhabenseiten zeigen wieder beim Überfahren, Antippen oder per Tab die Liste der Zusagen je Status (seit dem neuen Erscheinungsbild vom November fehlte das). Die Zeilen der Parteien auf der Startseite bleiben als Ganzes anklickbar.
+
 ## 2026-12-02
 
 - Monatsupdate November 2026 (Stand 30.11.2026), festgestellt: SPD 37,9 % (66 von 174 Zusagen, vorher 37,4 %), CDU/CSU 30,1 % (101 von 335, vorher 29,9 %), Kernversprechen CDU/CSU 35,1 %, SPD 0 %; Baden-Württemberg: Grüne 13,6 % (30 von 221), CDU 10,5 % (27 von 256), beide unverändert.
