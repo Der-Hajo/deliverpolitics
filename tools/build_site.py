@@ -213,6 +213,85 @@ START_JS = r"""
 })();
 """
 
+TOUR_JS = r"""
+(function () {
+  "use strict";
+  var root = document.getElementById("tour");
+  if (!root) return;
+  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  var steps = [].slice.call(root.querySelectorAll(".ts")), last = steps.length - 1, cur = 0;
+  root.classList.add("js");
+  var prog = root.querySelector(".tprog"), nav = root.querySelector(".tnav");
+  prog.textContent = ""; steps.forEach(function () { prog.appendChild(el("i")); });
+  var prev = el("button", "tprev", "Zurück"), next = el("button", "sbtn tnext", "Weiter"), zaehl = el("span", "tzaehl");
+  prev.type = "button"; next.type = "button"; nav.textContent = ""; nav.appendChild(prev); nav.appendChild(zaehl); nav.appendChild(next);
+  function zeige(n, fokus) {
+    cur = Math.max(0, Math.min(last, n));
+    steps.forEach(function (s, k) { s.hidden = k !== cur; });
+    [].forEach.call(prog.children, function (d, k) { d.className = k <= cur ? "an" : ""; });
+    zaehl.textContent = "Schritt " + (cur + 1) + " von " + (last + 1);
+    prev.style.visibility = cur === 0 ? "hidden" : "visible"; next.style.display = cur === last ? "none" : "";
+    if (fokus) { var h = steps[cur].querySelector("h2"); if (h) h.focus(); window.scrollTo(0, root.getBoundingClientRect().top + window.pageYOffset - 16); }
+  }
+  prev.addEventListener("click", function () { zeige(cur - 1, true); });
+  next.addEventListener("click", function () { zeige(cur + 1, true); });
+  zeige(0, false);
+
+  // Schritt 1 und 2: dieselbe Zusage aus einer kleinen festen Auswahl (je Partei zwei erfüllte, eine offene)
+  var bsp = document.getElementById("t-bsp"), pruef = document.getElementById("t-pruef");
+  fetch(root.getAttribute("data-json")).then(function (r) { return r.json(); }).then(function (d) {
+    var ids = JSON.parse(root.getAttribute("data-auswahl") || "[]");
+    var pool = d.filter(function (z) { return ids.indexOf(z.u) >= 0 && (z.s === "ok" || z.s === "of"); });
+    if (!pool.length) pool = d.filter(function (z) { return (z.s === "ok" || z.s === "of") && z.m && z.a && z.t.length <= 80; });
+    var z = pool[Math.floor(Math.random() * pool.length)];
+    bsp.textContent = "";
+    bsp.appendChild(el("div", "smeta", z.p + " · Kapitel: " + z.k));
+    bsp.appendChild(el("div", "sver", z.v));
+    bsp.appendChild(el("h3", "sfrage", z.t));
+    var opt = el("div", "sopt"), res = el("div", "sres"); res.hidden = true;
+    var AUSW = [["ok", "Schon umgesetzt"], ["of", "Noch nicht umgesetzt"]];
+    AUSW.forEach(function (a) {
+      var b = el("button", a[0], a[1]); b.type = "button"; b.setAttribute("data-s", a[0]);
+      b.addEventListener("click", function () {
+        var gut = a[0] === z.s;
+        opt.querySelectorAll("button").forEach(function (x) {
+          x.disabled = true; var xs = x.getAttribute("data-s"), tag = "";
+          if (xs === z.s) { x.classList.add("richtig"); tag = xs === a[0] ? "Dein Tipp · richtig" : "Richtig"; }
+          else if (xs === a[0]) { x.classList.add("falsch"); tag = "Dein Tipp · falsch"; }
+          if (tag) x.appendChild(el("span", "stag", tag));
+        });
+        var p = el("p"); p.appendChild(el("strong", null, gut ? "Richtig. " : "Nicht ganz. "));
+        p.appendChild(document.createTextNode(gut ? "Stand: " + z.l + "." : "Du hast „" + a[1] + "“ gewählt. Stand: " + z.l + "."));
+        res.textContent = ""; res.appendChild(p);
+        res.appendChild(el("p", "smeta", "Mit „Weiter“ siehst du, woran der Stand festgemacht wird."));
+        res.hidden = false; next.focus();
+      });
+      opt.appendChild(b);
+    });
+    bsp.appendChild(opt); bsp.appendChild(res);
+    pruef.textContent = "";
+    pruef.appendChild(el("div", "smeta", z.p + " · Kapitel: " + z.k));
+    pruef.appendChild(el("div", "sver", z.v));
+    pruef.appendChild(el("h3", "sfrage", z.t));
+    pruef.appendChild(el("span", "lab", "Prüfmaßstab")); pruef.appendChild(el("p", null, z.m));
+    pruef.appendChild(el("span", "lab", "Rechtsakt · Beleg")); pruef.appendChild(el("p", null, z.a));
+    var st = el("p"); st.appendChild(el("strong", null, "Stand: ")); st.appendChild(document.createTextNode(z.l + ". ")); var l = el("a", "mehr", "Zur Zusage →"); l.href = z.u; st.appendChild(l); pruef.appendChild(st);
+  }).catch(function () {
+    bsp.textContent = "Die Beispiel-Zusage konnte nicht geladen werden. Du kannst trotzdem mit „Weiter“ fortfahren.";
+    pruef.textContent = "Zu jeder Zusage steht vorab fest, wann sie als erfüllt gilt (Prüfmaßstab), und welcher Rechtsakt das belegt.";
+  });
+
+  // Schritt 4: Thema wählen
+  var chips = root.querySelectorAll(".tchips button"), panels = root.querySelectorAll(".tpanel");
+  function thema(t) {
+    chips.forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-t") === t ? "true" : "false"); });
+    panels.forEach(function (p) { p.hidden = p.getAttribute("data-t") !== t; });
+  }
+  chips.forEach(function (c) { c.addEventListener("click", function () { thema(c.getAttribute("data-t")); }); });
+  if (chips.length) thema(chips[0].getAttribute("data-t"));
+})();
+"""
+
 MOSAIK_JS = r"""
 (function () {
   "use strict";
@@ -593,6 +672,16 @@ footer.foot a{color:var(--acc)}
 .mdkopf{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.mdk{font-size:14px;color:var(--ink2)}.mx{font:inherit;font-weight:600;background:#fff;border:1px solid var(--ink);padding:0 12px;min-height:44px;cursor:pointer;flex:none}
 .mdt{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:21px;line-height:1.3;font-weight:700;margin:8px 0}.mds{margin:0 0 8px}.mdetail p{margin:0 0 8px}.mdetail .lab{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
 @media (prefers-reduced-motion:reduce){.mdetail{scroll-behavior:auto}}
+.tour{max-width:760px;margin:24px 0 56px}.tour .sbox .lab{margin-top:12px}.tour .ts{padding:4px 0 8px}.tour.js .ts[hidden]{display:none}
+.tour h2{margin:6px 0 14px}.tour h2:focus{outline:none}.tk{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.tprog{display:flex;gap:4px;margin:0 0 20px}.tprog i{flex:1;height:4px;background:var(--line)}.tprog i.an{background:var(--ink)}
+.tnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}.tzaehl{font-size:14px;color:var(--mut)}
+.tprev{font:inherit;font-weight:600;min-height:44px;padding:0 20px;background:#fff;color:var(--ink);border:1px solid var(--line2);cursor:pointer}
+.tour .sbox .lab,.tour .sres .lab{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.tzahl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}.tzahl>div{background:#fff;border:1px solid var(--line);padding:16px 18px}
+.tzahl b{display:block;font:400 44px/1.1 Georgia,"Times New Roman",serif}.tzahl span{display:block;font-size:15px;color:var(--ink2)}
+.tlinks{display:grid;gap:10px;margin:12px 0 0}.tlinks a{display:block;background:#fff;border:1px solid var(--line);padding:14px 18px;font-weight:600;color:var(--ink)}
+.tour .tdt{margin:0}.tour .tdt .tchips{margin-top:12px}
 .spiel,.dthema{margin:0 0 56px}.spiel h2,.dthema h2{margin:0 0 6px}.spiel .sl,.dthema .sl{color:var(--ink2);margin:0 0 16px;max-width:62ch}
 .sbox{background:#fff;border:1px solid var(--line);padding:20px 24px}
 .sk1{display:flex;justify-content:space-between;gap:12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
@@ -744,7 +833,7 @@ h1,h2,h3,h4,p,li{hyphens:auto;-webkit-hyphens:auto}.zitt{hyphens:none}
 .wisch{display:none;margin:0 0 6px;font-size:14px;color:var(--mut)}
 @media (max-width:640px){
  nav.main{flex-wrap:nowrap;overflow-x:auto;gap:2px 14px;white-space:nowrap}
- .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:center;font-size:13.5px}.tabs a{padding:10px 0}
+ .tabs{display:flex;flex-wrap:wrap;gap:0;text-align:center;font-size:13.5px}.tabs a{padding:10px 8px;flex:1 1 auto}
  .wisch{display:block}.cbox{direction:rtl;padding:16px 12px}.cbox svg{direction:ltr;min-width:720px}
  .zs,.st{white-space:normal;flex:0 1 auto;min-width:0}
  .blatt{padding:20px 18px}.blatt>h2.bt{font-size:24px}
@@ -1572,7 +1661,7 @@ def lauf(MONTH, OUT, EXTERN):
     body = f"""<div class="wrap">
 <section class="hero2"><h1>Versprochen. Gehalten?</h1>
 <p>Wie viel haben die Parteien von ihrem Wahlprogramm umgesetzt? DeliverPolitics prüft jede Zusage gegen geltendes Recht – Zusage für Zusage, Monat für Monat.</p>
-<a href="ueber.html#warum">Warum dieser Index? →</a></section>
+<a href="ueber.html#warum">Warum dieser Index? →</a>{'<a href="tour.html" style="margin-left:20px">Neu hier? In fünf Schritten →</a>' if HAUPT and THEMEN_DA else ""}</section>
 {ECARDS}
 <section class="neu"><span class="nl">Neu im {mon_name}</span>{neu_satz}<a class="mehr" href="{f'befunde/{spot["id"]}.html' if spot else 'befunde.html'}">Zum Spotlight →</a></section>
 {LIEF}
@@ -1592,6 +1681,36 @@ def lauf(MONTH, OUT, EXTERN):
 <div class="sk">{_icon(I_ZAEHLEN, 40)}<b>3 · Zählen</b><span>Der Index ist der Anteil erfüllter Zusagen. Jede zählt gleich.</span></div></div>
 <a class="mehr" href="methodik.html">So messen wir →</a></section></div>"""
     open(os.path.join(OUT, "_aktuell.html"), "w", encoding="utf-8").write(page("DeliverPolitics – Versprochen. Gehalten?", body, "", "_aktuell.html", frei=True, skript=bool(HAUPT and THEMEN_DA)))
+
+    if HAUPT and THEMEN_DA:
+        tm2 = sorted(haupt, key=lambda m: CAPNAME[m])
+        # Feste Auswahl für die Tour: leicht verständliche Zusagen mit klarem Beleg, je Partei zwei erfüllte und eine offene (nach Text gewählt, Status kommt aus den Daten)
+        TOUR_T = ["Umsatzsteuer auf Speisen in der Gastronomie 7 %.", "Aktivrente: bis 2.000 €/Monat steuerfrei.", "Einkommensgrenze für den Spitzensteuersatz deutlich erhöhen.",
+                  "Bundestariftreuegesetz: Bundesaufträge nur an tarifzahlende Unternehmen.", "Deutschlandticket gemeinsam mit den Ländern auskömmlich finanzieren.", "Rentenniveau dauerhaft mindestens 48 %."]
+        TOUR_U = [z["u"] for z in zl if z["t"] in TOUR_T]
+        if len(TOUR_U) != len(TOUR_T): print("Hinweis: Tour-Auswahl unvollständig:", len(TOUR_U), "von", len(TOUR_T))
+        tzahlen = "".join(f'<div><b>{stat[q]["rund"]} %</b><span>{e(IDX[q]["name"])}: {stat[q]["k"]} von {stat[q]["n"]} Zusagen erfüllt</span></div>' for q in ORD)
+        tbody = f"""<section class="khead" style="grid-template-columns:1fr"><div class="kh1"><h1 class="h48">Neu hier? In fünf Schritten</h1>
+<p class="lead" style="margin:0">Eine Zusage, die Prüfung, das Ergebnis, dein Thema. Dauert etwa zwei Minuten. Wer es eilig hat, springt direkt zu den <a href="index.html">Zahlen im Bund</a>.</p></div></section>
+<div class="tour" id="tour" data-json="assets/zusagen-start.json" data-auswahl="{e(json.dumps(TOUR_U, ensure_ascii=False))}">
+<div class="tprog" aria-hidden="true"></div>
+<section class="ts" aria-labelledby="t1h"><div class="tk">Schritt 1 von 5 · Eine Zusage</div><h2 class="h26" id="t1h" tabindex="-1">Aus dem Wahlprogramm</h2>
+<p>Wahlprogramme bestehen aus Hunderten solcher Sätze. DeliverPolitics zerlegt sie in einzelne, prüfbare Zusagen. Was meinst du: Ist diese schon umgesetzt?</p>
+<div class="sbox" id="t-bsp" aria-live="polite"><noscript>Für das Beispiel wird JavaScript gebraucht. Alle Zusagen stehen auch als Listen bei den <a href="index.html">Parteien</a>.</noscript></div></section>
+<section class="ts" aria-labelledby="t2h"><div class="tk">Schritt 2 von 5 · Die Prüfung</div><h2 class="h26" id="t2h" tabindex="-1">Vorab festgelegt, wann eine Zusage gilt</h2>
+<div class="sbox" id="t-pruef">Zu jeder Zusage steht vorab fest, wann sie als erfüllt gilt (Prüfmaßstab), und welcher Rechtsakt das belegt.</div>
+<p>Maßgeblich ist geltendes Recht. Warum eine Zusage nicht gelingt, ändert den Wert nicht: Gemessen wird Verlässlichkeit, nicht Schuld. Beide Parteien werden nach denselben Regeln geprüft.</p></section>
+<section class="ts" aria-labelledby="t3h"><div class="tk">Schritt 3 von 5 · Das Ergebnis</div><h2 class="h26" id="t3h" tabindex="-1">Alle Zusagen zusammen</h2>
+<div class="tzahl">{tzahlen}</div><p class="note">Anteil erfüllter Zusagen im {e(PTITEL)}, Stand {STD}. Jede Zusage zählt gleich. <a href="methodik.html">So messen wir →</a></p></section>
+<section class="ts" aria-labelledby="t4h"><div class="tk">Schritt 4 von 5 · Dein Thema</div><h2 class="h26" id="t4h" tabindex="-1">Was interessiert dich?</h2>
+<div class="dthema tdt"><div class="tchips" role="group" aria-label="Thema">{"".join(f'<button type="button" data-t="{m}" aria-pressed="false">{e(CAPNAME[m])}</button>' for m in tm2)}</div><div class="sbox">
+{"".join(f'<div class="tpanel" data-t="{m}">' + tzeile(m).replace(" id=" + chr(34) + "t" + str(m) + chr(34), "") + f'<a class="mehr" href="themen.html#t{m}">Alle Zusagen zu „{e(CAPNAME[m])}“ →</a></div>' for m in tm2)}</div></div></section>
+<section class="ts" aria-labelledby="t5h"><div class="tk">Schritt 5 von 5 · Weiter</div><h2 class="h26" id="t5h" tabindex="-1">Jetzt selbst stöbern</h2>
+<div class="tlinks"><a href="index.html">Zum {e(PTITEL)} →</a><a href="mosaik.html">Alle Zusagen als Mosaik →</a><a href="methodik.html">Die Methode im Detail →</a>{'<a href="laender.html">Die Länder →</a>' if LORD else ''}</div>
+<p class="note">Nächster Stand: Ende des Monats.</p></section>
+<div class="tnav"></div></div>"""
+        open(os.path.join(OUT, "tour.html"), "w", encoding="utf-8").write(page("Neu hier? In fünf Schritten", tbody, "", "tour.html", skript="tour.js"))
+        open(os.path.join(OUT, "assets/tour.js"), "w", encoding="utf-8").write(TOUR_JS.strip() + "\n")
 
     # ---------- Länder (Übersicht): dasselbe Band wie auf der Startseite; Länder „in Vorbereitung“ ohne Werte
     LHINWEIS = ("„In Vorbereitung“ heißt: Die Wahlprogramme der Parteien, die die Landesregierung bilden, werden in überprüfbare Zusagen zerlegt und gegen geltendes Recht geprüft. "

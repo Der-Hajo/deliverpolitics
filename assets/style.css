@@ -244,6 +244,16 @@ footer.foot a{color:var(--acc)}
 .mdkopf{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.mdk{font-size:14px;color:var(--ink2)}.mx{font:inherit;font-weight:600;background:#fff;border:1px solid var(--ink);padding:0 12px;min-height:44px;cursor:pointer;flex:none}
 .mdt{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:21px;line-height:1.3;font-weight:700;margin:8px 0}.mds{margin:0 0 8px}.mdetail p{margin:0 0 8px}.mdetail .lab{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
 @media (prefers-reduced-motion:reduce){.mdetail{scroll-behavior:auto}}
+.tour{max-width:760px;margin:24px 0 56px}.tour .sbox .lab{margin-top:12px}.tour .ts{padding:4px 0 8px}.tour.js .ts[hidden]{display:none}
+.tour h2{margin:6px 0 14px}.tour h2:focus{outline:none}.tk{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.tprog{display:flex;gap:4px;margin:0 0 20px}.tprog i{flex:1;height:4px;background:var(--line)}.tprog i.an{background:var(--ink)}
+.tnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}.tzaehl{font-size:14px;color:var(--mut)}
+.tprev{font:inherit;font-weight:600;min-height:44px;padding:0 20px;background:#fff;color:var(--ink);border:1px solid var(--line2);cursor:pointer}
+.tour .sbox .lab,.tour .sres .lab{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.tzahl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}.tzahl>div{background:#fff;border:1px solid var(--line);padding:16px 18px}
+.tzahl b{display:block;font:400 44px/1.1 Georgia,"Times New Roman",serif}.tzahl span{display:block;font-size:15px;color:var(--ink2)}
+.tlinks{display:grid;gap:10px;margin:12px 0 0}.tlinks a{display:block;background:#fff;border:1px solid var(--line);padding:14px 18px;font-weight:600;color:var(--ink)}
+.tour .tdt{margin:0}.tour .tdt .tchips{margin-top:12px}
 .spiel,.dthema{margin:0 0 56px}.spiel h2,.dthema h2{margin:0 0 6px}.spiel .sl,.dthema .sl{color:var(--ink2);margin:0 0 16px;max-width:62ch}
 .sbox{background:#fff;border:1px solid var(--line);padding:20px 24px}
 .sk1{display:flex;justify-content:space-between;gap:12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
@@ -395,7 +405,7 @@ h1,h2,h3,h4,p,li{hyphens:auto;-webkit-hyphens:auto}.zitt{hyphens:none}
 .wisch{display:none;margin:0 0 6px;font-size:14px;color:var(--mut)}
 @media (max-width:640px){
  nav.main{flex-wrap:nowrap;overflow-x:auto;gap:2px 14px;white-space:nowrap}
- .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:center;font-size:13.5px}.tabs a{padding:10px 0}
+ .tabs{display:flex;flex-wrap:wrap;gap:0;text-align:center;font-size:13.5px}.tabs a{padding:10px 8px;flex:1 1 auto}
  .wisch{display:block}.cbox{direction:rtl;padding:16px 12px}.cbox svg{direction:ltr;min-width:720px}
  .zs,.st{white-space:normal;flex:0 1 auto;min-width:0}
  .blatt{padding:20px 18px}.blatt>h2.bt{font-size:24px}
