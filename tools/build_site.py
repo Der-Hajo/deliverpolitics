@@ -292,6 +292,81 @@ TOUR_JS = r"""
 })();
 """
 
+TEILEN_JS = r"""
+(function () {
+  "use strict";
+  var root = document.getElementById("teilen");
+  if (!root) return;
+  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  root.classList.add("js");
+  // Parlament wählen
+  var chips = root.querySelectorAll(".tchips button"), gruppen = root.querySelectorAll(".tpar");
+  function wahl(id) {
+    chips.forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-p") === id ? "true" : "false"); });
+    gruppen.forEach(function (g) { g.hidden = g.getAttribute("data-p") !== id; });
+  }
+  chips.forEach(function (c) { c.addEventListener("click", function () { wahl(c.getAttribute("data-p")); }); });
+  if (chips.length) wahl(chips[0].getAttribute("data-p"));
+
+  var status = document.getElementById("t-status");
+  function meldung(t) { status.textContent = ""; setTimeout(function () { status.textContent = t; }, 30); }
+
+  function kopieren(text, ok) {
+    function fallback() {
+      var ta = el("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); var gut = false;
+      try { gut = document.execCommand("copy"); } catch (e) { gut = false; }
+      document.body.removeChild(ta); ok(gut);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { ok(true); }, fallback); else fallback();
+  }
+
+  function umbruch(ctx, text, x, y, breite, hoehe) {
+    var w = text.split(" "), zeile = "";
+    w.forEach(function (wort) {
+      var t = zeile ? zeile + " " + wort : wort;
+      if (ctx.measureText(t).width > breite && zeile) { ctx.fillText(zeile, x, y); y += hoehe; zeile = wort; } else zeile = t;
+    });
+    if (zeile) { ctx.fillText(zeile, x, y); y += hoehe; }
+    return y;
+  }
+
+  function bild(k) {
+    var d = k.dataset, B = 1080, H = 1080, c = document.createElement("canvas"); c.width = B; c.height = H;
+    var x = c.getContext("2d"), serif = "Georgia, 'Times New Roman', serif", sans = "Arial, Helvetica, sans-serif", R = 72;
+    x.fillStyle = "#ffffff"; x.fillRect(0, 0, B, H);
+    x.strokeStyle = "#1a2330"; x.lineWidth = 6; x.strokeRect(24, 24, B - 48, H - 48);
+    x.fillStyle = "#5b6672"; x.font = "600 30px " + sans; x.textBaseline = "alphabetic";
+    var y = umbruch(x, (d.ebene + " · Stand " + d.stand).toUpperCase(), R, 120, B - 2 * R, 40);
+    x.fillStyle = "#1a2330"; x.font = "700 84px " + serif; x.fillText(d.partei, R, y + 50);
+    x.font = "400 260px " + serif; x.fillText(d.pct + " %", R, y + 330);
+    var by = y + 380, bw = B - 2 * R; x.fillStyle = "#dfe4e8"; x.fillRect(R, by, bw, 36);
+    x.fillStyle = "#2a6f5c"; x.fillRect(R, by, bw * (+d.k / +d.n), 36);
+    x.fillStyle = "#1a2330"; x.font = "400 46px " + sans;
+    var y2 = umbruch(x, d.k + " von " + d.n + " Zusagen des Wahlprogramms erfüllt", R, by + 110, bw, 60);
+    x.fillStyle = "#5b6672"; x.font = "400 30px " + sans;
+    umbruch(x, "Quelle: DeliverPolitics, " + d.url.replace("https://", "") + ". Gezählt wird der Anteil der Zusagen, die nach geltendem Recht erfüllt sind. Alle Zusagen zählen gleich.", R, H - 150, bw, 42);
+    return c;
+  }
+
+  root.querySelectorAll(".kkarte").forEach(function (k) {
+    var tools = k.querySelector(".ktools"), text = k.querySelector(".kzitat").textContent.trim();
+    var b1 = el("button", "sbtn", "Text kopieren"), b2 = el("button", "kzweit", "Als Bild speichern");
+    b1.type = "button"; b2.type = "button"; tools.appendChild(b1); tools.appendChild(b2);
+    var name = k.getAttribute("data-datei");
+    b1.addEventListener("click", function () { kopieren(text, function (gut) { meldung(gut ? "Text kopiert." : "Kopieren nicht möglich. Bitte den Text markieren und selbst kopieren."); }); });
+    b2.addEventListener("click", function () {
+      var c = bild(k);
+      c.toBlob(function (blob) {
+        if (!blob) { meldung("Das Bild konnte nicht erzeugt werden."); return; }
+        var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000); meldung("Bild gespeichert.");
+      }, "image/png");
+    });
+  });
+})();
+"""
+
 MOSAIK_JS = r"""
 (function () {
   "use strict";
@@ -682,6 +757,18 @@ footer.foot a{color:var(--acc)}
 .tzahl b{display:block;font:400 44px/1.1 Georgia,"Times New Roman",serif}.tzahl span{display:block;font-size:15px;color:var(--ink2)}
 .tlinks{display:grid;gap:10px;margin:12px 0 0}.tlinks a{display:block;background:#fff;border:1px solid var(--line);padding:14px 18px;font-weight:600;color:var(--ink)}
 .tour .tdt{margin:0}.tour .tdt .tchips{margin-top:12px}
+.tkarten{max-width:900px;margin:24px 0 56px}.tkarten .tchips{margin-bottom:20px}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.kkarte{background:#fff;border:1px solid var(--ink);padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.kkarte .kkl{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.kkarte h2{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:32px;margin:0}
+.kkarte .kkz{font-family:Georgia,"Times New Roman",serif;font-size:72px;line-height:1;margin:4px 0}
+.kkarte .kkb{height:14px;background:var(--line)}.kkarte .kkb i{display:block;height:100%;background:var(--ok)}
+.kkarte .kkn{font-size:17px;margin:0}.kkarte .kkq{font-size:13.5px;color:var(--mut);margin:0}
+.kzitat{hyphens:none;overflow-wrap:anywhere;background:var(--soft,#eef1f3);padding:12px 14px;font-size:15px;line-height:1.5;margin:6px 0 0;user-select:all}
+.ktools{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.kzweit{font:inherit;font-weight:600;min-height:44px;padding:0 18px;background:#fff;color:var(--ink);border:1px solid var(--ink);cursor:pointer}
+@media (max-width:640px){.kgrid{grid-template-columns:1fr}.kkarte .kkz{font-size:60px}}
 .spiel,.dthema{margin:0 0 56px}.spiel h2,.dthema h2{margin:0 0 6px}.spiel .sl,.dthema .sl{color:var(--ink2);margin:0 0 16px;max-width:62ch}
 .sbox{background:#fff;border:1px solid var(--line);padding:20px 24px}
 .sk1{display:flex;justify-content:space-between;gap:12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
@@ -1672,7 +1759,7 @@ def lauf(MONTH, OUT, EXTERN):
 <div class="pkopf"><div class="pk1"><span class="ebene">BUND</span><span class="ptit">{flagge(PDIR)}<h2>{PTITEL}</h2></span><span class="pmeta">{PMETA}</span></div>{WPZ}</div>
 <div class="pbox">{ST_TEILE["zeilen"]}{ST_TEILE["legende"]}</div>
 {ST_TEILE["duo"].replace("@@H@@", "3")}
-<div class="lfuss" style="padding:0"><a class="knopf" href="index.html">Alles {ZU} →</a><a class="mehr" style="margin-left:20px;align-self:center" href="mosaik.html">Alle Zusagen als Mosaik →</a></div>
+<div class="lfuss" style="padding:0"><a class="knopf" href="index.html">Alles {ZU} →</a><a class="mehr" style="margin-left:20px;align-self:center" href="mosaik.html">Alle Zusagen als Mosaik →</a><a class="mehr" style="margin-left:20px;align-self:center" href="teilen.html">Zahlen zum Teilen →</a></div>
 </div></section>
 {'<div style="height:56px"></div>' + laenderband(2) if LORD else ''}
 <div class="wrap"><section class="soz"><h2 class="h34">So entsteht die Zahl</h2><span>Dieselben Regeln in Bund und Ländern.</span>
@@ -1711,6 +1798,33 @@ def lauf(MONTH, OUT, EXTERN):
 <div class="tnav"></div></div>"""
         open(os.path.join(OUT, "tour.html"), "w", encoding="utf-8").write(page("Neu hier? In fünf Schritten", tbody, "", "tour.html", skript="tour.js"))
         open(os.path.join(OUT, "assets/tour.js"), "w", encoding="utf-8").write(TOUR_JS.strip() + "\n")
+
+    if HAUPT:
+        PARS = [dict(id=PDIR, ebene=("Bundestag" if BUND_E else "Landtag " + PARL["name"]), wp=PARL["wahlperiode"], IDX=IDX, ORD=ORD, stat=stat)]
+        PARS += [dict(id=x["P"]["parlament_id"], ebene="Landtag " + x["P"]["name"], wp=x["P"]["wahlperiode"], IDX=x["IDX"], ORD=x["ORD"], stat=x["stat"]) for x in L_AKT]
+        BASIS = "https://deliverpolitics.org/"
+        tchips = "".join(f'<button type="button" data-p="{e(q["id"])}" aria-pressed="false">{e(q["ebene"])}</button>' for q in PARS)
+        tgrup = ""
+        for q in PARS:
+            karten = ""
+            for k_ in q["ORD"]:
+                nm, sk = q["IDX"][k_]["name"], q["stat"][k_]
+                url = f'{BASIS}{q["id"]}/'
+                zit = (f'Stand {STD}: {sk["k"]} von {sk["n"]} Zusagen aus dem Wahlprogramm der {nm} sind erfüllt ({sk["rund"]} %, {q["ebene"]}, {q["wp"]}. Wahlperiode). '
+                       f'Quelle: DeliverPolitics, {url}. Gezählt wird nach geltendem Recht, jede Zusage zählt gleich. Methode: {BASIS}so-messen-wir.html')
+                datei = f'deliverpolitics-{q["id"]}-{re.sub("[^a-z0-9]+", "-", nm.lower()).strip("-")}-{MONTH}.png'
+                karten += (f'<article class="kkarte" data-datei="{e(datei)}" data-ebene="{e(q["ebene"])} · {q["wp"]}. Wahlperiode" data-stand="{STD}" data-partei="{e(nm)}" data-pct="{sk["rund"]}" data-k="{sk["k"]}" data-n="{sk["n"]}" data-url="{e(url)}">'
+                           f'<span class="kkl">{e(q["ebene"])} · {q["wp"]}. Wahlperiode · Stand {STD}</span><h2>{e(nm)}</h2><div class="kkz">{sk["rund"]} %</div>'
+                           f'<div class="kkb" aria-hidden="true"><i style="width:{sk["k"] / sk["n"] * 100:.1f}%"></i></div><p class="kkn">{sk["k"]} von {sk["n"]} Zusagen erfüllt</p>'
+                           f'<p class="kkq">Quelle: DeliverPolitics · Umsetzung zählt.</p><p class="kzitat">{e(zit)}</p><div class="ktools"></div></article>')
+            tgrup += f'<div class="tpar" data-p="{e(q["id"])}"><div class="kgrid">{karten}</div></div>'
+        kbody = f"""<section class="khead" style="grid-template-columns:1fr"><div class="kh1"><h1 class="h48">Zahlen zum Teilen</h1>
+<p class="lead" style="margin:0">Eine fertige Karte zum Weitergeben, mit Stichtag, Quelle und Zahl der Zusagen. Beide Parteien sind gleich dargestellt. Den Text kannst du kopieren, die Karte als Bild speichern.</p></div></section>
+<div class="tkarten" id="teilen"><div class="tchips" role="group" aria-label="Parlament">{tchips}</div>{tgrup}
+<p id="t-status" class="sr" role="status" aria-live="polite"></p>
+<p class="note" style="margin-top:16px">Die Zahl ist der Anteil der Zusagen, die nach geltendem Recht erfüllt sind. Sie ändert sich mit dem Monatsupdate; das Datum steht deshalb immer auf der Karte. <a href="methodik.html">So messen wir →</a></p></div>"""
+        open(os.path.join(OUT, "teilen.html"), "w", encoding="utf-8").write(page("Zahlen zum Teilen", kbody, "", "teilen.html", skript="teilen.js"))
+        open(os.path.join(OUT, "assets/teilen.js"), "w", encoding="utf-8").write(TEILEN_JS.strip() + "\n")
 
     # ---------- Länder (Übersicht): dasselbe Band wie auf der Startseite; Länder „in Vorbereitung“ ohne Werte
     LHINWEIS = ("„In Vorbereitung“ heißt: Die Wahlprogramme der Parteien, die die Landesregierung bilden, werden in überprüfbare Zusagen zerlegt und gegen geltendes Recht geprüft. "
