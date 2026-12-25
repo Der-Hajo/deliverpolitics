@@ -2,6 +2,10 @@
 
 Hier steht jede Änderung an der veröffentlichten Website mit Datum und einem Satz. Neueste Einträge zuerst. Inhaltliche und methodische Änderungen stehen zusätzlich im Abschnitt „Korrekturen“ der Seite „So messen wir“ bzw. im monatlichen Update.
 
+## 2026-12-25 (3)
+
+- Startseite, Richtung „Magazin“, zweiter Schritt: Die Karten „Bundestag“ und „Landtage“ zeigen die Werte groß (SPD 38 %, CDU/CSU 30 %; Grüne 14 %, CDU 11 % in Baden-Württemberg). Neu ist „Zuletzt geliefert“ zum seitlichen Wischen mit den acht jüngsten erfüllten Zusagen im Bund, jede mit Link zur Zusage. „Frag dich selbst“ und „Dein Thema im Bund“ stehen jetzt vor dem Bund-Block, damit sie auf dem Handy nicht ganz unten liegen. Im Spiel steht die Zusage als ganzer Satz („Die CDU/CSU verspricht: …“) mit großem Anfangsbuchstaben. Zahlen und Methodik unverändert.
+
 ## 2026-12-25 (2)
 
 - Startseite, Richtung „Magazin“, erster Schritt: Neu ist das Spiel „Frag dich selbst“ (zehn Runden: Eine Zusage aus den Bundesprogrammen, vier Statusmöglichkeiten, danach Prüfmaßstab, Beleg und Link zur Zusage) und der Abschnitt „Dein Thema im Bund“ (Thema wählen, SPD und CDU/CSU nebeneinander). Beides braucht ein kleines Skript (`assets/start.js`, eigener Server, keine Cookies, nichts wird gespeichert); ohne Skript fehlen die beiden Abschnitte, der Rest der Seite ist unverändert. Die Zusagen für das Spiel liegen in `assets/zusagen-start.json` und werden erst beim Klick auf „Spiel starten“ geladen. Zahlen und Methodik unverändert.

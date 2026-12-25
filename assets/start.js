@@ -17,7 +17,8 @@
       cur = ziehe(); box.textContent = ""; box.setAttribute("aria-live", "polite");
       var k = el("div", "sk1"); k.appendChild(el("span", null, "Runde " + (runde + 1) + " von " + RUNDEN)); k.appendChild(el("span", null, richtig + " richtig"));
       box.appendChild(k);
-      box.appendChild(el("div", "smeta", cur.p + " · " + cur.k));
+      box.appendChild(el("div", "smeta", "Kapitel: " + cur.k));
+      box.appendChild(el("div", "sver", cur.v));
       box.appendChild(el("h3", "sfrage", cur.t));
       var opt = el("div", "sopt");
       ["ok", "be", "br", "of"].forEach(function (s) {
