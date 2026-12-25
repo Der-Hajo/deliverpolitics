@@ -21,12 +21,13 @@
   next.addEventListener("click", function () { zeige(cur + 1, true); });
   zeige(0, false);
 
-  // Schritt 1 und 2: eine zufällige Zusage (erfüllt oder offen), für beide Parteien gleich wahrscheinlich
+  // Schritt 1 und 2: dieselbe Zusage aus einer kleinen festen Auswahl (je Partei zwei erfüllte, eine offene)
   var bsp = document.getElementById("t-bsp"), pruef = document.getElementById("t-pruef");
   fetch(root.getAttribute("data-json")).then(function (r) { return r.json(); }).then(function (d) {
-    var pool = d.filter(function (z) { return (z.s === "ok" || z.s === "of") && z.m && z.a && z.t.length <= 120; });
-    var ok = pool.filter(function (z) { return z.s === "ok"; }), of = pool.filter(function (z) { return z.s === "of"; });
-    var wahl = Math.random() < 0.5 ? ok : of, z = wahl[Math.floor(Math.random() * wahl.length)];
+    var ids = JSON.parse(root.getAttribute("data-auswahl") || "[]");
+    var pool = d.filter(function (z) { return ids.indexOf(z.u) >= 0 && (z.s === "ok" || z.s === "of"); });
+    if (!pool.length) pool = d.filter(function (z) { return (z.s === "ok" || z.s === "of") && z.m && z.a && z.t.length <= 80; });
+    var z = pool[Math.floor(Math.random() * pool.length)];
     bsp.textContent = "";
     bsp.appendChild(el("div", "smeta", z.p + " · Kapitel: " + z.k));
     bsp.appendChild(el("div", "sver", z.v));
@@ -46,8 +47,8 @@
         var p = el("p"); p.appendChild(el("strong", null, gut ? "Richtig. " : "Nicht ganz. "));
         p.appendChild(document.createTextNode(gut ? "Stand: " + z.l + "." : "Du hast „" + a[1] + "“ gewählt. Stand: " + z.l + "."));
         res.textContent = ""; res.appendChild(p);
-        var w = el("button", "sbtn", "Weiter zur Prüfung"); w.type = "button"; w.addEventListener("click", function () { zeige(1, true); });
-        res.appendChild(w); res.hidden = false; w.focus();
+        res.appendChild(el("p", "smeta", "Mit „Weiter“ siehst du, woran der Stand festgemacht wird."));
+        res.hidden = false; next.focus();
       });
       opt.appendChild(b);
     });
