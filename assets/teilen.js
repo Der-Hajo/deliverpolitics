@@ -37,20 +37,25 @@
   }
 
   function bild(k) {
-    var d = k.dataset, B = 1080, H = 1080, c = document.createElement("canvas"); c.width = B; c.height = H;
+    var d = k.dataset, P = JSON.parse(d.parteien), zwei = P.length > 1;
+    var B = zwei ? 1200 : 1080, H = zwei ? 800 : 1080, c = document.createElement("canvas"); c.width = B; c.height = H;
     var x = c.getContext("2d"), serif = "Georgia, 'Times New Roman', serif", sans = "Arial, Helvetica, sans-serif", R = 72;
     x.fillStyle = "#ffffff"; x.fillRect(0, 0, B, H);
     x.strokeStyle = "#1a2330"; x.lineWidth = 6; x.strokeRect(24, 24, B - 48, H - 48);
     x.fillStyle = "#5b6672"; x.font = "600 30px " + sans; x.textBaseline = "alphabetic";
     var y = umbruch(x, (d.ebene + " · Stand " + d.stand).toUpperCase(), R, 120, B - 2 * R, 40);
-    x.fillStyle = "#1a2330"; x.font = "700 84px " + serif; x.fillText(d.partei, R, y + 50);
-    x.font = "400 260px " + serif; x.fillText(d.pct + " %", R, y + 330);
-    var by = y + 380, bw = B - 2 * R; x.fillStyle = "#dfe4e8"; x.fillRect(R, by, bw, 36);
-    x.fillStyle = "#2a6f5c"; x.fillRect(R, by, bw * (+d.k / +d.n), 36);
-    x.fillStyle = "#1a2330"; x.font = "400 46px " + sans;
-    var y2 = umbruch(x, d.k + " von " + d.n + " Zusagen des Wahlprogramms erfüllt", R, by + 110, bw, 60);
+    var spalte = (B - 2 * R - (zwei ? 60 : 0)) / P.length;
+    P.forEach(function (q, i) {
+      var x0 = R + i * (spalte + 60);
+      x.fillStyle = "#1a2330"; x.font = "700 " + (zwei ? 64 : 84) + "px " + serif; x.fillText(q.partei, x0, y + 50);
+      x.font = "400 " + (zwei ? 200 : 260) + "px " + serif; x.fillText(q.pct + " %", x0, y + (zwei ? 260 : 330));
+      var by = y + (zwei ? 300 : 380); x.fillStyle = "#dfe4e8"; x.fillRect(x0, by, spalte, 36);
+      x.fillStyle = "#2a6f5c"; x.fillRect(x0, by, spalte * (q.k / q.n), 36);
+      x.fillStyle = "#1a2330"; x.font = "400 " + (zwei ? 38 : 46) + "px " + sans;
+      umbruch(x, q.k + " von " + q.n + " Zusagen erfüllt", x0, by + (zwei ? 90 : 110), spalte, zwei ? 48 : 60);
+    });
     x.fillStyle = "#5b6672"; x.font = "400 30px " + sans;
-    umbruch(x, "Quelle: DeliverPolitics, " + d.url.replace("https://", "") + ". Gezählt wird der Anteil der Zusagen, die nach geltendem Recht erfüllt sind. Alle Zusagen zählen gleich.", R, H - 150, bw, 42);
+    umbruch(x, "Quelle: DeliverPolitics, " + d.url.replace("https://", "") + ". Gezählt wird der Anteil der Zusagen, die nach geltendem Recht erfüllt sind. Alle Zusagen zählen gleich.", R, H - (zwei ? 130 : 150), B - 2 * R, 42);
     return c;
   }
 

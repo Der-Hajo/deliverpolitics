@@ -261,7 +261,7 @@ footer.foot a{color:var(--acc)}
 .kkarte h2{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:32px;margin:0}
 .kkarte .kkz{font-family:Georgia,"Times New Roman",serif;font-size:72px;line-height:1;margin:4px 0}
 .kkarte .kkb{height:14px;background:var(--line)}.kkarte .kkb i{display:block;height:100%;background:var(--ok)}
-.kkarte .kkn{font-size:17px;margin:0}.kkarte .kkq{font-size:13.5px;color:var(--mut);margin:0}
+.kkarte .kteile{display:grid;grid-template-columns:1fr;gap:10px}.kkarte.beide{grid-column:1/-1}.kkarte.beide .kteile{grid-template-columns:1fr 1fr;gap:28px}.kteil{display:flex;flex-direction:column;gap:10px}.kkarte .kkn{font-size:17px;margin:0}.kkarte .kkq{font-size:13.5px;color:var(--mut);margin:0}
 .kzitat{hyphens:none;overflow-wrap:anywhere;background:var(--soft,#eef1f3);padding:12px 14px;font-size:15px;line-height:1.5;margin:6px 0 0;user-select:all}
 .ktools{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
 .kzweit{font:inherit;font-weight:600;min-height:44px;padding:0 18px;background:#fff;color:var(--ink);border:1px solid var(--ink);cursor:pointer}
