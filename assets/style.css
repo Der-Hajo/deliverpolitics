@@ -254,6 +254,18 @@ footer.foot a{color:var(--acc)}
 .tzahl b{display:block;font:400 44px/1.1 Georgia,"Times New Roman",serif}.tzahl span{display:block;font-size:15px;color:var(--ink2)}
 .tlinks{display:grid;gap:10px;margin:12px 0 0}.tlinks a{display:block;background:#fff;border:1px solid var(--line);padding:14px 18px;font-weight:600;color:var(--ink)}
 .tour .tdt{margin:0}.tour .tdt .tchips{margin-top:12px}
+.tkarten{max-width:900px;margin:24px 0 56px}.tkarten .tchips{margin-bottom:20px}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.kkarte{background:#fff;border:1px solid var(--ink);padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.kkarte .kkl{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.kkarte h2{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:32px;margin:0}
+.kkarte .kkz{font-family:Georgia,"Times New Roman",serif;font-size:72px;line-height:1;margin:4px 0}
+.kkarte .kkb{height:14px;background:var(--line)}.kkarte .kkb i{display:block;height:100%;background:var(--ok)}
+.kkarte .kteile{display:grid;grid-template-columns:1fr;gap:10px}.kkarte.beide{grid-column:1/-1}.kkarte.beide .kteile{grid-template-columns:1fr 1fr;gap:28px}.kteil{display:flex;flex-direction:column;gap:10px}.kkarte .kkn{font-size:17px;margin:0}.kkarte .kkq{font-size:13.5px;color:var(--mut);margin:0}
+.kzitat{hyphens:none;overflow-wrap:anywhere;background:var(--soft,#eef1f3);padding:12px 14px;font-size:15px;line-height:1.5;margin:6px 0 0;user-select:all}
+.ktools{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.kzweit{font:inherit;font-weight:600;min-height:44px;padding:0 18px;background:#fff;color:var(--ink);border:1px solid var(--ink);cursor:pointer}
+@media (max-width:640px){.kgrid{grid-template-columns:1fr}.kkarte .kkz{font-size:60px}}
 .spiel,.dthema{margin:0 0 56px}.spiel h2,.dthema h2{margin:0 0 6px}.spiel .sl,.dthema .sl{color:var(--ink2);margin:0 0 16px;max-width:62ch}
 .sbox{background:#fff;border:1px solid var(--line);padding:20px 24px}
 .sk1{display:flex;justify-content:space-between;gap:12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
