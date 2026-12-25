@@ -2,6 +2,14 @@
 
 Hier steht jede Änderung an der veröffentlichten Website mit Datum und einem Satz. Neueste Einträge zuerst. Inhaltliche und methodische Änderungen stehen zusätzlich im Abschnitt „Korrekturen“ der Seite „So messen wir“ bzw. im monatlichen Update.
 
+## 2026-12-25 (7)
+
+- Neue Seite „Zusagen suchen“ (suche.html): Volltextsuche über alle Zusagen von Bundestag und Landtag Baden-Württemberg (Text, Kapitel, Thema, Prüfmaßstab und Beleg), mit Filtern nach Parlament, Partei und Stand. Umlaute werden gleich behandelt („Bürgergeld“, „Buergergeld“). Jedes Ergebnis zeigt den Stand, auf Wunsch Prüfmaßstab und Beleg, und verlinkt zur Zusage. Verlinkt vom Bund-Block der Startseite. Dort brechen die Links auf dem Handy jetzt um, statt über den Rand zu laufen. Keine Änderung an Daten oder Methodik, nichts wird im Browser gespeichert.
+
+## 2026-12-25 (6)
+
+- Neue Seite „Zahlen zum Teilen“ (teilen.html): je Partei eine Karte für Bundestag und Landtag Baden-Württemberg mit Anteil erfüllter Zusagen, Zahl der Zusagen, Stichtag und Quelle. Der Zitat-Text lässt sich kopieren, die Karte als Bild (PNG) speichern. Beide Parteien sind gleich dargestellt. Verlinkt vom Bund-Block der Startseite. Keine Änderung an Daten oder Methodik, nichts wird im Browser gespeichert.
+
 ## 2026-12-25 (5)
 
 - Neue Seite „Neu hier? In fünf Schritten“ (tour.html) für Erstbesucher: eine zufällige Zusage zum Raten (erfüllt oder offen, beide Parteien gleich wahrscheinlich), dann Prüfmaßstab und Beleg, das Ergebnis beider Parteien, die Wahl eines Themas und Wege zum Weiterstöbern. Bedienbar mit Tastatur und Screenreader; ohne JavaScript stehen alle Schritte untereinander. Verlinkt von der Startseite. Auf dem Handy brauchen die Reiter im Bund nur noch zwei statt drei Zeilen. Keine Änderung an Daten oder Methodik, nichts wird im Browser gespeichert.
