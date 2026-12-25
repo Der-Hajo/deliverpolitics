@@ -17,7 +17,8 @@
       cur = ziehe(); box.textContent = ""; box.setAttribute("aria-live", "polite");
       var k = el("div", "sk1"); k.appendChild(el("span", null, "Runde " + (runde + 1) + " von " + RUNDEN)); k.appendChild(el("span", null, richtig + " richtig"));
       box.appendChild(k);
-      box.appendChild(el("div", "smeta", cur.p + " · " + cur.k));
+      box.appendChild(el("div", "smeta", "Kapitel: " + cur.k));
+      box.appendChild(el("div", "sver", cur.v));
       box.appendChild(el("h3", "sfrage", cur.t));
       var opt = el("div", "sopt");
       ["ok", "be", "br", "of"].forEach(function (s) {
@@ -28,9 +29,15 @@
     }
     function antwort(s, opt) {
       var gut = s === cur.s; if (gut) richtig++; runde++;
-      opt.querySelectorAll("button").forEach(function (b) { b.disabled = true; if (b.getAttribute("data-s") === cur.s) b.classList.add("richtig"); });
+      opt.querySelectorAll("button").forEach(function (b) {
+        b.disabled = true;
+        var bs = b.getAttribute("data-s"), tag = "";
+        if (bs === cur.s) { b.classList.add("richtig"); tag = bs === s ? "Dein Tipp · richtig" : "Richtig"; }
+        else if (bs === s) { b.classList.add("falsch"); tag = "Dein Tipp · falsch"; }
+        if (tag) { b.appendChild(el("span", "stag", tag)); }
+      });
       var r = el("div", "sres");
-      var p = el("p"); p.appendChild(el("strong", null, gut ? "Richtig. " : "Nicht ganz. ")); p.appendChild(document.createTextNode("Stand: " + cur.l + "."));
+      var p = el("p"); p.appendChild(el("strong", null, gut ? "Richtig. " : "Nicht ganz. ")); p.appendChild(document.createTextNode(gut ? "Stand: " + cur.l + "." : "Du hast „" + NAMEN[s] + "“ gewählt. Stand: " + cur.l + "."));
       r.appendChild(p);
       var a = el("span", "lab", "Prüfmaßstab"); r.appendChild(a); r.appendChild(el("p", null, cur.m));
       if (cur.a) { r.appendChild(el("span", "lab", "Rechtsakt · Beleg")); r.appendChild(el("p", null, cur.a)); }

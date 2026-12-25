@@ -157,7 +157,8 @@ START_JS = r"""
       cur = ziehe(); box.textContent = ""; box.setAttribute("aria-live", "polite");
       var k = el("div", "sk1"); k.appendChild(el("span", null, "Runde " + (runde + 1) + " von " + RUNDEN)); k.appendChild(el("span", null, richtig + " richtig"));
       box.appendChild(k);
-      box.appendChild(el("div", "smeta", cur.p + " · " + cur.k));
+      box.appendChild(el("div", "smeta", "Kapitel: " + cur.k));
+      box.appendChild(el("div", "sver", cur.v));
       box.appendChild(el("h3", "sfrage", cur.t));
       var opt = el("div", "sopt");
       ["ok", "be", "br", "of"].forEach(function (s) {
@@ -168,9 +169,15 @@ START_JS = r"""
     }
     function antwort(s, opt) {
       var gut = s === cur.s; if (gut) richtig++; runde++;
-      opt.querySelectorAll("button").forEach(function (b) { b.disabled = true; if (b.getAttribute("data-s") === cur.s) b.classList.add("richtig"); });
+      opt.querySelectorAll("button").forEach(function (b) {
+        b.disabled = true;
+        var bs = b.getAttribute("data-s"), tag = "";
+        if (bs === cur.s) { b.classList.add("richtig"); tag = bs === s ? "Dein Tipp · richtig" : "Richtig"; }
+        else if (bs === s) { b.classList.add("falsch"); tag = "Dein Tipp · falsch"; }
+        if (tag) { b.appendChild(el("span", "stag", tag)); }
+      });
       var r = el("div", "sres");
-      var p = el("p"); p.appendChild(el("strong", null, gut ? "Richtig. " : "Nicht ganz. ")); p.appendChild(document.createTextNode("Stand: " + cur.l + "."));
+      var p = el("p"); p.appendChild(el("strong", null, gut ? "Richtig. " : "Nicht ganz. ")); p.appendChild(document.createTextNode(gut ? "Stand: " + cur.l + "." : "Du hast „" + NAMEN[s] + "“ gewählt. Stand: " + cur.l + "."));
       r.appendChild(p);
       var a = el("span", "lab", "Prüfmaßstab"); r.appendChild(a); r.appendChild(el("p", null, cur.m));
       if (cur.a) { r.appendChild(el("span", "lab", "Rechtsakt · Beleg")); r.appendChild(el("p", null, cur.a)); }
@@ -421,7 +428,7 @@ footer.foot a{color:var(--acc)}
 .knopf:hover{color:#fff;background:var(--bund2)}.knopf.land{background:var(--acc)}.knopf.land:hover{background:var(--acc2)}
 .hero2{padding:52px 0 28px;display:flex;flex-direction:column;gap:16px;max-width:800px}
 .hero2 h1{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:64px;line-height:1.02;font-weight:700}
-.hero2 p{margin:0;font-size:20px;line-height:1.5;color:var(--ink2)}.hero2 a{font-weight:600;font-size:17px}
+.hero2 p{hyphens:manual;margin:0;font-size:20px;line-height:1.5;color:var(--ink2)}.hero2 a{font-weight:600;font-size:17px}
 .ecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;padding-bottom:20px}
 .ecard{background:var(--bundbg);color:var(--ink);border:2px solid var(--bund);padding:22px 26px;display:flex;flex-direction:column;gap:10px;text-decoration:none}
 .ecard:hover{color:var(--ink);background:#DCE4EE}
@@ -431,14 +438,22 @@ footer.foot a{color:var(--acc)}
 .ecard .ekt,.ecard .ew{color:var(--bund)}.ecard svg{color:var(--bund)}
 .ecard.land{background:var(--landbg);color:var(--ink);border:2px solid var(--acc);padding:22px 26px}.ecard.land:hover{color:var(--ink);background:#D9E7E4}
 .ecard.land .ekt,.ecard.land .ew{color:var(--acc2)}.ecard.land .es{color:var(--ink2)}.ecard.land .flagge{border-color:var(--mut)}.ecard.land svg{color:var(--acc)}
-.spiel,.dthema{margin:0 0 56px}.dthema{margin-top:56px}.spiel h2,.dthema h2{margin:0 0 6px}.spiel .sl,.dthema .sl{color:var(--ink2);margin:0 0 16px;max-width:62ch}
+.liefs{margin:0 0 56px}.liefs h2{margin:0 0 6px}.liefs .sl{color:var(--ink2);margin:0 0 16px}.liefs .mehr{display:inline-block;margin-top:10px}
+.lief{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 10px;scrollbar-width:thin}
+.lk{flex:0 0 min(80%,320px);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-top:4px solid var(--ok);padding:16px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);min-width:0}
+.lk:hover{background:var(--soft);color:var(--ink)}.lkd{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.lkt{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:19px;line-height:1.3;font-weight:700}.lkm{margin-top:auto;font-weight:600;color:var(--bund);font-size:15px}
+.ezahlen{display:flex;gap:28px;flex-wrap:wrap;margin:2px 0}.ezahlen span{display:flex;flex-direction:column;font-size:14px;color:var(--ink2)}
+.ezahlen b{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:46px;line-height:1;font-weight:400;color:var(--ink)}
+.spiel,.dthema{margin:0 0 56px}.spiel h2,.dthema h2{margin:0 0 6px}.spiel .sl,.dthema .sl{color:var(--ink2);margin:0 0 16px;max-width:62ch}
 .sbox{background:#fff;border:1px solid var(--line);padding:20px 24px}
 .sk1{display:flex;justify-content:space-between;gap:12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
-.sfrage{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:24px;line-height:1.3;font-weight:700;margin:8px 0 4px}.smeta{font-size:14px;color:var(--mut)}
+.sver{font-size:17px;font-weight:600;margin:10px 0 0;color:var(--ink2)}.sfrage{margin-top:2px!important}.sfrage{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:24px;line-height:1.3;font-weight:700;margin:8px 0 4px}.smeta{font-size:14px;color:var(--mut)}
 .sopt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
 .sopt button{font:inherit;font-weight:600;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line2);border-left:8px solid var(--line2);padding:12px 14px;min-height:48px;cursor:pointer}
 .sopt button.ok{border-left-color:var(--ok)}.sopt button.be{border-left-color:var(--be)}.sopt button.br{border-left-color:var(--br)}.sopt button.of{border-left-color:var(--line2)}
-.sopt button:hover:not(:disabled){background:var(--soft)}.sopt button:disabled{cursor:default;opacity:.6}.sopt button.richtig{opacity:1;border-color:var(--ink);border-left-color:var(--ink)}
+.sopt button:hover:not(:disabled){background:var(--soft)}.sopt button:disabled{cursor:default;opacity:.6}.sopt button.richtig{opacity:1;border-color:var(--ink);border-left-color:var(--ink)}.sopt button.falsch{opacity:1;border-style:dashed;border-color:var(--ink)}
+.stag{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;margin-top:2px;color:var(--ink)}
 .sres{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.sres p{margin:0 0 8px}.sres .lab{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
 .sbtn{font:inherit;font-weight:600;background:var(--bund);color:#fff;border:0;padding:12px 20px;min-height:44px;cursor:pointer}.sbtn:hover{background:var(--bund2)}
 .tchips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.tchips button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
@@ -1375,17 +1390,24 @@ def lauf(MONTH, OUT, EXTERN):
                 f'<span class="nz"><span class="marke">BUND</span>{n_bund}</span>' + (f'<span class="nz"><span class="marke land">LAND</span>{n_land}</span>' if L_AKT else ""))
     lkarte_txt = (f'{len(L_AKT)} von {len(LORD)} aktiv' + "".join(f' · {e(x["P"]["name"])}: ' + " · ".join(f'{e(x["IDX"][q]["name"])} {x["stat"][q]["rund"]} %' for q in x["ORD"]) for x in L_AKT))
     ECARDS = (f'<section class="ecards" aria-label="Ebene wählen"><a class="ecard" href="#bund"><span class="ek">{_icon(I_BUND)}<span class="ekt">BUND</span><span class="ef">{flagge(PDIR, "kl")}</span></span>'
-              f'<span class="et">{PTITEL}</span><span class="es">{PARL["wahlperiode"]}. Wahlperiode · {" · ".join(f"{e(IDX[q]["name"])} {stat[q]["rund"]} %" for q in ORD)}</span><span class="ew">Zum Bund ↓</span></a>'
+              f'<span class="et">{PTITEL}</span><span class="ezahlen">{"".join(f"<span><b>{stat[q]["rund"]} %</b>{e(IDX[q]["name"])}</span>" for q in ORD)}</span><span class="es">{PARL["wahlperiode"]}. Wahlperiode · Stand {STD}</span><span class="ew">Zum Bund ↓</span></a>'
               + (f'<a class="ecard land" href="#laender"><span class="ek">{_icon(I_LAND)}<span class="ekt">LÄNDER</span><span class="ef">{"".join(flagge(x["P"]["parlament_id"], "kl") for x in L_AKT)}</span></span>'
-                 f'<span class="et">Landtage</span><span class="es">{lkarte_txt}</span><span class="ew">Zu den Ländern ↓</span></a>' if LORD else "") + '</section>')
-    SPIEL = DTHEMA = ""
+                 f'<span class="et">Landtage</span><span class="ezahlen">{"".join(f"<span><b>{x["stat"][q]["rund"]} %</b>{e(x["IDX"][q]["name"])} · {e(x["P"]["name"])}</span>" for x in L_AKT for q in x["ORD"])}</span><span class="es">{len(L_AKT)} von {len(LORD)} Landtagen aktiv</span><span class="ew">Zu den Ländern ↓</span></a>' if LORD else "") + '</section>')
+    SPIEL = DTHEMA = LIEF = ""
+    lief_k = [c for c in allc if c[3] == "erfüllt"][:8]
+    if lief_k:
+        LIEF = ('<section class="liefs" aria-labelledby="lief-h"><h2 class="h34" id="lief-h">Zuletzt geliefert</h2><p class="sl">Die jüngsten Zusagen im Bund, die jetzt gelten. Seitlich wischen.</p>'
+                '<div class="lief" tabindex="0" role="region" aria-label="Zuletzt erfüllte Zusagen">'
+                + "".join(f'<a class="lk" href="{tzlink(tid)}"><span class="lkd">{de(d)} · {e(IDX[pk(tid)]["name"])}</span><span class="lkt">{e(gross(x))}</span>'
+                          f'<span class="lkm">Zur Zusage →</span></a>' for d, tid, x, art, b in lief_k)
+                + '</div><a class="mehr" href="aenderungen.html">Alle Updates im Bund →</a></section>')
     if HAUPT and THEMEN_DA:
         ITMT = {i["item_id"]: i["title_de"] for i in items}
         zl = []
         for t in tzs:
-            if t["status_zuschnitt"] != "aktiv" or not t.get("pruefmassstab"): continue
+            if t["status_zuschnitt"] != "aktiv" or not t.get("pruefmassstab") or len(t["text_de"].split()) < 5: continue  # Kurztitel ergeben keinen Satz
             lab, cl = status(t, ST)
-            zl.append(dict(p=IDX[pk(t["tz_id"])]["name"], k=ITMT.get(t["item_id"], ""), t=t["text_de"], m=t["pruefmassstab"], a=sauber(t["rechtsakt"]) if t["rechtsakt"] else "",
+            zl.append(dict(p=IDX[pk(t["tz_id"])]["name"], v="Die " + IDX[pk(t["tz_id"])]["name"] + " verspricht:", k=ITMT.get(t["item_id"], ""), t=gross(t["text_de"]).rstrip(".") + ".", m=t["pruefmassstab"], a=sauber(t["rechtsakt"]) if t["rechtsakt"] else "",
                            s=cl or "of", l=lab, u=f"{PDIR}/{tzlink(t['tz_id'])}"))
         json.dump(zl, open(os.path.join(OUT, "assets/zusagen-start.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         open(os.path.join(OUT, "assets/start.js"), "w", encoding="utf-8").write(START_JS.strip() + "\n")
@@ -1404,7 +1426,9 @@ def lauf(MONTH, OUT, EXTERN):
 <a href="ueber.html#warum">Warum dieser Index? →</a></section>
 {ECARDS}
 <section class="neu"><span class="nl">Neu im {mon_name}</span>{neu_satz}<a class="mehr" href="{f'befunde/{spot["id"]}.html' if spot else 'befunde.html'}">Zum Spotlight →</a></section>
+{LIEF}
 {SPIEL}
+{DTHEMA}
 </div>
 <section id="bund" class="band"><div class="bandin">
 <div class="pkopf"><div class="pk1"><span class="ebene">BUND</span><span class="ptit">{flagge(PDIR)}<h2>{PTITEL}</h2></span><span class="pmeta">{PMETA}</span></div>{WPZ}</div>
@@ -1413,7 +1437,7 @@ def lauf(MONTH, OUT, EXTERN):
 <a class="knopf" href="index.html">Alles {ZU} →</a>
 </div></section>
 {'<div style="height:56px"></div>' + laenderband(2) if LORD else ''}
-<div class="wrap">{DTHEMA}<section class="soz"><h2 class="h34">So entsteht die Zahl</h2><span>Dieselben Regeln in Bund und Ländern.</span>
+<div class="wrap"><section class="soz"><h2 class="h34">So entsteht die Zahl</h2><span>Dieselben Regeln in Bund und Ländern.</span>
 <div class="sgrid"><div class="sk">{_icon(I_ZERLEGEN, 40)}<b>1 · Zerlegen</b><span>Das Wahlprogramm wird in überprüfbare Zusagen zerlegt.</span></div>
 <div class="sk">{_icon(I_PRUEFEN, 40)}<b>2 · Prüfen</b><span>Für jede Zusage steht vorab fest, wann sie erfüllt ist. Maßgeblich ist geltendes Recht.</span></div>
 <div class="sk">{_icon(I_ZAEHLEN, 40)}<b>3 · Zählen</b><span>Der Index ist der Anteil erfüllter Zusagen. Jede zählt gleich.</span></div></div>
