@@ -2,6 +2,10 @@
 
 Hier steht jede Änderung an der veröffentlichten Website mit Datum und einem Satz. Neueste Einträge zuerst. Inhaltliche und methodische Änderungen stehen zusätzlich im Abschnitt „Korrekturen“ der Seite „So messen wir“ bzw. im monatlichen Update.
 
+## 2026-12-25 (2)
+
+- Startseite, Richtung „Magazin“, erster Schritt: Neu ist das Spiel „Frag dich selbst“ (zehn Runden: Eine Zusage aus den Bundesprogrammen, vier Statusmöglichkeiten, danach Prüfmaßstab, Beleg und Link zur Zusage) und der Abschnitt „Dein Thema im Bund“ (Thema wählen, SPD und CDU/CSU nebeneinander). Beides braucht ein kleines Skript (`assets/start.js`, eigener Server, keine Cookies, nichts wird gespeichert); ohne Skript fehlen die beiden Abschnitte, der Rest der Seite ist unverändert. Die Zusagen für das Spiel liegen in `assets/zusagen-start.json` und werden erst beim Klick auf „Spiel starten“ geladen. Zahlen und Methodik unverändert.
+
 ## 2026-12-25
 
 - Handy: Hauptmenü bleibt einzeilig, die Reiter eines Parlaments stehen gleichmäßig in einem Raster, das Diagramm im Kernversprechen-Verlauf startet am rechten Rand (neuester Stand) und trägt den Hinweis „Diagramm seitlich wischen“. Lange Wörter werden mit Silbentrennung umgebrochen.
