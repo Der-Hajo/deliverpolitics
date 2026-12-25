@@ -30,7 +30,7 @@ def setze(P):
     IDX = {r["kuerzel"]: dict(index_id=r["index_id"], name=r["name"], slug=r["slug"], prog=r["prog"], url=r["url"], url_label=r["url_label"], pdf=r["pdf"], basis=r["basis"])
            for r in INDIZES if r["parlament"] == PDIR and not r["index_id"].endswith("-KERN")}
     KERN = any(r["parlament"] == PDIR and r["index_id"].endswith("-KERN") for r in INDIZES)  # gibt es den Index Kernversprechen (E36)?
-    PARLSEITEN = {"index.html", "kernversprechen.html", "gesamtprogramm.html", "themen.html", "aenderungen.html"} | {c["slug"] + ".html" for c in IDX.values()}
+    PARLSEITEN = {"index.html", "kernversprechen.html", "gesamtprogramm.html", "themen.html", "aenderungen.html", "mosaik.html"} | {c["slug"] + ".html" for c in IDX.values()}
     WAHLTAG = P["wahltag"]
     NAECHSTE_WAHL = P["naechste_wahl"]  # voraussichtlich; Bund: frühestens 46, spätestens 48 Monate nach Beginn der Wahlperiode (Art. 39 GG)
     ENDE_WP = P["ende_wp"]              # voraussichtliches Ende der Wahlperiode (JJJJ-MM), Ende der Zeitachse
@@ -209,6 +209,139 @@ START_JS = r"""
     }
     chips.forEach(function (c) { c.addEventListener("click", function () { wahl(c.getAttribute("data-t")); }); });
     if (chips.length) wahl(chips[0].getAttribute("data-t"));
+  }
+})();
+"""
+
+MOSAIK_JS = r"""
+(function () {
+  "use strict";
+  var root = document.getElementById("mosaik");
+  if (!root) return;
+  var MON = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+  var NAME = { e: "Erfüllt", b: "Beschlossen, gilt noch nicht", g: "Gebrochen oder Frist verfehlt", o: "Offen" };
+  var GLYPH = { e: "✓", b: "◐", g: "✕", o: "" };
+  var RANG = { e: 0, b: 1, g: 2, o: 3 };
+  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function mlabel(m) { return MON[parseInt(m.slice(5), 10) - 1] + " " + m.slice(0, 4); }
+  function fehler() { root.querySelector(".mlade").textContent = "Die Zusagen konnten nicht geladen werden. Bitte später noch einmal versuchen oder die Listen der Parteien nutzen."; }
+  fetch(root.getAttribute("data-json")).then(function (r) { return r.json(); }).then(start).catch(fehler);
+
+  function start(D) {
+    var Z = D.z, N = D.monate.length, LAST = N - 1;
+    var mi = LAST, partei = -1, ordnung = "status", sel = -1, timer = null, btns = [], aktiv = null;
+    var feld = document.getElementById("m-feld"), detail = document.getElementById("m-detail"), range = document.getElementById("m-range");
+    var count = document.getElementById("m-count"), sr = document.getElementById("m-sr"), hinweis = document.getElementById("m-hinweis"), play = document.getElementById("m-play");
+    root.querySelector(".mlade").hidden = true; root.querySelector(".mbedien").hidden = false;
+    range.max = LAST; range.value = LAST;
+
+    function st(z) { return z.h.charAt(mi); }
+    function sname(z) { var s = st(z); return (s === "o" && mi < LAST) ? "Noch nicht erfüllt" : NAME[s]; }
+    function labelOf(z) { return D.parteien[z.p] + ": " + z.x + ". Stand " + mlabel(D.monate[mi]) + ": " + sname(z) + "."; }
+
+    // Schalter
+    function schalter(box, liste, aktivFn, onWahl) {
+      box.textContent = "";
+      liste.forEach(function (it) {
+        var b = el("button", "mchip", it[1]); b.type = "button"; b.setAttribute("aria-pressed", aktivFn(it[0]) ? "true" : "false");
+        b.addEventListener("click", function () { onWahl(it[0]); }); box.appendChild(b);
+      });
+    }
+    function schalterNeu() {
+      schalter(document.getElementById("m-partei"), [[-1, "Beide"]].concat(D.parteien.map(function (n, i) { return [i, n]; })), function (v) { return v === partei; }, function (v) { partei = v; render(); ansage(); schalterNeu(); });
+      var o = [["status", "Nach Status"]]; if (D.themen.length) o.push(["thema", "Nach Thema"]);
+      schalter(document.getElementById("m-ordnung"), o, function (v) { return v === ordnung; }, function (v) { ordnung = v; render(); ansage(); schalterNeu(); });
+    }
+
+    function zahlen() {
+      var teile = D.parteien.map(function (n, p) {
+        var all = 0, e = 0; Z.forEach(function (z) { if (z.p === p) { all++; if (st(z) === "e") e++; } });
+        return n + " " + e + " von " + all + " erfüllt";
+      });
+      var c = { e: 0, b: 0, g: 0, o: 0 }; Z.forEach(function (z) { if (partei < 0 || z.p === partei) c[st(z)]++; });
+      return "Stand " + mlabel(D.monate[mi]) + ": " + teile.join(", ") + ". Angezeigt: " + c.e + " erfüllt, " + c.b + " beschlossen, " + c.g + " gebrochen oder Frist verfehlt, " + c.o + (mi < LAST ? " noch nicht erfüllt." : " offen.");
+    }
+    function ansage() { sr.textContent = zahlen() + (partei >= 0 ? " Gefiltert: " + D.parteien[partei] + "." : "") + " Ordnung: " + (ordnung === "status" ? "nach Status" : "nach Thema") + "."; }
+
+    function render() {
+      var rows = [];
+      Z.forEach(function (z, i) { if (partei < 0 || z.p === partei) rows.push(i); });
+      rows.sort(function (a, b) {
+        if (ordnung === "thema") { var d = Z[a].t - Z[b].t; if (d) return d; }
+        var r = RANG[st(Z[a])] - RANG[st(Z[b])]; return r || a - b;
+      });
+      feld.textContent = ""; btns = []; var frag = document.createDocumentFragment(), lastT = -2, grp = null;
+      rows.forEach(function (i) {
+        var z = Z[i];
+        if (ordnung === "thema" && z.t !== lastT) {
+          lastT = z.t; var h = el("h3", "mgrp", (D.themen[z.t] || "Ohne Thema")); frag.appendChild(h);
+        }
+        var b = el("button", "mq " + st(z)); b.type = "button"; b.setAttribute("data-i", i); b.tabIndex = -1;
+        b.setAttribute("aria-label", labelOf(z)); b.setAttribute("aria-pressed", i === sel ? "true" : "false");
+        var g = el("span", "mg", GLYPH[st(z)]); g.setAttribute("aria-hidden", "true"); b.appendChild(g);
+        frag.appendChild(b); btns.push(b);
+      });
+      feld.appendChild(frag);
+      var f = btns.filter(function (b) { return +b.getAttribute("data-i") === sel; })[0] || (aktiv && btns.filter(function (b) { return b.getAttribute("data-i") === aktiv; })[0]) || btns[0];
+      if (f) { f.tabIndex = 0; aktiv = f.getAttribute("data-i"); }
+      count.textContent = zahlen();
+      hinweis.hidden = mi === LAST;
+      document.getElementById("m-monat").textContent = mlabel(D.monate[mi]);
+      range.setAttribute("aria-valuetext", mlabel(D.monate[mi]));
+      if (sel >= 0) zeige(sel, false);
+    }
+
+    function zeige(i, fokus) {
+      sel = i; var z = Z[i];
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", +b.getAttribute("data-i") === i ? "true" : "false"); });
+      detail.textContent = ""; detail.hidden = false;
+      var k = el("div", "mdk"); k.appendChild(el("strong", null, D.parteien[z.p])); k.appendChild(document.createTextNode(" · " + (D.kapitel[z.c] || "") + (z.t >= 0 && D.themen[z.t] ? " · " + D.themen[z.t] : "")));
+      var x = el("button", "mx", "Schließen"); x.type = "button"; x.addEventListener("click", function () { var f = btns.filter(function (b) { return +b.getAttribute("data-i") === sel; })[0]; sel = -1; detail.hidden = true; detail.textContent = ""; btns.forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); if (f) f.focus(); });
+      var kopf = el("div", "mdkopf"); kopf.appendChild(k); kopf.appendChild(x); detail.appendChild(kopf);
+      detail.appendChild(el("p", "mdt", z.x));
+      var p = el("p", "mds"); p.appendChild(el("strong", null, "Stand " + mlabel(D.monate[mi]) + ": ")); p.appendChild(document.createTextNode((GLYPH[st(z)] ? GLYPH[st(z)] + " " : "") + sname(z)));
+      var ab = z.h.indexOf("e"); if (ab >= 0 && st(z) === "e" && ab > 0) p.appendChild(document.createTextNode(" (seit dem Stand " + mlabel(D.monate[ab]) + ")"));
+      detail.appendChild(p);
+      if (z.m) { detail.appendChild(el("span", "lab", "Prüfmaßstab")); detail.appendChild(el("p", null, z.m)); }
+      if (z.a) { detail.appendChild(el("span", "lab", "Rechtsakt · Beleg")); detail.appendChild(el("p", null, z.a)); }
+      var l = el("a", "mehr", "Zur Zusage →"); l.href = z.u; detail.appendChild(l);
+    }
+
+    feld.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest("button.mq") : null; if (!b) return;
+      btns.forEach(function (x) { x.tabIndex = -1; }); b.tabIndex = 0; aktiv = b.getAttribute("data-i"); zeige(+aktiv, false);
+    });
+    feld.addEventListener("focusin", function (ev) {
+      var b = ev.target; if (!b.classList || !b.classList.contains("mq")) return;
+      btns.forEach(function (x) { x.tabIndex = -1; }); b.tabIndex = 0; aktiv = b.getAttribute("data-i");
+    });
+    feld.addEventListener("keydown", function (ev) {
+      var b = ev.target; if (!b.classList || !b.classList.contains("mq")) return;
+      var i = btns.indexOf(b), ziel = null, key = ev.key;
+      if (key === "ArrowRight") ziel = btns[i + 1]; else if (key === "ArrowLeft") ziel = btns[i - 1];
+      else if (key === "Home") ziel = btns[0]; else if (key === "End") ziel = btns[btns.length - 1];
+      else if (key === "ArrowDown" || key === "ArrowUp") {
+        var r = b.getBoundingClientRect(), best = null, bd = 1e9, dy = key === "ArrowDown" ? 1 : -1;
+        btns.forEach(function (c) {
+          var q = c.getBoundingClientRect(), v = (q.top - r.top) * dy; if (v < 4) return;
+          var d = v * 1000 + Math.abs(q.left - r.left); if (d < bd) { bd = d; best = c; }
+        });
+        ziel = best;
+      } else return;
+      ev.preventDefault(); if (ziel) ziel.focus();
+    });
+
+    range.addEventListener("input", function () { mi = +range.value; render(); });
+    range.addEventListener("change", function () { ansage(); });
+    play.addEventListener("click", function () {
+      if (timer) { stop(); return; }
+      if (mi >= LAST) { mi = 0; range.value = 0; render(); }
+      play.textContent = "Pause"; play.setAttribute("aria-pressed", "true");
+      timer = setInterval(function () { if (mi >= LAST) { stop(); return; } mi++; range.value = mi; render(); }, 600);
+    });
+    function stop() { clearInterval(timer); timer = null; play.textContent = "Zeitreise abspielen"; play.setAttribute("aria-pressed", "false"); ansage(); }
+
+    schalterNeu(); render(); ansage();
   }
 })();
 """
@@ -445,6 +578,21 @@ footer.foot a{color:var(--acc)}
 .lkt{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:19px;line-height:1.3;font-weight:700}.lkm{margin-top:auto;font-weight:600;color:var(--bund);font-size:15px}
 .ezahlen{display:flex;gap:28px;flex-wrap:wrap;margin:2px 0}.ezahlen span{display:flex;flex-direction:column;font-size:14px;color:var(--ink2)}
 .ezahlen b{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:46px;line-height:1;font-weight:400;color:var(--ink)}
+.mosaik{margin:8px 0 24px}.mzeile{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 10px}.mlab{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.mchips{display:flex;gap:8px;flex-wrap:wrap}.mchip{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}.mchip[aria-pressed=true]{background:var(--ink);color:#fff}
+.mzeit{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:14px 0 4px}.mzeit .mlab{text-transform:none;letter-spacing:0;font-size:17px;color:var(--ink)}
+#m-range{width:100%;height:44px;accent-color:var(--bund)}.mcount{margin:2px 0 6px;font-weight:600}.mhinweis,.mtipp{margin:0 0 10px;font-size:14px;color:var(--mut)}.mlade{margin:16px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mleg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:6px 0 12px}.mleg span{display:inline-flex;align-items:center;gap:6px}.mleg .mq{width:22px;height:22px;display:inline-flex;flex:none}
+.mfeld{display:grid;grid-template-columns:repeat(auto-fill,minmax(28px,1fr));gap:4px;margin:0 0 12px}
+.mgrp{grid-column:1/-1;font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:19px;margin:16px 0 2px}.mgrp:first-child{margin-top:0}
+.mq{aspect-ratio:1;border:1px solid transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;min-width:24px;color:#fff;font:inherit;font-size:14px;font-weight:700;line-height:1}.mq .mg,.mq b{font-size:17px}
+.mq.e{background:var(--ok)}.mq.b{background:var(--be)}.mq.g{background:var(--br)}.mq.o{background:var(--soft);border-color:var(--line2);color:var(--ink)}.mq b,.mq .mg{font-weight:700}
+.mq[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px;position:relative;z-index:1}.mq:focus-visible{outline:3px solid #1B5BD6;outline-offset:2px;position:relative;z-index:2}
+.mdetail{z-index:5;position:sticky;bottom:0;background:#fff;border:2px solid var(--ink);padding:14px 18px;margin:0 0 16px;max-height:60vh;overflow:auto;box-shadow:0 -6px 16px rgba(0,0,0,.08)}
+.mdkopf{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.mdk{font-size:14px;color:var(--ink2)}.mx{font:inherit;font-weight:600;background:#fff;border:1px solid var(--ink);padding:0 12px;min-height:44px;cursor:pointer;flex:none}
+.mdt{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:21px;line-height:1.3;font-weight:700;margin:8px 0}.mds{margin:0 0 8px}.mdetail p{margin:0 0 8px}.mdetail .lab{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+@media (prefers-reduced-motion:reduce){.mdetail{scroll-behavior:auto}}
 .spiel,.dthema{margin:0 0 56px}.spiel h2,.dthema h2{margin:0 0 6px}.spiel .sl,.dthema .sl{color:var(--ink2);margin:0 0 16px;max-width:62ch}
 .sbox{background:#fff;border:1px solid var(--line);padding:20px 24px}
 .sk1{display:flex;justify-content:space-between;gap:12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
@@ -690,6 +838,7 @@ def page(title, body, rel="", cur="", og=None, ogalt=None, pub=None, frei=False,
         sl = [("index.html", "Übersicht")] + [(IDX[q]["slug"] + ".html", IDX[q]["name"]) for q in (TABORD or IDX)]
         if KERN: sl.append(("kernversprechen.html", "Kernversprechen"))
         if THEMEN_DA: sl.append(("themen.html", "Themen"))
+        sl.append(("mosaik.html", "Mosaik"))
         sl.append(("aenderungen.html", "Updates"))
         akt = tab or cur
         tabs = (f'<nav class="tabs" aria-label="Bereiche {e(PARL["name"])}">'
@@ -738,7 +887,7 @@ def page(title, body, rel="", cur="", og=None, ogalt=None, pub=None, frei=False,
 <main id="inhalt"{"" if frei else ' class="wrap"'}>
 {body}
 </main>
-<footer class="foot">Unabhängig · werbefrei · <a href="{rel}ueber.html#offenlegung">Offenlegung</a> · <a href="{rel}ueber.html#ki">Erstellt mit Unterstützung von KI</a> · <a href="{rel}befunde.html">Alle Spotlights</a> · <a href="{rel}daten.html">Daten (CSV)</a> · <a href="{rel}impressum.html">Impressum</a> · <a href="{rel}datenschutz.html">Datenschutz</a></footer>{(chr(10) + chr(60) + "script src=" + chr(34) + rel + "assets/start.js" + chr(34) + " defer>" + chr(60) + "/script>") if skript else ""}
+<footer class="foot">Unabhängig · werbefrei · <a href="{rel}ueber.html#offenlegung">Offenlegung</a> · <a href="{rel}ueber.html#ki">Erstellt mit Unterstützung von KI</a> · <a href="{rel}befunde.html">Alle Spotlights</a> · <a href="{rel}daten.html">Daten (CSV)</a> · <a href="{rel}impressum.html">Impressum</a> · <a href="{rel}datenschutz.html">Datenschutz</a></footer>{(chr(10) + chr(60) + "script src=" + chr(34) + rel + "assets/" + (skript if isinstance(skript, str) else "start.js") + chr(34) + " defer>" + chr(60) + "/script>") if skript else ""}
 </body>
 </html>
 """
@@ -1376,7 +1525,7 @@ def lauf(MONTH, OUT, EXTERN):
             r = x["P"]; t = x["teile"]
             return (f'<article class="lart"><div class="lkopf"><div class="pk1"><span class="ptit">{flagge(r["parlament_id"], "kl")}<h{hl + 1}>{e(r["name"])}</h{hl + 1}></span>'
                     f'<span class="pmeta">{x["pmeta"]}</span></div>{x["wpz"]}</div>{t["zeilen"]}{t["legende"]}{t["duo"].replace("@@H@@", str(hl + 2))}'
-                    f'<div class="lfuss"><a class="knopf land" href="{r["parlament_id"]}/index.html">Alles zu {e(r["name"])} →</a>'
+                    f'<div class="lfuss"><a class="knopf land" href="{r["parlament_id"]}/index.html">Alles zu {e(r["name"])} →</a><a class="mehr" style="margin-left:20px;align-self:center" href="{r["parlament_id"]}/mosaik.html">Alle Zusagen als Mosaik →</a>'
                     + (f'<a class="mehr" style="margin-left:20px;align-self:center" href="befunde/{x["spot"]["id"]}.html">Spotlight {e(x["spot"]["monat"])} →</a>' if x.get("spot") else "")
                     + '</div></article>')
         vor = (f'<div class="vorb"><h{hl + 1} class="vtit">In Vorbereitung</h{hl + 1}><div class="vgrid">'
@@ -1434,7 +1583,7 @@ def lauf(MONTH, OUT, EXTERN):
 <div class="pkopf"><div class="pk1"><span class="ebene">BUND</span><span class="ptit">{flagge(PDIR)}<h2>{PTITEL}</h2></span><span class="pmeta">{PMETA}</span></div>{WPZ}</div>
 <div class="pbox">{ST_TEILE["zeilen"]}{ST_TEILE["legende"]}</div>
 {ST_TEILE["duo"].replace("@@H@@", "3")}
-<a class="knopf" href="index.html">Alles {ZU} →</a>
+<div class="lfuss" style="padding:0"><a class="knopf" href="index.html">Alles {ZU} →</a><a class="mehr" style="margin-left:20px;align-self:center" href="mosaik.html">Alle Zusagen als Mosaik →</a></div>
 </div></section>
 {'<div style="height:56px"></div>' + laenderband(2) if LORD else ''}
 <div class="wrap"><section class="soz"><h2 class="h34">So entsteht die Zahl</h2><span>Dieselben Regeln in Bund und Ländern.</span>
@@ -1498,6 +1647,51 @@ def lauf(MONTH, OUT, EXTERN):
 <p class="note2">Regel und Begründung: <a href="methodik.html#e36">E36</a>. Liste als CSV: <a href="daten.html">Daten</a>.</p></div></section>
 {"".join(kvabschnitt(q) for q in ORDK)}"""
     open(os.path.join(OUT, "kernversprechen.html"), "w", encoding="utf-8").write(page(f"Kernversprechen {PARL['name']}", body, "", "kernversprechen.html", pfad=[("Kernversprechen", None)]))
+
+    # ---------- Mosaik: alle Zusagen als Quadrate, mit Zeitreise (Stand je Monat aus den Daten berechnet, nicht aus Schätzungen)
+    MZ = [t for t in tzs if t["status_zuschnitt"] == "aktiv"]
+    pcm = os.path.join(D, "themen_cap.csv")
+    MCAP = {r["tz_id"]: int(r["cap_major"]) for r in csv.DictReader(open(pcm, encoding="utf-8"))} if os.path.exists(pcm) else {}
+    MTHEMEN = sorted({CAPNAME[MCAP[t["tz_id"]]] for t in MZ if t["tz_id"] in MCAP and MCAP[t["tz_id"]] in CAPNAME}) if THEMEN_DA else []
+    MKAP = []; MITEM = {i["item_id"]: i["title_de"] for i in items}
+    mon_ende = lambda m: f"{m}-{calendar.monthrange(int(m[:4]), int(m[5:]))[1]:02d}"
+    def mchar(t, m):
+        if m == MONTH: cl = status(t, ST)[1]
+        else:
+            cl = status(t, mon_ende(m))[1]
+            if cl == "be": cl = ""   # „beschlossen“ ist nur für den aktuellen Stand erfasst
+        return {"ok": "e", "be": "b", "br": "g", "": "o"}[cl]
+    mz = []
+    for t in MZ:
+        ti = MITEM.get(t["item_id"], "")
+        if ti not in MKAP: MKAP.append(ti)
+        th = MTHEMEN.index(CAPNAME[MCAP[t["tz_id"]]]) if t["tz_id"] in MCAP and MCAP[t["tz_id"]] in CAPNAME and MTHEMEN else -1
+        mz.append(dict(p=ORD.index(pk(t["tz_id"])), t=th, c=MKAP.index(ti), x=gross(t["text_de"]), h="".join(mchar(t, m) for m in months), m=t["pruefmassstab"],
+                       a=sauber(t["rechtsakt"]) if t["rechtsakt"] else "", u=tzlink(t["tz_id"])))
+    os.makedirs(os.path.join(OUT, PDIR), exist_ok=True)
+    json.dump(dict(monate=months, parteien=[IDX[q]["name"] for q in ORD], themen=MTHEMEN, kapitel=MKAP, z=mz),
+              open(os.path.join(OUT, PDIR, "mosaik.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    open(os.path.join(OUT, "assets/mosaik.js"), "w", encoding="utf-8").write(MOSAIK_JS.strip() + "\n")
+    body = f"""<section class="khead" style="grid-template-columns:1fr"><div class="kh1"><h1 class="h48">Alle Zusagen im Überblick</h1>
+<p class="lead" style="margin:0">Jedes Quadrat ist eine Zusage aus den Wahlprogrammen. Antippen zeigt Prüfmaßstab und Beleg. Der Regler zeigt, wie sich die Wahlperiode seit dem Wahltag entwickelt hat.</p></div></section>
+<section id="mosaik" class="mosaik" data-json="mosaik.json" aria-label="Alle Zusagen {e(PARL["name"])} als Mosaik">
+<p class="mlade" role="status">Die Zusagen werden geladen …</p>
+<noscript><p class="note2">Das Mosaik braucht JavaScript. Alle Zusagen stehen auch als Listen bei den Parteien: {" · ".join(f'<a href="{IDX[q]["slug"]}.html">{e(IDX[q]["name"])}</a>' for q in ORD)}.</p></noscript>
+<div class="mbedien" hidden>
+<div class="mzeile"><span class="mlab" id="m-partei-l">Partei</span><div class="mchips" id="m-partei" role="group" aria-labelledby="m-partei-l"></div></div>
+<div class="mzeile"><span class="mlab" id="m-ordnung-l">Ordnen</span><div class="mchips" id="m-ordnung" role="group" aria-labelledby="m-ordnung-l"></div></div>
+<div class="mzeit"><button type="button" class="sbtn" id="m-play" aria-pressed="false">Zeitreise abspielen</button><label class="mlab" for="m-range">Stand: <strong id="m-monat"></strong></label></div>
+<input type="range" id="m-range" min="0" max="0" value="0" step="1" aria-label="Monat der Wahlperiode">
+<p class="mcount" id="m-count"></p>
+<p class="mhinweis" id="m-hinweis" hidden>Für frühere Monate unterscheidet die Zeitreise erfüllt, gebrochen und noch nicht erfüllt. „Beschlossen“ ist nur für den aktuellen Stand erfasst.</p>
+<p class="sr" id="m-sr" role="status" aria-live="polite"></p>
+<p class="mtipp">Mit der Tabulatortaste kommst du ins Mosaik, mit den Pfeiltasten zwischen den Zusagen, mit Eingabe öffnest du die Zusage.</p>
+<div class="mleg"><span><i class="mq e"><b aria-hidden="true">✓</b></i>erfüllt</span><span><i class="mq b"><b aria-hidden="true">◐</b></i>beschlossen, gilt noch nicht</span><span><i class="mq g"><b aria-hidden="true">✕</b></i>gebrochen oder Frist verfehlt</span><span><i class="mq o"></i>offen</span></div>
+<div id="m-feld" class="mfeld" role="group" aria-label="Zusagen"></div>
+<div id="m-detail" class="mdetail" role="region" aria-label="Ausgewählte Zusage" aria-live="polite" hidden></div>
+</div></section>
+<p class="note2">Die Monate stammen aus den Daten: Erfüllt ab dem Tag der Geltung (Regel E4), gebrochen ab dem Tag der Änderung oder nach verfehlter Frist. Regeln: <a href="methodik.html">So messen wir</a>. Alle Zusagen als CSV: <a href="daten.html">Daten</a>.</p>"""
+    open(os.path.join(OUT, "mosaik.html"), "w", encoding="utf-8").write(page(f"Mosaik {PARL['name']}", body, "", "mosaik.html", pfad=[("Mosaik", None)], skript="mosaik.js"))
 
     # ---------- Gesamtprogramm: Der Reiter ist entfallen (Entscheidung 15.11.2026, je Partei ein Reiter); die Adresse bleibt als kurze Seite mit Verweis.
     body = f"""<section class="khead" style="grid-template-columns:1fr"><div class="kh1"><h1 class="h48">Gesamtprogramm</h1>

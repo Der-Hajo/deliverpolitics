@@ -2,6 +2,10 @@
 
 Hier steht jede Änderung an der veröffentlichten Website mit Datum und einem Satz. Neueste Einträge zuerst. Inhaltliche und methodische Änderungen stehen zusätzlich im Abschnitt „Korrekturen“ der Seite „So messen wir“ bzw. im monatlichen Update.
 
+## 2026-12-25 (4)
+
+- Neue Seite „Mosaik“ (Bund und Baden-Württemberg): Jede Zusage ist ein antippbares Quadrat, eingefärbt nach Status (erfüllt, beschlossen, gebrochen oder Frist verfehlt, offen). Filter nach Partei, Sortierung nach Status oder Thema, Reiter „Zeitreise“ mit Regler und Abspielen seit dem Wahltag. Antippen zeigt Prüfmaßstab und Beleg. Bedienbar per Tastatur (Pfeiltasten) und Screenreader; der Status steht zusätzlich als Zeichen im Quadrat, nicht nur als Farbe. Frühere Monate unterscheiden nur erfüllt, gebrochen und noch nicht erfüllt, „beschlossen“ gibt es nur für den aktuellen Stand (auf der Seite vermerkt). Die Erfüllt-Zahlen je Monat stimmen mit dem Verlauf in den Daten überein. Keine Änderung an Daten oder Methodik, nichts wird im Browser gespeichert.
+
 ## 2026-12-25 (3)
 
 - Startseite, Richtung „Magazin“, zweiter Schritt: Die Karten „Bundestag“ und „Landtage“ zeigen die Werte groß (SPD 38 %, CDU/CSU 30 %; Grüne 14 %, CDU 11 % in Baden-Württemberg). Neu ist „Zuletzt geliefert“ zum seitlichen Wischen mit den acht jüngsten erfüllten Zusagen im Bund, jede mit Link zur Zusage. „Frag dich selbst“ und „Dein Thema im Bund“ stehen jetzt vor dem Bund-Block, damit sie auf dem Handy nicht ganz unten liegen. Im Spiel steht die Zusage als ganzer Satz („Die CDU/CSU verspricht: …“) mit großem Anfangsbuchstaben. Nach der Antwort sind der eigene Tipp („Dein Tipp · richtig/falsch“) und die richtige Antwort („Richtig“) beschriftet, nicht nur durch Farbe markiert; Zusagen mit weniger als fünf Wörtern (Kurztitel) kommen im Spiel nicht vor. Zahlen und Methodik unverändert.
