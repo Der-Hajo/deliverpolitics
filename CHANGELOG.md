@@ -2,6 +2,11 @@
 
 Hier steht jede Änderung an der veröffentlichten Website mit Datum und einem Satz. Neueste Einträge zuerst. Inhaltliche und methodische Änderungen stehen zusätzlich im Abschnitt „Korrekturen“ der Seite „So messen wir“ bzw. im monatlichen Update.
 
+## 2026-12-25
+
+- Handy: Hauptmenü bleibt einzeilig, die Reiter eines Parlaments stehen gleichmäßig in einem Raster, das Diagramm im Kernversprechen-Verlauf startet am rechten Rand (neuester Stand) und trägt den Hinweis „Diagramm seitlich wischen“. Lange Wörter werden mit Silbentrennung umgebrochen.
+- Auf den Vorhaben-Seiten heißt der graue Status jetzt „Offen“ statt „Nicht erfüllt“, wie in Legende und Statuskacheln. Gebrochen und „Frist verfehlt“ bleiben getrennt; Zahlen und Daten unverändert.
+
 ## 2026-12-02 (2)
 
 - Korrektur: Die Balken auf Startseite, Länderseite, Übersichten, Partei-, Kernversprechen- und Vorhabenseiten zeigen wieder beim Überfahren, Antippen oder per Tab die Liste der Zusagen je Status (seit dem neuen Erscheinungsbild vom November fehlte das). Die Zeilen der Parteien auf der Startseite bleiben als Ganzes anklickbar.

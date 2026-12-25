@@ -89,8 +89,8 @@ def status(t, st):
     if t["bewertung"].startswith("beschlossen"):  # letzter Verfahrensschritt mit Datum (Spalte verfahrensstand, ergänzt 02.12.2026)
         return ("beschlossen (" + t["verfahrensstand"] + "), Verkündung ausstehend" if t.get("verfahrensstand") else "beschlossen, Verkündung ausstehend"), "be"
     if fr and fr < st: return "Frist verfehlt", "br"
-    if fr: return "nicht erfüllt · Frist " + de(fr), ""
-    return "nicht erfüllt", ""
+    if fr: return "offen · Frist " + de(fr), ""
+    return "offen", ""
 
 def sauber(b):
     """Entfernt interne Prüfvermerke (… prüfen) aus Belegtexten."""
@@ -494,12 +494,17 @@ a.chip:hover{background:var(--soft);color:var(--ink)}.chip.leer{border-color:var
 .tbox{padding:4px 20px 0}.tbox .leg{padding:12px 0}.tbox .tz2:last-of-type{border-bottom:1px solid var(--line)}
 .umon{padding-top:36px;scroll-margin-top:8px}.ubox{padding:0 20px}.ubox .ch:last-child{border-bottom:0}
 .weiter{padding:32px 0 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.weiter .knopf{align-self:auto}
+h1,h2,h3,h4,p,li{hyphens:auto;-webkit-hyphens:auto}.zitt{hyphens:none}
+.wisch{display:none;margin:0 0 6px;font-size:14px;color:var(--mut)}
 @media (max-width:640px){
+ nav.main{flex-wrap:nowrap;overflow-x:auto;gap:2px 14px;white-space:nowrap}
+ .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:center;font-size:13.5px}.tabs a{padding:10px 0}
+ .wisch{display:block}.cbox{direction:rtl;padding:16px 12px}.cbox svg{direction:ltr;min-width:720px}
  .zs,.st{white-space:normal;flex:0 1 auto;min-width:0}
  .blatt{padding:20px 18px}.blatt>h2.bt{font-size:24px}
  header.top{padding:18px 0 12px}.brand{font-size:21px}
- nav.main{gap:2px 18px}nav.main a{font-size:15px;padding:8px 0 4px}
- .tabs{font-size:15px}.tabs a{padding:10px 10px}.subw .subtitel{flex-basis:100%;padding-top:8px}
+ nav.main a{font-size:15px;padding:8px 0 4px}
+ .subw .subtitel{flex-basis:100%;padding-top:8px}
  .bandin{padding:28px 16px 40px}.band.kopf .bandin{padding:20px 16px 0}
  .ptit h1{font-size:40px}.ptit h2{font-size:34px}.ptit h3{font-size:25px}.ptit{gap:12px}
  .hero2{padding:32px 0 20px}.hero2 h1{font-size:42px}.hero2 p{font-size:18px}
@@ -1250,7 +1255,7 @@ def lauf(MONTH, OUT, EXTERN):
 <div class="wrap grau">
 <section class="pcards">{"".join(parteikarte(q) for q in ORD)}</section>
 <section class="abs"><h2 class="h34">Verlauf in der Wahlperiode</h2><span class="sub15">Anteil erfüllter Zusagen, Gesamtprogramm, jeweils Monatsende</span>
-<div class="cbox">{verlauf_neu()}</div></section>
+<p class="wisch">← Diagramm seitlich wischen</p><div class="cbox">{verlauf_neu()}</div></section>
 {VORHABEN}
 <section class="abs{"" if PGRUND else " ende"}"><div class="duo">{DEMNAECHST}{zuletzt("", 2, False, "h28", f'<a class="mehr" href="aenderungen.html">Alle Updates {IM} →</a>')}</div></section>
 {PGRUND}{'<div style="height:64px"></div>' if PGRUND else ''}
@@ -1354,7 +1359,7 @@ def lauf(MONTH, OUT, EXTERN):
 <p class="lead18">Was jede Partei selbst als Kern ihres Programms herausgestellt hat, und was daraus geworden ist.</p></div></section>
 <section class="pcards" style="padding-top:24px">{"".join(kvkarte(q) for q in ORDK)}</section>
 <section class="abs"><h2 class="h34">Verlauf in der Wahlperiode</h2><span class="sub15">Anteil erfüllter Kernversprechen, jeweils Monatsende</span>
-<div class="cbox">{verlauf_neu(KREIHE, KYMAX, {q: KS[q]["rund"] for q in IDX}, False)}</div></section>
+<p class="wisch">← Diagramm seitlich wischen</p><div class="cbox">{verlauf_neu(KREIHE, KYMAX, {q: KS[q]["rund"] for q in IDX}, False)}</div></section>
 <section class="abs"><h2 class="h34">So werden die Kernversprechen bestimmt</h2>
 <div class="zit"><ul class="regeln">
 <li><b>Die Partei wählt aus.</b> Grundlage sind die Abschnitte, mit denen sie ihr Programm selbst zusammenfasst: bei der CDU/CSU die Kurzfassung, bei der SPD, die keine Kurzfassung hat, die Einleitung (S. 5) und „Unser Versprechen“ (S. 66).</li>
