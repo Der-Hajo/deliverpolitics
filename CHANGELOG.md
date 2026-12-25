@@ -2,6 +2,10 @@
 
 Hier steht jede Änderung an der veröffentlichten Website mit Datum und einem Satz. Neueste Einträge zuerst. Inhaltliche und methodische Änderungen stehen zusätzlich im Abschnitt „Korrekturen“ der Seite „So messen wir“ bzw. im monatlichen Update.
 
+## 2026-12-25 (5)
+
+- Neue Seite „Neu hier? In fünf Schritten“ (tour.html) für Erstbesucher: eine zufällige Zusage zum Raten (erfüllt oder offen, beide Parteien gleich wahrscheinlich), dann Prüfmaßstab und Beleg, das Ergebnis beider Parteien, die Wahl eines Themas und Wege zum Weiterstöbern. Bedienbar mit Tastatur und Screenreader; ohne JavaScript stehen alle Schritte untereinander. Verlinkt von der Startseite. Auf dem Handy brauchen die Reiter im Bund nur noch zwei statt drei Zeilen. Keine Änderung an Daten oder Methodik, nichts wird im Browser gespeichert.
+
 ## 2026-12-25 (4)
 
 - Neue Seite „Mosaik“ (Bund und Baden-Württemberg): Jede Zusage ist ein antippbares Quadrat, eingefärbt nach Status (erfüllt, beschlossen, gebrochen oder Frist verfehlt, offen). Filter nach Partei, Sortierung nach Status oder Thema, Reiter „Zeitreise“ mit Regler und Abspielen seit dem Wahltag. Antippen zeigt Prüfmaßstab und Beleg. Bedienbar per Tastatur (Pfeiltasten) und Screenreader; der Status steht zusätzlich als Zeichen im Quadrat, nicht nur als Farbe. Frühere Monate unterscheiden nur erfüllt, gebrochen und noch nicht erfüllt, „beschlossen“ gibt es nur für den aktuellen Stand (auf der Seite vermerkt). Die Erfüllt-Zahlen je Monat stimmen mit dem Verlauf in den Daten überein. Keine Änderung an Daten oder Methodik, nichts wird im Browser gespeichert.
