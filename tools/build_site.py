@@ -137,6 +137,75 @@ I_ZAEHLEN = '<path d="M4 20V10"></path><path d="M10 20V4"></path><path d="M16 20
 THEMEN_DA = False  # wird in lauf() gesetzt: gibt es für das Parlament Themen (themen_cap.csv)?
 
 
+START_JS = r"""
+(function () {
+  "use strict";
+  var NAMEN = { ok: "Erfüllt", be: "Beschlossen, noch nicht in Kraft", br: "Gebrochen oder Frist verfehlt", of: "Offen" };
+  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+
+  // 1. Frag dich selbst
+  var sec = document.getElementById("spiel");
+  if (sec) {
+    sec.hidden = false;
+    var box = document.getElementById("sbox"), daten = null, runde = 0, richtig = 0, RUNDEN = 10, cur = null;
+    function ziehe() {
+      var ok = daten.filter(function (z) { return z.s === "ok"; }), rest = daten.filter(function (z) { return z.s !== "ok"; });
+      var pool = Math.random() < 0.5 ? ok : rest;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+    function frage() {
+      cur = ziehe(); box.textContent = ""; box.setAttribute("aria-live", "polite");
+      var k = el("div", "sk1"); k.appendChild(el("span", null, "Runde " + (runde + 1) + " von " + RUNDEN)); k.appendChild(el("span", null, richtig + " richtig"));
+      box.appendChild(k);
+      box.appendChild(el("div", "smeta", cur.p + " · " + cur.k));
+      box.appendChild(el("h3", "sfrage", cur.t));
+      var opt = el("div", "sopt");
+      ["ok", "be", "br", "of"].forEach(function (s) {
+        var b = el("button", s, NAMEN[s]); b.type = "button"; b.setAttribute("data-s", s);
+        b.addEventListener("click", function () { antwort(s, opt); }); opt.appendChild(b);
+      });
+      box.appendChild(opt);
+    }
+    function antwort(s, opt) {
+      var gut = s === cur.s; if (gut) richtig++; runde++;
+      opt.querySelectorAll("button").forEach(function (b) { b.disabled = true; if (b.getAttribute("data-s") === cur.s) b.classList.add("richtig"); });
+      var r = el("div", "sres");
+      var p = el("p"); p.appendChild(el("strong", null, gut ? "Richtig. " : "Nicht ganz. ")); p.appendChild(document.createTextNode("Stand: " + cur.l + "."));
+      r.appendChild(p);
+      var a = el("span", "lab", "Prüfmaßstab"); r.appendChild(a); r.appendChild(el("p", null, cur.m));
+      if (cur.a) { r.appendChild(el("span", "lab", "Rechtsakt · Beleg")); r.appendChild(el("p", null, cur.a)); }
+      var l = el("a", "mehr", "Zur Zusage →"); l.href = cur.u; r.appendChild(l); r.appendChild(document.createTextNode(" "));
+      var n = el("button", "sbtn", runde >= RUNDEN ? "Ergebnis ansehen" : "Nächste Zusage"); n.type = "button"; n.style.marginLeft = "16px";
+      n.addEventListener("click", runde >= RUNDEN ? ende : frage); r.appendChild(n); box.appendChild(r); n.focus();
+    }
+    function ende() {
+      box.textContent = "";
+      box.appendChild(el("h3", "sfrage", richtig + " von " + RUNDEN + " richtig"));
+      box.appendChild(el("p", "smeta", "Alle Zusagen mit Prüfmaßstab und Beleg stehen bei den Parteien und Themen."));
+      var b = el("button", "sbtn", "Noch einmal"); b.type = "button"; b.addEventListener("click", function () { runde = 0; richtig = 0; frage(); }); box.appendChild(b); b.focus();
+    }
+    document.getElementById("sstart").addEventListener("click", function () {
+      var b = this; b.disabled = true; b.textContent = "Lädt …";
+      fetch("assets/zusagen-start.json").then(function (r) { return r.json(); }).then(function (d) { daten = d; frage(); })
+        .catch(function () { b.disabled = false; b.textContent = "Spiel starten"; box.appendChild(el("p", "smeta", "Die Zusagen konnten nicht geladen werden. Bitte später noch einmal versuchen.")); });
+    });
+  }
+
+  // 2. Dein Thema
+  var dt = document.getElementById("dthema");
+  if (dt) {
+    dt.hidden = false;
+    var chips = dt.querySelectorAll(".tchips button"), panels = dt.querySelectorAll(".tpanel");
+    function wahl(t) {
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-t") === t ? "true" : "false"); });
+      panels.forEach(function (p) { p.hidden = p.getAttribute("data-t") !== t; });
+    }
+    chips.forEach(function (c) { c.addEventListener("click", function () { wahl(c.getAttribute("data-t")); }); });
+    if (chips.length) wahl(chips[0].getAttribute("data-t"));
+  }
+})();
+"""
+
 CSS = """
 :root{--bg:#F6F7F7;--ink:#16191C;--ink2:#39424A;--mut:#5F6A72;--line:#DEE3E6;--line2:#BFC9CE;--card:#FFFFFF;--acc:#2F5D62;--acc2:#1F4F47;--ok:#28695E;--be:#875C08;--br:#B0362A;--no:#AAB4BA;--soft:#E9EDEF;--landbg:#E4EEEC;--bund:#1F3A5F;--bund2:#162C49;--bundbg:#E8EDF3;--bundband:#F3F6F9}
 *{box-sizing:border-box}
@@ -362,6 +431,20 @@ footer.foot a{color:var(--acc)}
 .ecard .ekt,.ecard .ew{color:var(--bund)}.ecard svg{color:var(--bund)}
 .ecard.land{background:var(--landbg);color:var(--ink);border:2px solid var(--acc);padding:22px 26px}.ecard.land:hover{color:var(--ink);background:#D9E7E4}
 .ecard.land .ekt,.ecard.land .ew{color:var(--acc2)}.ecard.land .es{color:var(--ink2)}.ecard.land .flagge{border-color:var(--mut)}.ecard.land svg{color:var(--acc)}
+.spiel,.dthema{margin:0 0 56px}.dthema{margin-top:56px}.spiel h2,.dthema h2{margin:0 0 6px}.spiel .sl,.dthema .sl{color:var(--ink2);margin:0 0 16px;max-width:62ch}
+.sbox{background:#fff;border:1px solid var(--line);padding:20px 24px}
+.sk1{display:flex;justify-content:space-between;gap:12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.sfrage{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:24px;line-height:1.3;font-weight:700;margin:8px 0 4px}.smeta{font-size:14px;color:var(--mut)}
+.sopt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+.sopt button{font:inherit;font-weight:600;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line2);border-left:8px solid var(--line2);padding:12px 14px;min-height:48px;cursor:pointer}
+.sopt button.ok{border-left-color:var(--ok)}.sopt button.be{border-left-color:var(--be)}.sopt button.br{border-left-color:var(--br)}.sopt button.of{border-left-color:var(--line2)}
+.sopt button:hover:not(:disabled){background:var(--soft)}.sopt button:disabled{cursor:default;opacity:.6}.sopt button.richtig{opacity:1;border-color:var(--ink);border-left-color:var(--ink)}
+.sres{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.sres p{margin:0 0 8px}.sres .lab{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.sbtn{font:inherit;font-weight:600;background:var(--bund);color:#fff;border:0;padding:12px 20px;min-height:44px;cursor:pointer}.sbtn:hover{background:var(--bund2)}
+.tchips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.tchips button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.tchips button[aria-pressed=true]{background:var(--ink);color:#fff}.dthema .tz2{border-bottom:0;padding-top:0}.dthema .sbox .mehr{display:inline-block;margin-top:8px}
+@media (max-width:640px){.sopt{grid-template-columns:1fr}.sbox{padding:16px}.sfrage{font-size:21px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .neu{background:#fff;border:1px solid var(--line);padding:16px 24px;display:flex;gap:12px 28px;flex-wrap:wrap;align-items:center;margin-bottom:56px;font-size:16px}
 .neu .nl{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
 .neu .nz{display:flex;align-items:center;gap:8px}.neu .mehr{margin-left:auto}
@@ -576,7 +659,7 @@ def seitenkopf(marke, titel, meta, abschnitte=()):
             f'<span style="color:var(--ink)">{e(titel)}</span></nav><div class="pkopf"><div class="pk1"><span class="ebene neutral">{e(marke)}</span>'
             f'<span class="ptit"><h1>{e(titel)}</h1></span><span class="pmeta">{meta}</span></div></div>{reiter}</div></section>')
 
-def page(title, body, rel="", cur="", og=None, ogalt=None, pub=None, frei=False, tab=None, pfad=None):
+def page(title, body, rel="", cur="", og=None, ogalt=None, pub=None, frei=False, tab=None, pfad=None, skript=False):
     # frei=True: Seite mit Bändern über die ganze Breite; der Inhalt bringt seine .wrap-Bereiche selbst mit.
     # Parlamentsseiten: Die Übersicht setzt ihr Kopfband selbst (Platzhalter @@TABS@@ für die Reiter). Alle anderen Seiten des Parlaments
     # bekommen hier das flache Kopfband (Ebene, Flagge, Name, Stand, Reiter) und darunter den Pfad „Start › [Länder ›] Parlament › …“.
@@ -640,7 +723,7 @@ def page(title, body, rel="", cur="", og=None, ogalt=None, pub=None, frei=False,
 <main id="inhalt"{"" if frei else ' class="wrap"'}>
 {body}
 </main>
-<footer class="foot">Unabhängig · werbefrei · <a href="{rel}ueber.html#offenlegung">Offenlegung</a> · <a href="{rel}ueber.html#ki">Erstellt mit Unterstützung von KI</a> · <a href="{rel}befunde.html">Alle Spotlights</a> · <a href="{rel}daten.html">Daten (CSV)</a> · <a href="{rel}impressum.html">Impressum</a> · <a href="{rel}datenschutz.html">Datenschutz</a></footer>
+<footer class="foot">Unabhängig · werbefrei · <a href="{rel}ueber.html#offenlegung">Offenlegung</a> · <a href="{rel}ueber.html#ki">Erstellt mit Unterstützung von KI</a> · <a href="{rel}befunde.html">Alle Spotlights</a> · <a href="{rel}daten.html">Daten (CSV)</a> · <a href="{rel}impressum.html">Impressum</a> · <a href="{rel}datenschutz.html">Datenschutz</a></footer>{(chr(10) + chr(60) + "script src=" + chr(34) + rel + "assets/start.js" + chr(34) + " defer>" + chr(60) + "/script>") if skript else ""}
 </body>
 </html>
 """
@@ -1295,12 +1378,33 @@ def lauf(MONTH, OUT, EXTERN):
               f'<span class="et">{PTITEL}</span><span class="es">{PARL["wahlperiode"]}. Wahlperiode · {" · ".join(f"{e(IDX[q]["name"])} {stat[q]["rund"]} %" for q in ORD)}</span><span class="ew">Zum Bund ↓</span></a>'
               + (f'<a class="ecard land" href="#laender"><span class="ek">{_icon(I_LAND)}<span class="ekt">LÄNDER</span><span class="ef">{"".join(flagge(x["P"]["parlament_id"], "kl") for x in L_AKT)}</span></span>'
                  f'<span class="et">Landtage</span><span class="es">{lkarte_txt}</span><span class="ew">Zu den Ländern ↓</span></a>' if LORD else "") + '</section>')
+    SPIEL = DTHEMA = ""
+    if HAUPT and THEMEN_DA:
+        ITMT = {i["item_id"]: i["title_de"] for i in items}
+        zl = []
+        for t in tzs:
+            if t["status_zuschnitt"] != "aktiv" or not t.get("pruefmassstab"): continue
+            lab, cl = status(t, ST)
+            zl.append(dict(p=IDX[pk(t["tz_id"])]["name"], k=ITMT.get(t["item_id"], ""), t=t["text_de"], m=t["pruefmassstab"], a=sauber(t["rechtsakt"]) if t["rechtsakt"] else "",
+                           s=cl or "of", l=lab, u=f"{PDIR}/{tzlink(t['tz_id'])}"))
+        json.dump(zl, open(os.path.join(OUT, "assets/zusagen-start.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        open(os.path.join(OUT, "assets/start.js"), "w", encoding="utf-8").write(START_JS.strip() + "\n")
+        SPIEL = ('<section class="spiel" id="spiel" hidden aria-labelledby="spiel-h"><h2 class="h34" id="spiel-h">Frag dich selbst</h2>'
+                 '<p class="sl">Eine Zusage aus dem Wahlprogramm, vier Möglichkeiten. Wie ist der Stand? Danach siehst du Prüfmaßstab und Beleg.</p>'
+                 '<div class="sbox" id="sbox"><button class="sbtn" type="button" id="sstart">Spiel starten</button></div></section>')
+        tm = sorted(haupt, key=lambda m: CAPNAME[m])
+        DTHEMA = ('<section class="dthema" id="dthema" hidden aria-labelledby="dthema-h"><h2 class="h34" id="dthema-h">Dein Thema im Bund</h2>'
+                  '<p class="sl">Thema wählen und beide Parteien nebeneinander sehen.</p><div class="tchips" role="group" aria-label="Thema">'
+                  + "".join(f'<button type="button" data-t="{m}" aria-pressed="false">{e(CAPNAME[m])}</button>' for m in tm) + '</div><div class="sbox">'
+                  + "".join(f'<div class="tpanel" data-t="{m}" hidden>{tzeile(m).replace(f" id=" + chr(34) + "t" + str(m) + chr(34), "")}<a class="mehr" href="themen.html#t{m}">Alle Zusagen zu „{e(CAPNAME[m])}“ →</a></div>' for m in tm)
+                  + '</div></section>')
     body = f"""<div class="wrap">
 <section class="hero2"><h1>Versprochen. Gehalten?</h1>
 <p>Wie viel haben die Parteien von ihrem Wahlprogramm umgesetzt? DeliverPolitics prüft jede Zusage gegen geltendes Recht – Zusage für Zusage, Monat für Monat.</p>
 <a href="ueber.html#warum">Warum dieser Index? →</a></section>
 {ECARDS}
 <section class="neu"><span class="nl">Neu im {mon_name}</span>{neu_satz}<a class="mehr" href="{f'befunde/{spot["id"]}.html' if spot else 'befunde.html'}">Zum Spotlight →</a></section>
+{SPIEL}
 </div>
 <section id="bund" class="band"><div class="bandin">
 <div class="pkopf"><div class="pk1"><span class="ebene">BUND</span><span class="ptit">{flagge(PDIR)}<h2>{PTITEL}</h2></span><span class="pmeta">{PMETA}</span></div>{WPZ}</div>
@@ -1309,12 +1413,12 @@ def lauf(MONTH, OUT, EXTERN):
 <a class="knopf" href="index.html">Alles {ZU} →</a>
 </div></section>
 {'<div style="height:56px"></div>' + laenderband(2) if LORD else ''}
-<div class="wrap"><section class="soz"><h2 class="h34">So entsteht die Zahl</h2><span>Dieselben Regeln in Bund und Ländern.</span>
+<div class="wrap">{DTHEMA}<section class="soz"><h2 class="h34">So entsteht die Zahl</h2><span>Dieselben Regeln in Bund und Ländern.</span>
 <div class="sgrid"><div class="sk">{_icon(I_ZERLEGEN, 40)}<b>1 · Zerlegen</b><span>Das Wahlprogramm wird in überprüfbare Zusagen zerlegt.</span></div>
 <div class="sk">{_icon(I_PRUEFEN, 40)}<b>2 · Prüfen</b><span>Für jede Zusage steht vorab fest, wann sie erfüllt ist. Maßgeblich ist geltendes Recht.</span></div>
 <div class="sk">{_icon(I_ZAEHLEN, 40)}<b>3 · Zählen</b><span>Der Index ist der Anteil erfüllter Zusagen. Jede zählt gleich.</span></div></div>
 <a class="mehr" href="methodik.html">So messen wir →</a></section></div>"""
-    open(os.path.join(OUT, "_aktuell.html"), "w", encoding="utf-8").write(page("DeliverPolitics – Versprochen. Gehalten?", body, "", "_aktuell.html", frei=True))
+    open(os.path.join(OUT, "_aktuell.html"), "w", encoding="utf-8").write(page("DeliverPolitics – Versprochen. Gehalten?", body, "", "_aktuell.html", frei=True, skript=bool(HAUPT and THEMEN_DA)))
 
     # ---------- Länder (Übersicht): dasselbe Band wie auf der Startseite; Länder „in Vorbereitung“ ohne Werte
     LHINWEIS = ("„In Vorbereitung“ heißt: Die Wahlprogramme der Parteien, die die Landesregierung bilden, werden in überprüfbare Zusagen zerlegt und gegen geltendes Recht geprüft. "
