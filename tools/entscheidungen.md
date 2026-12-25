@@ -1,6 +1,6 @@
 # DeliverPolitics – Entscheidungen
 
-Fassung November 2026. Teil A fasst das **geltende Regelwerk** zusammen. Teil B enthält die **einzelnen Entscheidungen** mit Begründung. Die Nummern E1–E40 sind feste Kennungen, auf die Daten und Website verweisen. Jede Entscheidung gilt, bis sie ausdrücklich geändert wird; Änderungen werden datiert unter „Korrekturen“ ausgewiesen.
+Fassung November 2026. Teil A fasst das **geltende Regelwerk** zusammen. Teil B enthält die **einzelnen Entscheidungen** mit Begründung. Die Nummern E1–E41 sind feste Kennungen, auf die Daten und Website verweisen. Jede Entscheidung gilt, bis sie ausdrücklich geändert wird; Änderungen werden datiert unter „Korrekturen“ ausgewiesen.
 
 ---
 
@@ -59,6 +59,8 @@ Fassung November 2026. Teil A fasst das **geltende Regelwerk** zusammen. Teil B 
 
 34. **Landesparlamente:** Es gilt E40 entsprechend: Maßnahmen, die Bund oder EU beschließen müssen, zählen ebenfalls. Zusagen zum eigenen Abstimmungsverhalten des Landes im Bundesrat zählen als Unterlassungszusage. Eine Bundesratsinitiative zählt als Handlung, wenn das Land sie zusagt („wir starten“); Bemühen („setzen uns ein“) zählt nicht (E39).
 
+35. **Zuständigkeit je Zusage (Landesparlamente):** Jede Zusage wird nach geltendem Recht einer Ebene zugeordnet: Land, Land und Bund oder EU gemeinsam, oder allein Bund oder EU. Bei gemeinsamen Zusagen steht an der Zusage der Hinweis „Wer entscheidet?“ mit der Rechtsgrundlage. Status und Prozentwerte ändern sich dadurch nicht (E41).
+
 ### 6. Offene Fragen der Beta
 - Vorhersehbarkeit von Koalitionen; Programme als Verhandlungspositionen; unvorhersehbare Blockaden (E18).
 - Anreiz zu vagen Programmen: je Programm den Anteil verbindlicher Zusagen ausweisen (Verbindlichkeitsquote), ohne den Index zu verändern (E18).
@@ -110,6 +112,7 @@ Fassung November 2026. Teil A fasst das **geltende Regelwerk** zusammen. Teil B 
 | E38 | Themen nach CAP-Codebuch | 33 |
 | E39 | Landeskompetenz | 34 |
 | E40 | Ergebnis statt Zuständigkeit | 12, 16, 20, 34 |
+| E41 | Zuständigkeit je Zusage | 35 |
 
 ---
 
@@ -449,3 +452,12 @@ Enthält ein Satz neben einem Ziel eine Handlungszusage, zählt diese.
 **Offengelegte Nebenwirkung:** Einer Partei werden auch EU-Beschlüsse zugerechnet, die gegen die deutsche Stimme gefallen sind, als Erfüllung wie als Bruch. Deshalb wird das Abstimmungsverhalten ausgewiesen (Regel 7).
 **Anwendung (Vollabgleich der EU- und Ländersätze, 08.11.2026):** CDU/CSU 11, SPD 6 zusätzliche Teilzusagen (CDU-04-T10, CDU-05-T29, CDU-10-T13, CDU-12-T7 bis T9, CDU-13-T9, CDU-14-T2, CDU-15-T35, CDU-20-T21, CDU-20-T22; SPD-01-T12, SPD-02-T3, SPD-02-T4, SPD-05-T8 bis T10). Bestehende Bestandszusagen: kein Status geändert (geprüft u. a. CDU-08-T4, SPD-20-T4). Kernversprechen unverändert. Oktober 2026 korrigiert: CDU/CSU 28,4 → 30,1 % (101 von 335), SPD 36,9 → 37,4 % (65 von 174); Reihe ab Februar 2025 neu berechnet.
 
+## E41 – Zuständigkeit je Zusage
+**Beschluss (Hajo, 25.12.2026):**
+1. Jede Zusage wird einer Ebene zugeordnet: Land, Land und Bund oder EU gemeinsam, oder allein Bund oder EU. Maßgeblich ist das geltende Recht; außerhalb von „Land“ wird die Rechtsgrundlage genannt.
+2. Im Zweifel gilt die Zusage als Landeszusage, bei Mitwirkung von Bund oder EU als gemeinsam.
+3. Den Abschnitt „Nicht erfüllbar“ im Balken erhält nur eine offene Zusage, die allein Bund oder EU beschließen können und das Land nach geltendem Recht nicht selbst beschließen kann. Beschließt die zuständige Ebene die Maßnahme nach dem Wahltag, wird sie nach E40 „erfüllt“.
+4. Eigene Handlungen des Landes im Bundesrat (Initiative, Abstimmung) liegen beim Land (E39 Nr. 2 und 3).
+5. Die Zuordnung ändert keinen Status und keinen Prozentwert.
+
+**Erklärsatz für Besucher:** „Nicht erfüllbar: Darüber entscheidet nach geltendem Recht allein der Bund oder die EU. Die Landesregierung kann es nicht selbst beschließen, nur im Bundesrat darauf hinwirken. Beschließt der Bund es doch, zählt die Zusage als erfüllt.“
