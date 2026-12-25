@@ -372,6 +372,100 @@ TEILEN_JS = r"""
 })();
 """
 
+SUCHE_JS = r"""
+(function () {
+  "use strict";
+  var root = document.getElementById("suche");
+  if (!root) return;
+  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  var QUELLEN = JSON.parse(root.getAttribute("data-quellen"));
+  var STAT = { e: ["Erfüllt", "ok"], b: ["Beschlossen, gilt noch nicht", "be"], g: ["Gebrochen oder Frist verfehlt", "br"], o: ["Offen", "of"] };
+  var STATWAHL = [["", "Alle"], ["e", "Erfüllt"], ["b", "Beschlossen"], ["g", "Gebrochen oder Frist verfehlt"], ["o", "Offen"]];
+  var pOrder = [], alle = [], filt = { par: "", partei: "", status: "" }, treffer = [], zeige = 30, MAX = 30;
+  var q = document.getElementById("s-q"), zaehl = document.getElementById("s-count"), liste = document.getElementById("s-liste"), mehr = document.getElementById("s-mehr");
+  // Umlaute vereinheitlichen: „Bürgergeld“, „Burgergeld“ und „Buergergeld“ finden dasselbe
+  function norm(t) { return String(t || "").toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ae/g, "a").replace(/oe/g, "o").replace(/ue/g, "u"); }
+
+  function laden() {
+    return Promise.all(QUELLEN.map(function (Q, i) {
+      return fetch(Q.json).then(function (r) { return r.json(); }).then(function (D) {
+        D.parteien.forEach(function (n) { if (pOrder.indexOf(n) < 0) pOrder.push(n); });
+        D.z.forEach(function (z) {
+          var st = z.h.charAt(z.h.length - 1), partei = D.parteien[z.p], thema = D.themen[z.t] || "", kap = D.kapitel[z.c] || "";
+          alle.push({ par: Q.id, parName: Q.name, partei: partei, thema: thema, kap: kap, x: z.x, m: z.m || "", a: z.a || "", st: st, u: Q.id + "/" + z.u,
+                      such: norm([z.x, kap, thema, partei, z.m, z.a].join(" ")) });
+        });
+      });
+    }));
+  }
+
+  function chips(box, liste, aktivFn, onWahl, label) {
+    box.textContent = "";
+    liste.forEach(function (it) {
+      var b = el("button", null, it[1]); b.type = "button"; b.setAttribute("aria-pressed", aktivFn(it[0]) ? "true" : "false");
+      b.addEventListener("click", function () { onWahl(it[0]); }); box.appendChild(b);
+    });
+  }
+  function parteien() {
+    var m = {}; alle.forEach(function (z) { if (!filt.par || z.par === filt.par) m[z.partei] = 1; });
+    return pOrder.filter(function (n) { return m[n]; });
+  }
+  function schalter() {
+    chips(document.getElementById("s-par"), [["", "Alle"]].concat(QUELLEN.map(function (Q) { return [Q.id, Q.name]; })), function (v) { return v === filt.par; },
+      function (v) { filt.par = v; if (filt.partei && parteien().indexOf(filt.partei) < 0) filt.partei = ""; aktual(); });
+    chips(document.getElementById("s-partei"), [["", "Alle"]].concat(parteien().map(function (n) { return [n, n]; })), function (v) { return v === filt.partei; },
+      function (v) { filt.partei = v; aktual(); });
+    chips(document.getElementById("s-status"), STATWAHL, function (v) { return v === filt.status; }, function (v) { filt.status = v; aktual(); });
+  }
+
+  function suchen() {
+    var w = norm(q.value).split(/\s+/).filter(Boolean);
+    treffer = alle.filter(function (z) {
+      if (filt.par && z.par !== filt.par) return false;
+      if (filt.partei && z.partei !== filt.partei) return false;
+      if (filt.status && z.st !== filt.status) return false;
+      for (var i = 0; i < w.length; i++) if (z.such.indexOf(w[i]) < 0) return false;
+      return true;
+    });
+  }
+  function zeichne() {
+    liste.textContent = "";
+    treffer.slice(0, zeige).forEach(function (z) {
+      var li = el("li", "sl-" + STAT[z.st][1]);
+      var k = el("div", "skopf"); k.appendChild(el("strong", null, STAT[z.st][0])); k.appendChild(document.createTextNode(" · " + z.partei + " · " + z.parName + (z.thema ? " · " + z.thema : ""))); li.appendChild(k);
+      li.appendChild(el("p", "sx", z.x));
+      var det = el("details"); det.appendChild(el("summary", null, "Prüfmaßstab und Beleg"));
+      det.appendChild(el("span", "lab", "Prüfmaßstab")); det.appendChild(el("p", null, z.m || "–"));
+      det.appendChild(el("span", "lab", "Rechtsakt · Beleg")); det.appendChild(el("p", null, z.a || "–"));
+      li.appendChild(det);
+      var l = el("a", "mehr", "Zur Zusage →"); l.href = z.u; li.appendChild(l);
+      liste.appendChild(li);
+    });
+    mehr.hidden = treffer.length <= zeige;
+    mehr.textContent = "Weitere " + Math.min(MAX, treffer.length - zeige) + " anzeigen";
+  }
+  var zt = null;
+  function melden() {
+    var t = treffer.length + " von " + alle.length + " Zusagen" + (treffer.length > zeige ? " (die ersten " + zeige + " sind zu sehen)" : "") + ".";
+    if (!treffer.length) t = "Keine Zusage gefunden. Versuche einen anderen Begriff oder nimm einen Filter heraus.";
+    zaehl.textContent = t;
+  }
+  function aktual() {
+    zeige = MAX; schalter(); suchen(); zeichne(); melden();
+    try { var u = new URL(location.href); if (q.value) u.searchParams.set("q", q.value); else u.searchParams.delete("q"); history.replaceState(null, "", u); } catch (e) {}
+  }
+  q.addEventListener("input", function () { clearTimeout(zt); zt = setTimeout(aktual, 150); });
+  document.getElementById("s-form").addEventListener("submit", function (ev) { ev.preventDefault(); aktual(); });
+  mehr.addEventListener("click", function () { zeige += MAX; zeichne(); melden(); });
+
+  laden().then(function () {
+    root.querySelector(".mlade").hidden = true; root.querySelector(".sbedien").hidden = false;
+    try { var v = new URL(location.href).searchParams.get("q"); if (v) q.value = v; } catch (e) {}
+    aktual();
+  }).catch(function () { root.querySelector(".mlade").textContent = "Die Zusagen konnten nicht geladen werden. Bitte später noch einmal versuchen."; });
+})();
+"""
+
 MOSAIK_JS = r"""
 (function () {
   "use strict";
@@ -774,6 +868,14 @@ footer.foot a{color:var(--acc)}
 .ktools{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
 .kzweit{font:inherit;font-weight:600;min-height:44px;padding:0 18px;background:#fff;color:var(--ink);border:1px solid var(--ink);cursor:pointer}
 @media (max-width:640px){.kgrid{grid-template-columns:1fr}.kkarte .kkz{font-size:60px}}
+.suche{max-width:820px;margin:24px 0 56px}.suche .sgrp{margin:0 0 14px}.suche .sgrp>span{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:0 0 6px}
+.suche #s-q{font:inherit;font-size:18px;width:100%;min-height:52px;padding:0 14px;border:1px solid var(--ink);background:#fff;color:var(--ink);margin:0 0 16px}
+.suche .tchips{margin:0}.suche #s-count{font-weight:600;margin:16px 0 8px}
+.suche ol{list-style:none;margin:0;padding:0}.suche li{background:#fff;border:1px solid var(--line);border-left:8px solid var(--line2);padding:14px 18px;margin:0 0 10px}
+.suche li.sl-ok{border-left-color:var(--ok)}.suche li.sl-be{border-left-color:var(--be)}.suche li.sl-br{border-left-color:var(--br)}
+.suche .skopf{font-size:14px;color:var(--mut)}.suche .skopf strong{color:var(--ink)}.suche .sx{font-weight:600;margin:6px 0 8px;hyphens:manual}
+.suche details{margin:0 0 8px}.suche summary{cursor:pointer;color:var(--ink2);font-size:15px;min-height:32px}.suche details .lab{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600;margin-top:8px}
+.suche details p{margin:2px 0 0}
 .spiel,.dthema{margin:0 0 56px}.spiel h2,.dthema h2{margin:0 0 6px}.spiel .sl,.dthema .sl{color:var(--ink2);margin:0 0 16px;max-width:62ch}
 .sbox{background:#fff;border:1px solid var(--line);padding:20px 24px}
 .sk1{display:flex;justify-content:space-between;gap:12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
@@ -799,7 +901,7 @@ footer.foot a{color:var(--acc)}
 .lart{background:#fff;border:2px solid var(--acc)}
 .lkopf{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;padding:22px 24px;border-bottom:1px solid var(--line)}
 .lkopf .pk1{gap:6px}.lkopf .ptit{gap:14px}
-.lart .prow{padding:20px 24px}.lart .leg{border-bottom:1px solid var(--line)}.lart .duo{padding:28px 24px}.lfuss{padding:0 24px 24px;display:flex}
+.lart .prow{padding:20px 24px}.lart .leg{border-bottom:1px solid var(--line)}.lart .duo{padding:28px 24px}.lfuss{padding:0 24px 24px;display:flex;flex-wrap:wrap;gap:12px 0}.lfuss .mehr{margin-left:0!important;margin-right:20px}
 .vorb{display:flex;flex-direction:column;gap:12px}
 .vtit{margin:0;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);font-weight:700}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:12px}
@@ -1764,7 +1866,7 @@ def lauf(MONTH, OUT, EXTERN):
 <div class="pkopf"><div class="pk1"><span class="ebene">BUND</span><span class="ptit">{flagge(PDIR)}<h2>{PTITEL}</h2></span><span class="pmeta">{PMETA}</span></div>{WPZ}</div>
 <div class="pbox">{ST_TEILE["zeilen"]}{ST_TEILE["legende"]}</div>
 {ST_TEILE["duo"].replace("@@H@@", "3")}
-<div class="lfuss" style="padding:0"><a class="knopf" href="index.html">Alles {ZU} →</a><a class="mehr" style="margin-left:20px;align-self:center" href="mosaik.html">Alle Zusagen als Mosaik →</a><a class="mehr" style="margin-left:20px;align-self:center" href="teilen.html">Zahlen zum Teilen →</a></div>
+<div class="lfuss" style="padding:0"><a class="knopf" href="index.html">Alles {ZU} →</a><a class="mehr" style="margin-left:20px;align-self:center" href="mosaik.html">Alle Zusagen als Mosaik →</a><a class="mehr" style="margin-left:20px;align-self:center" href="suche.html">Zusagen suchen →</a><a class="mehr" style="margin-left:20px;align-self:center" href="teilen.html">Zahlen zum Teilen →</a></div>
 </div></section>
 {'<div style="height:56px"></div>' + laenderband(2) if LORD else ''}
 <div class="wrap"><section class="soz"><h2 class="h34">So entsteht die Zahl</h2><span>Dieselben Regeln in Bund und Ländern.</span>
@@ -1837,6 +1939,25 @@ def lauf(MONTH, OUT, EXTERN):
 <p class="note" style="margin-top:16px">Die Zahl ist der Anteil der Zusagen, die nach geltendem Recht erfüllt sind. Sie ändert sich mit dem Monatsupdate; das Datum steht deshalb immer auf der Karte. <a href="methodik.html">So messen wir →</a></p></div>"""
         open(os.path.join(OUT, "teilen.html"), "w", encoding="utf-8").write(page("Zahlen zum Teilen", kbody, "", "teilen.html", skript="teilen.js"))
         open(os.path.join(OUT, "assets/teilen.js"), "w", encoding="utf-8").write(TEILEN_JS.strip() + "\n")
+
+    if HAUPT:
+        QU = [dict(id=q["id"], name=q["ebene"], json=f'{q["id"]}/mosaik.json') for q in PARS]
+        sbody = f"""<section class="khead" style="grid-template-columns:1fr"><div class="kh1"><h1 class="h48">Zusagen suchen</h1>
+<p class="lead" style="margin:0">Suche in allen Zusagen der Wahlprogramme, im Bund und in Baden-Württemberg. Du kannst nach Partei und Stand filtern.</p></div></section>
+<div class="suche" id="suche" data-quellen="{e(json.dumps(QU, ensure_ascii=False))}">
+<p class="mlade" role="status">Die Zusagen werden geladen …</p>
+<noscript><p class="note2">Die Suche braucht JavaScript. Alle Zusagen stehen auch als Listen bei den Parteien und Themen: <a href="{PDIR}/index.html">Bund</a>.</p></noscript>
+<div class="sbedien" hidden>
+<form id="s-form" role="search"><label for="s-q" class="sr">Suche in allen Zusagen</label><input type="search" id="s-q" placeholder="z. B. Rente, Bürgergeld, Bundeswehr" autocomplete="off"></form>
+<div class="sgrp"><span id="s-l1">Parlament</span><div class="tchips" id="s-par" role="group" aria-labelledby="s-l1"></div></div>
+<div class="sgrp"><span id="s-l2">Partei</span><div class="tchips" id="s-partei" role="group" aria-labelledby="s-l2"></div></div>
+<div class="sgrp"><span id="s-l3">Stand</span><div class="tchips" id="s-status" role="group" aria-labelledby="s-l3"></div></div>
+<p id="s-count" role="status" aria-live="polite"></p>
+<ol id="s-liste"></ol>
+<p><button type="button" class="sbtn" id="s-mehr" hidden>Weitere anzeigen</button></p>
+</div></div>"""
+        open(os.path.join(OUT, "suche.html"), "w", encoding="utf-8").write(page("Zusagen suchen", sbody, "", "suche.html", skript="suche.js"))
+        open(os.path.join(OUT, "assets/suche.js"), "w", encoding="utf-8").write(SUCHE_JS.strip() + "\n")
 
     # ---------- Länder (Übersicht): dasselbe Band wie auf der Startseite; Länder „in Vorbereitung“ ohne Werte
     LHINWEIS = ("„In Vorbereitung“ heißt: Die Wahlprogramme der Parteien, die die Landesregierung bilden, werden in überprüfbare Zusagen zerlegt und gegen geltendes Recht geprüft. "
