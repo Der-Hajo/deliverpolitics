@@ -18,7 +18,7 @@
         D.z.forEach(function (z) {
           var st = z.h.charAt(z.h.length - 1), partei = D.parteien[z.p], thema = D.themen[z.t] || "", kap = D.kapitel[z.c] || "";
           alle.push({ par: Q.id, parName: Q.name, partei: partei, thema: thema, kap: kap, x: z.x, m: z.m || "", a: z.a || "", st: st, u: Q.id + "/" + z.u,
-                      such: norm([z.x, kap, thema, partei, z.m, z.a].join(" ")) });
+                      g0: norm([z.x, partei].join(" ")), g1: norm([z.x, partei, z.m, z.a].join(" ")), such: norm([z.x, kap, thema, partei, z.m, z.a].join(" ")) });
         });
       });
     }));
@@ -45,17 +45,27 @@
 
   function suchen() {
     var w = norm(q.value).split(/\s+/).filter(Boolean);
-    treffer = alle.filter(function (z) {
-      if (filt.par && z.par !== filt.par) return false;
-      if (filt.partei && z.partei !== filt.partei) return false;
-      if (filt.status && z.st !== filt.status) return false;
-      for (var i = 0; i < w.length; i++) if (z.such.indexOf(w[i]) < 0) return false;
-      return true;
+    function alleIn(t) { for (var i = 0; i < w.length; i++) if (t.indexOf(w[i]) < 0) return false; return true; }
+    // In Prüfmaßstab, Beleg, Kapitel und Thema zählt nur der Wortanfang („Rente“ findet „Renten“, aber nicht „Referentenentwurf“)
+    var rx = w.map(function (t) { return new RegExp("(^|[^a-z0-9])" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")); });
+    function wortanf(t) { for (var i = 0; i < rx.length; i++) if (!rx[i].test(t)) return false; return true; }
+    treffer = [];
+    alle.forEach(function (z) {
+      if (filt.par && z.par !== filt.par) return;
+      if (filt.partei && z.partei !== filt.partei) return;
+      if (filt.status && z.st !== filt.status) return;
+      // Reihenfolge: Treffer im Text der Zusage, dann in Prüfmaßstab oder Beleg, zuletzt nur über Kapitel oder Thema
+      var g = alleIn(z.g0) ? 0 : wortanf(z.g1) ? 1 : wortanf(z.such) ? 2 : -1;
+      if (g >= 0) { z.g = g; treffer.push(z); }
     });
+    treffer.sort(function (a, b) { return a.g - b.g; });  // stabil: innerhalb einer Gruppe bleibt die Reihenfolge des Programms
   }
   function zeichne() {
     liste.textContent = "";
+    var vorher = -1;
     treffer.slice(0, zeige).forEach(function (z) {
+      if (z.g === 2 && vorher !== 2) { var zw = el("li", "szw"); zw.appendChild(el("h2", null, "Weitere Zusagen aus passenden Themen")); zw.appendChild(el("p", null, "Der Suchbegriff steht hier nicht in der Zusage selbst, sondern im Kapitel oder im Thema.")); liste.appendChild(zw); }
+      vorher = z.g;
       var li = el("li", "sl-" + STAT[z.st][1]);
       var k = el("div", "skopf"); k.appendChild(el("strong", null, STAT[z.st][0])); k.appendChild(document.createTextNode(" · " + z.partei + " · " + z.parName + (z.thema ? " · " + z.thema : ""))); li.appendChild(k);
       li.appendChild(el("p", "sx", z.x));
