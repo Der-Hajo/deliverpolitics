@@ -4,7 +4,7 @@ Hier steht jede Änderung an der veröffentlichten Website mit Datum und einem S
 
 ## 2026-12-25 (3)
 
-- Startseite, Richtung „Magazin“, zweiter Schritt: Die Karten „Bundestag“ und „Landtage“ zeigen die Werte groß (SPD 38 %, CDU/CSU 30 %; Grüne 14 %, CDU 11 % in Baden-Württemberg). Neu ist „Zuletzt geliefert“ zum seitlichen Wischen mit den acht jüngsten erfüllten Zusagen im Bund, jede mit Link zur Zusage. „Frag dich selbst“ und „Dein Thema im Bund“ stehen jetzt vor dem Bund-Block, damit sie auf dem Handy nicht ganz unten liegen. Im Spiel steht die Zusage als ganzer Satz („Die CDU/CSU verspricht: …“) mit großem Anfangsbuchstaben. Zahlen und Methodik unverändert.
+- Startseite, Richtung „Magazin“, zweiter Schritt: Die Karten „Bundestag“ und „Landtage“ zeigen die Werte groß (SPD 38 %, CDU/CSU 30 %; Grüne 14 %, CDU 11 % in Baden-Württemberg). Neu ist „Zuletzt geliefert“ zum seitlichen Wischen mit den acht jüngsten erfüllten Zusagen im Bund, jede mit Link zur Zusage. „Frag dich selbst“ und „Dein Thema im Bund“ stehen jetzt vor dem Bund-Block, damit sie auf dem Handy nicht ganz unten liegen. Im Spiel steht die Zusage als ganzer Satz („Die CDU/CSU verspricht: …“) mit großem Anfangsbuchstaben. Nach der Antwort sind der eigene Tipp („Dein Tipp · richtig/falsch“) und die richtige Antwort („Richtig“) beschriftet, nicht nur durch Farbe markiert; Zusagen mit weniger als fünf Wörtern (Kurztitel) kommen im Spiel nicht vor. Zahlen und Methodik unverändert.
 
 ## 2026-12-25 (2)
 

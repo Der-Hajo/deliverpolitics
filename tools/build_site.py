@@ -169,9 +169,15 @@ START_JS = r"""
     }
     function antwort(s, opt) {
       var gut = s === cur.s; if (gut) richtig++; runde++;
-      opt.querySelectorAll("button").forEach(function (b) { b.disabled = true; if (b.getAttribute("data-s") === cur.s) b.classList.add("richtig"); });
+      opt.querySelectorAll("button").forEach(function (b) {
+        b.disabled = true;
+        var bs = b.getAttribute("data-s"), tag = "";
+        if (bs === cur.s) { b.classList.add("richtig"); tag = bs === s ? "Dein Tipp · richtig" : "Richtig"; }
+        else if (bs === s) { b.classList.add("falsch"); tag = "Dein Tipp · falsch"; }
+        if (tag) { b.appendChild(el("span", "stag", tag)); }
+      });
       var r = el("div", "sres");
-      var p = el("p"); p.appendChild(el("strong", null, gut ? "Richtig. " : "Nicht ganz. ")); p.appendChild(document.createTextNode("Stand: " + cur.l + "."));
+      var p = el("p"); p.appendChild(el("strong", null, gut ? "Richtig. " : "Nicht ganz. ")); p.appendChild(document.createTextNode(gut ? "Stand: " + cur.l + "." : "Du hast „" + NAMEN[s] + "“ gewählt. Stand: " + cur.l + "."));
       r.appendChild(p);
       var a = el("span", "lab", "Prüfmaßstab"); r.appendChild(a); r.appendChild(el("p", null, cur.m));
       if (cur.a) { r.appendChild(el("span", "lab", "Rechtsakt · Beleg")); r.appendChild(el("p", null, cur.a)); }
@@ -446,7 +452,8 @@ footer.foot a{color:var(--acc)}
 .sopt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
 .sopt button{font:inherit;font-weight:600;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line2);border-left:8px solid var(--line2);padding:12px 14px;min-height:48px;cursor:pointer}
 .sopt button.ok{border-left-color:var(--ok)}.sopt button.be{border-left-color:var(--be)}.sopt button.br{border-left-color:var(--br)}.sopt button.of{border-left-color:var(--line2)}
-.sopt button:hover:not(:disabled){background:var(--soft)}.sopt button:disabled{cursor:default;opacity:.6}.sopt button.richtig{opacity:1;border-color:var(--ink);border-left-color:var(--ink)}
+.sopt button:hover:not(:disabled){background:var(--soft)}.sopt button:disabled{cursor:default;opacity:.6}.sopt button.richtig{opacity:1;border-color:var(--ink);border-left-color:var(--ink)}.sopt button.falsch{opacity:1;border-style:dashed;border-color:var(--ink)}
+.stag{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;margin-top:2px;color:var(--ink)}
 .sres{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.sres p{margin:0 0 8px}.sres .lab{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
 .sbtn{font:inherit;font-weight:600;background:var(--bund);color:#fff;border:0;padding:12px 20px;min-height:44px;cursor:pointer}.sbtn:hover{background:var(--bund2)}
 .tchips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.tchips button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
@@ -1398,7 +1405,7 @@ def lauf(MONTH, OUT, EXTERN):
         ITMT = {i["item_id"]: i["title_de"] for i in items}
         zl = []
         for t in tzs:
-            if t["status_zuschnitt"] != "aktiv" or not t.get("pruefmassstab"): continue
+            if t["status_zuschnitt"] != "aktiv" or not t.get("pruefmassstab") or len(t["text_de"].split()) < 5: continue  # Kurztitel ergeben keinen Satz
             lab, cl = status(t, ST)
             zl.append(dict(p=IDX[pk(t["tz_id"])]["name"], v="Die " + IDX[pk(t["tz_id"])]["name"] + " verspricht:", k=ITMT.get(t["item_id"], ""), t=gross(t["text_de"]).rstrip(".") + ".", m=t["pruefmassstab"], a=sauber(t["rechtsakt"]) if t["rechtsakt"] else "",
                            s=cl or "of", l=lab, u=f"{PDIR}/{tzlink(t['tz_id'])}"))
