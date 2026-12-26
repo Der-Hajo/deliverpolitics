@@ -649,6 +649,7 @@ h2{font-weight:600;margin:0}
 .gbar{display:flex;gap:2px;width:100%}
 .gseg{position:relative;display:block;min-width:4px;cursor:pointer;background:var(--line)}
 .gseg.ok{background:var(--ok)}.gseg.be{background:var(--be)}.gseg.br{background:var(--br)}.gseg.of{background:var(--line);box-shadow:inset 0 0 0 1px var(--line2)}
+.gseg.nz,.kvd.nz{background:repeating-linear-gradient(45deg,#16191C,#16191C 3px,#8C99A3 3px,#8C99A3 6px)}
 .gseg:hover,.gseg:focus-within{outline:2px solid var(--ink);outline-offset:1px;z-index:30}
 .gpop{display:none;position:absolute;top:100%;left:0;padding-top:8px;z-index:30;width:min(360px,86vw);cursor:auto;text-align:left;white-space:normal}
 .gseg.r .gpop{left:auto;right:0}
@@ -808,7 +809,7 @@ footer.foot a{color:var(--acc)}
 .prow .ps{display:flex;flex-direction:column;gap:4px;align-items:flex-end;font-size:13px;color:var(--ink2)}
 .leg{display:flex;gap:8px 20px;flex-wrap:wrap;padding:12px 24px;font-size:14px;color:var(--ink2)}
 .leg span{display:inline-flex;align-items:center;gap:6px}.leg i{width:12px;height:12px;display:inline-block;flex:none}
-.leg i.of{background:var(--soft);border:1px solid var(--line2)}.leg i.of2{background:#DCE3E6}.leg .kurve{color:var(--mut)}
+.leg i.nz{background:repeating-linear-gradient(45deg,#16191C,#16191C 3px,#8C99A3 3px,#8C99A3 6px)}.leg i.of{background:var(--soft);border:1px solid var(--line2)}.leg i.of2{background:#DCE3E6}.leg .kurve{color:var(--mut)}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:40px}
 .spalte{display:flex;flex-direction:column;gap:10px;min-width:0}
 .tliste{display:flex;flex-direction:column;gap:2px;margin-top:6px}
@@ -1363,9 +1364,14 @@ def lauf(MONTH, OUT, EXTERN):
     KERNSET = {k["tz_id"] for k in csv.DictReader(open(os.path.join(D, "kernversprechen.csv"), encoding="utf-8"))}
     # Einheitlicher Statusbalken (Nr. 34): höchstens vier Abschnitte (erfüllt, beschlossen, offen, gebrochen);
     # Mouseover, Antippen oder Tab-Fokus zeigt die Zusagen des Abschnitts als Liste mit Links (nur CSS).
-    GRUPPEN_B = [("ok", "erfüllt"), ("be", "beschlossen, gilt noch nicht"), ("", "offen"), ("br", "gebrochen oder Frist verfehlt")]
+    GRUPPEN_B = [("ok", "erfüllt"), ("be", "beschlossen, gilt noch nicht"), ("", "offen"), ("nz", "nicht erfüllbar"), ("br", "gebrochen oder Frist verfehlt")]
     def zrows(tl):
-        return [(t["tz_id"], t["text_de"]) + status(t, ST) for t in tl]
+        # E41: Offene Zusagen, die allein eine andere Ebene beschließen kann, bilden im Balken den Abschnitt „nicht erfüllbar“ (Status und Prozentwerte bleiben)
+        def zeile(t):
+            txt, cl = status(t, ST)
+            if cl == "" and ZUST.get(t["tz_id"], {}).get("zustaendigkeit") == "Bund_EU": cl = "nz"
+            return (t["tz_id"], t["text_de"], txt, cl)
+        return [zeile(t) for t in tl]
     def zlink_tz(tid, rel=""):
         it = tid.rsplit("-", 1)
         return f'{rel}vorhaben/{it[0].lower()}.html#{it[1].lower()}'
@@ -1385,11 +1391,17 @@ def lauf(MONTH, OUT, EXTERN):
     # Zuständigkeit je Zusage (Entwurf E41): Hinweis „Wer entscheidet?“ nur bei Zusagen, die das Land nicht allein einlösen kann; ändert keinen Status
     _zp = os.path.join(D, "zustaendigkeit.csv")
     ZUST = {r["tz_id"]: r for r in csv.DictReader(open(_zp, encoding="utf-8"))} if os.path.exists(_zp) else {}
-    def zust_hinweis(tid):
+    def zust_hinweis(tid, offen=False):
         z = ZUST.get(tid)
         if not z or z["zustaendigkeit"] == "Land": return ""
-        kopf = "Land und Bund oder EU gemeinsam." if z["zustaendigkeit"] == "gemeinsam" else "Allein Bund oder EU."
-        return f'<div><span class="lab">Wer entscheidet?</span><span>{kopf} {e(z["rechtsgrundlage"])}. Der Status wird nach dem Prüfmaßstab bestimmt; die Zuständigkeit ändert ihn nicht.</span></div>'
+        bund = not tid.startswith(("RP-", "BW-"))   # Bundestag: eigene Ebene ist der Bund (E41 Nr. 6)
+        eig, andere = ("Bund", "EU oder Länder") if bund else ("Land", "Bund oder EU")
+        kopf = f"{eig} und {andere} gemeinsam." if z["zustaendigkeit"] == "gemeinsam" else f"Allein {andere}."
+        nz = ""
+        if offen and z["zustaendigkeit"] == "Bund_EU":
+            nz = (f' <b>Nicht erfüllbar:</b> Darüber entscheidet nach geltendem Recht allein {andere.replace("EU oder Länder", "die EU oder die Länder").replace("Bund oder EU", "der Bund oder die EU")}. '
+                  f'Die {"Bundesregierung" if bund else "Landesregierung"} kann es nicht selbst beschließen, nur {"im Rat" if bund else "im Bundesrat"} darauf hinwirken. Beschließt die zuständige Ebene es doch, zählt die Zusage als erfüllt.')
+        return f'<div><span class="lab">Wer entscheidet?</span><span>{kopf} {e(z["rechtsgrundlage"])}.{nz} Der Status wird nach dem Prüfmaßstab bestimmt; die Zuständigkeit ändert ihn nicht.</span></div>'
     stat = {}; BELEG = {}
     # beste amtliche Quelle je Teilzusage (für den Link am Beleg)
     RANG = {"bgbl": 0, "drucksache": 1, "amtlich": 2}
@@ -1585,9 +1597,11 @@ def lauf(MONTH, OUT, EXTERN):
                 f'<span class="pb"><span class="pbz"><span class="pbl"><span>Gesamtprogramm · {det}</span><span>{s["k"]} von {s["n"]}</span></span>{stk(c, s["n"], "", s["tl"], pre)}</span>{kern}</span>'
                 f'<span class="pp">{s["rund"]} %</span><span class="ps">{spark(q)}<span>{delta(q)}</span></span></div>')
     HAT_BE = any(stat[q]["c"]["be"] for q in IDX); HAT_BR = any(stat[q]["c"]["br"] for q in IDX)
+    HAT_NZ = any(r[3] == "nz" for q in IDX for r in zrows(stat[q]["tl"]))   # E41: Abschnitt „nicht erfüllbar“ nur, wo es solche Fälle gibt
+    NZ_TIP = ("Darüber entscheidet nach geltendem Recht allein " + ("die EU oder die Länder. Die Bundesregierung kann es nicht selbst beschließen, nur im Rat darauf hinwirken. " if HAUPT else "der Bund oder die EU. Die Landesregierung kann es nicht selbst beschließen, nur im Bundesrat darauf hinwirken. ") + "Beschließt die zuständige Ebene es doch, zählt die Zusage als erfüllt.")
     def legende(kurve=True, offen="of"):
         return ('<div class="leg"><span><i class="ok"></i>erfüllt</span>' + ('<span><i class="be"></i>beschlossen</span>' if HAT_BE else "")
-                + ('<span><i class="br"></i>gebrochen oder Frist verfehlt</span>' if HAT_BR else "") + f'<span><i class="{offen}"></i>offen</span>'
+                + ('<span><i class="br"></i>gebrochen oder Frist verfehlt</span>' if HAT_BR else "") + f'<span><i class="{offen}"></i>offen</span>' + (f'<span title="{e(NZ_TIP)}"><i class="nz"></i>nicht erfüllbar</span>' if HAT_NZ else "")
                 + ('<span class="kurve">Kurve: Verlauf seit dem Wahltag</span>' if kurve else "") + '</div>')
     def themen_top(pre, hl):
         """Die zehn größten Themen des Parlaments: Balkenlänge = Zahl der Zusagen, dunkler Teil = erfüllt."""
@@ -1673,7 +1687,7 @@ def lauf(MONTH, OUT, EXTERN):
                 karten += (f'<article class="zk {cl or "of"}" id="{n.lower()}"><div class="zk1"><div class="zk2"><span class="zn">{n}</span><span class="zk3"><h3>{e(gross(t["text_de"]))}</h3>{marken(t)}</span></div>'
                            f'<span class="zs"><i></i>{e(gross(st_))}</span></div>'
                            f'<div class="zk4"><div><span class="lab">Prüfmaßstab</span><span>{e(gross(t["pruefmassstab"]))}</span></div>'
-                           f'<div><span class="lab">Rechtsakt · Beleg</span><span>{e(BELEG[t["tz_id"]])}</span>{quelle}</div>{zust_hinweis(t["tz_id"])}</div></article>')
+                           f'<div><span class="lab">Rechtsakt · Beleg</span><span>{e(BELEG[t["tz_id"]])}</span>{quelle}</div>{zust_hinweis(t["tz_id"], cl == "")}</div></article>')
             nxt = akt[n_it + 1] if n_it + 1 < len(akt) else None
             body = f"""<section class="khead">
 <div class="kh1"><span class="lab">{e(cfg['name'])} · Vorhaben {e(iid)} · Programm {e(it['fundstelle'])}</span><h1 class="h48">{e(it['title_de'])}</h1>

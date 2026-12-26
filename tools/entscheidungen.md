@@ -59,7 +59,7 @@ Fassung November 2026. Teil A fasst das **geltende Regelwerk** zusammen. Teil B 
 
 34. **Landesparlamente:** Es gilt E40 entsprechend: Maßnahmen, die Bund oder EU beschließen müssen, zählen ebenfalls. Zusagen zum eigenen Abstimmungsverhalten des Landes im Bundesrat zählen als Unterlassungszusage. Eine Bundesratsinitiative zählt als Handlung, wenn das Land sie zusagt („wir starten“); Bemühen („setzen uns ein“) zählt nicht (E39).
 
-35. **Zuständigkeit je Zusage (Landesparlamente):** Jede Zusage wird nach geltendem Recht einer Ebene zugeordnet: Land, Land und Bund oder EU gemeinsam, oder allein Bund oder EU. Bei gemeinsamen Zusagen steht an der Zusage der Hinweis „Wer entscheidet?“ mit der Rechtsgrundlage. Status und Prozentwerte ändern sich dadurch nicht (E41).
+35. **Zuständigkeit je Zusage:** Jede Zusage wird nach geltendem Recht einer Ebene zugeordnet: der eigenen Ebene des Parlaments, gemeinsam mit einer anderen Ebene, oder allein einer anderen Ebene (beim Landtag: allein Bund oder EU; beim Bundestag: allein EU oder Länder). Bei gemeinsamen Zusagen steht an der Zusage der Hinweis „Wer entscheidet?“ mit der Rechtsgrundlage. Offene Zusagen, die allein eine andere Ebene beschließen kann, erscheinen im Balken als „Nicht erfüllbar“. Status und Prozentwerte ändern sich dadurch nicht (E41).
 
 ### 6. Offene Fragen der Beta
 - Vorhersehbarkeit von Koalitionen; Programme als Verhandlungspositionen; unvorhersehbare Blockaden (E18).
@@ -461,3 +461,12 @@ Enthält ein Satz neben einem Ziel eine Handlungszusage, zählt diese.
 5. Die Zuordnung ändert keinen Status und keinen Prozentwert.
 
 **Erklärsatz für Besucher:** „Nicht erfüllbar: Darüber entscheidet nach geltendem Recht allein der Bund oder die EU. Die Landesregierung kann es nicht selbst beschließen, nur im Bundesrat darauf hinwirken. Beschließt der Bund es doch, zählt die Zusage als erfüllt.“
+
+**Ergänzung für den Bundestag (Hajo, 26.12.2026):**
+6. Beim Bundestag heißt „eigene Ebene“ Bund; „allein andere Ebene“ heißt allein EU oder Länder. Den Abschnitt „Nicht erfüllbar“ erhält nur eine offene Zusage, die allein die EU oder die Länder beschließen können und der Bund nach geltendem Recht nicht selbst beschließen kann.
+7. Die Zustimmung des Bundesrates zu einem Bundesgesetz macht eine Zusage nicht „gemeinsam“; sie bleibt eine Zusage des Bundes.
+8. Dass die Bundesregierung im Rat der EU mitstimmt, macht eine EU-Entscheidung nicht zur gemeinsamen Sache. Gemeinsam ist eine Zusage nur, wenn der Bund selbst einen Rechtsakt beschließen muss (Umsetzung, Ratifizierung) oder die Länder mit zuständig sind. Eigene Handlungen des Bundes im Rat (Vorschlag, Abstimmung) liegen beim Bund (E40 Nr. 3, E27).
+
+**Erklärsatz für Besucher (Bundestag):** „Nicht erfüllbar: Darüber entscheidet nach geltendem Recht allein die EU oder die Länder. Die Bundesregierung kann es nicht selbst beschließen, nur im Rat darauf hinwirken. Beschließt die zuständige Ebene es doch, zählt die Zusage als erfüllt.“
+
+**Anwendung (26.12.2026):** Bundestag 509 Zusagen: 67 gemeinsam, 3 nicht erfüllbar (CDU-05-T29 DSGVO, SPD-02-T4 CBAM-Exportförderung, SPD-05-T8 Just Transition Fund). Baden-Württemberg 477 Zusagen: 24 gemeinsam, 1 nicht erfüllbar (BW-GRU-1.4-T10 Verteilung der Gemeinschaftssteuern, Art. 106 GG). Rechtsgrundlagen in `tools/daten/zustaendigkeit.csv`.
