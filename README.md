@@ -9,7 +9,7 @@ Website: https://deliverpolitics.org (Beta, Methodik in Erprobung)
 Ein Privatprojekt von Hajo Warmbier. Die Seite ist eine neutrale Plattform: Sie misst, ob Zusagen aus Wahlprogrammen umgesetzt wurden. Sie bewertet nicht, ob die Politik gut oder schlecht ist oder ob ein Bruch gerechtfertigt war.
 
 - **Gemessen wird** pro Partei der Anteil erfüllter Teilzusagen am ganzen Wahlprogramm (Gesamtprogramm) sowie, als zweiter Index, der Anteil bei den von der Partei selbst herausgestellten Kernversprechen.
-- **Aktuell erfasst:** SPD und CDU/CSU, Bund, 21. Wahlperiode; Grüne und CDU, Baden-Württemberg, 18. Wahlperiode.
+- **Aktuell erfasst:** SPD und CDU/CSU, Bund, 21. Wahlperiode; Grüne und CDU, Baden-Württemberg, 18. Wahlperiode; SPD und CDU, Rheinland-Pfalz, 19. Wahlperiode.
 - **Belege:** Jede Zusage wird mit Gesetzblatt und amtlichen Quellen belegt.
 - **Stand:** monatliches Update zum Monatsende.
 - **Methodik:** öffentlich unter [So messen wir](https://deliverpolitics.org/so-messen-wir.html).
@@ -30,6 +30,7 @@ Dieses Repository enthält die **fertig erzeugte, öffentliche Website** (statis
 | `index.html` und weitere `*.html` | Seiten der Website |
 | `bund-21/` | Index Bund, 21. Wahlperiode (Gesamtprogramm, Kernversprechen, Updates, Vorhaben) |
 | `baden-wuerttemberg-18/` | Index Baden-Württemberg, 18. Wahlperiode (Gesamtprogramm, Updates, Vorhaben) |
+| `rheinland-pfalz-19/` | Index Rheinland-Pfalz, 19. Wahlperiode (Gesamtprogramm, Themen, Mosaik, Updates, Vorhaben) |
 | `spotlight/` | Monatliche Schlaglichter |
 | `daten/` | Datendownloads (CSV) |
 | `programme/` | Kopien der Wahlprogramme als PDF (zur Nachprüfbarkeit); Länder unter `programme/laender/` |

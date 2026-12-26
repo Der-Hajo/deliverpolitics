@@ -10,6 +10,12 @@ Hier steht jede Änderung an der veröffentlichten Website mit Datum und einem S
 
 - Neue Seite „Zahlen zum Teilen“ (teilen.html): je Partei eine Karte für Bundestag und Landtag Baden-Württemberg mit Anteil erfüllter Zusagen, Zahl der Zusagen, Stichtag und Quelle. Der Zitat-Text lässt sich kopieren, die Karte als Bild (PNG) speichern. Beide Parteien sind gleich dargestellt. Verlinkt vom Bund-Block der Startseite. Keine Änderung an Daten oder Methodik, nichts wird im Browser gespeichert.
 
+## 2026-12-25 (6)
+
+- Neu: Rheinland-Pfalz, 19. Wahlperiode (SPD und CDU), mit Gesamtprogramm, Themen, Mosaik und Updates; 602 Zusagen in 135 Vorhaben, Stand 30.11.2026 (SPD 66 von 337, CDU 20 von 265 Zusagen erfüllt). Die Recherche reicht bis 25.12.2026; alle Ereignisse, die zu den erfüllten Zusagen führten, liegen vor dem 30.11.2026. Die Zusagen kommen aus den Wahlprogrammen von SPD (Regierungsprogramm) und CDU, die Prüfmaßstäbe wurden vor der Recherche festgelegt. „Kein Beleg“ zählt wie „nicht erfüllt“; die Negativbefunde beruhen auf Presse, Landtagsdrucksachen und Gesetzblatt und sind kein Beweis.
+- Neu im Regelwerk: E41 „Zuständigkeit je Zusage“. Bei Zusagen, die das Land nur gemeinsam mit Bund oder EU einlösen kann (34 von 602), steht an der Zusage der Hinweis „Wer entscheidet?“ mit der Rechtsgrundlage. Status und Prozentwerte ändern sich dadurch nicht. In Rheinland-Pfalz gibt es keine Zusage, die allein Bund oder EU betrifft, deshalb zeigt der Balken keinen Abschnitt „Nicht erfüllbar“.
+- Startseite, Länder, Suche und „Zahlen zum Teilen“ nennen Rheinland-Pfalz. Die CSV-Downloads enthalten die Daten und neu die Datei `zustaendigkeit.csv`. Für Bund und Baden-Württemberg ändern sich weder Daten noch Methodik.
+
 ## 2026-12-25 (5)
 
 - Neue Seite „Neu hier? In fünf Schritten“ (tour.html) für Erstbesucher: eine zufällige Zusage zum Raten (erfüllt oder offen, beide Parteien gleich wahrscheinlich), dann Prüfmaßstab und Beleg, das Ergebnis beider Parteien, die Wahl eines Themas und Wege zum Weiterstöbern. Bedienbar mit Tastatur und Screenreader; ohne JavaScript stehen alle Schritte untereinander. Verlinkt von der Startseite. Auf dem Handy brauchen die Reiter im Bund nur noch zwei statt drei Zeilen. Keine Änderung an Daten oder Methodik, nichts wird im Browser gespeichert.

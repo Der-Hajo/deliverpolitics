@@ -45,10 +45,13 @@ W_SATZ1 = ("Gezählt werden nur Sätze, mit denen sich eine Partei festlegt: „
 W_SATZ3 = ("Die Regel gilt für alle Parteien gleich, im Bund wie im Land. Ein Programm mit vielen Absichtssätzen hat weniger gezählte Zusagen. "
            "Über die Qualität des Programms sagt das nichts. Ob eine Absicht später trotzdem umgesetzt wird, zeigt der Index nicht.")
 W_BEISPIEL = {"baden-wuerttemberg-18": "Die CDU nennt eine Anhebung des Ausgleichsstocks auf 350 Mio. Euro, die Grünen eine Polizeizulage von mindestens 228 Euro im Monat. "
-                                       "Beides steht als Absicht im Programm und wird deshalb nicht gemessen."}
-W_ZAHLEN = {"baden-wuerttemberg-18": "Im Programm der Grünen stehen rund 180 solcher Absichtssätze, im Programm der CDU rund 70."}
+                                       "Beides steht als Absicht im Programm und wird deshalb nicht gemessen.",
+              "rheinland-pfalz-19": "Die CDU nennt eine Hilfsfrist von zehn Minuten im Rettungsdienst, die SPD mehr Tempo-30-Zonen. "
+                                    "Beides steht als Absicht im Programm und wird deshalb nicht gemessen."}
+W_ZAHLEN = {"baden-wuerttemberg-18": "Im Programm der Grünen stehen rund 180 solcher Absichtssätze, im Programm der CDU rund 70.",
+            "rheinland-pfalz-19": "Im Programm der SPD stehen rund 160 solcher Absichtssätze, im Programm der CDU rund 85."}
 # Übereinstimmung der zwei unabhängigen Themen-Codierungen (Hauptthema, E38) je Parlament
-CAP_UEB = {"bund-21": 94, "baden-wuerttemberg-18": 92}
+CAP_UEB = {"bund-21": 94, "baden-wuerttemberg-18": 92, "rheinland-pfalz-19": 96}
 
 def w_hinweis(pid):
     """Hinweistext „Warum manche konkreten Vorhaben nicht zählen“ für die Übersicht eines Landesparlaments."""
@@ -120,7 +123,8 @@ def proglink(cfg, rel="", satz=False):
 
 # Flaggen nur für veröffentlichte Parlamente (Entscheidung 12.11.2026); jedes weitere Land bekommt seine Flagge bei Veröffentlichung.
 FLAGGEN = {"bund-21": ("Bundesflagge", ["#000000", "#DD0000", "#FFCE00"]),
-           "baden-wuerttemberg-18": ("Landesflagge Baden-Württemberg", ["#000000", "#FFCE00"])}
+           "baden-wuerttemberg-18": ("Landesflagge Baden-Württemberg", ["#000000", "#FFCE00"]),
+           "rheinland-pfalz-19": ("Landesflagge Rheinland-Pfalz", ["#000000", "#DD0000", "#FFCE00"])}
 def flagge(pid, kl=""):
     """Flagge als waagerechte Streifen (ohne Bilddatei); leer, wenn für das Parlament keine hinterlegt ist."""
     if pid not in FLAGGEN: return ""
@@ -1378,6 +1382,14 @@ def lauf(MONTH, OUT, EXTERN):
                         f'<span class="gpop"><span class="gin"><b>{len(g)} {lab}</b>{li}</span></span></span>')
         return f'<span class="gbar" style="height:{h}px" role="group" aria-label="{e(", ".join(zus))}">{"".join(segs)}</span>'
     months = sorted({m for (_, m) in kh if m <= MONTH})
+    # Zuständigkeit je Zusage (Entwurf E41): Hinweis „Wer entscheidet?“ nur bei Zusagen, die das Land nicht allein einlösen kann; ändert keinen Status
+    _zp = os.path.join(D, "zustaendigkeit.csv")
+    ZUST = {r["tz_id"]: r for r in csv.DictReader(open(_zp, encoding="utf-8"))} if os.path.exists(_zp) else {}
+    def zust_hinweis(tid):
+        z = ZUST.get(tid)
+        if not z or z["zustaendigkeit"] == "Land": return ""
+        kopf = "Land und Bund oder EU gemeinsam." if z["zustaendigkeit"] == "gemeinsam" else "Allein Bund oder EU."
+        return f'<div><span class="lab">Wer entscheidet?</span><span>{kopf} {e(z["rechtsgrundlage"])}. Der Status wird nach dem Prüfmaßstab bestimmt; die Zuständigkeit ändert ihn nicht.</span></div>'
     stat = {}; BELEG = {}
     # beste amtliche Quelle je Teilzusage (für den Link am Beleg)
     RANG = {"bgbl": 0, "drucksache": 1, "amtlich": 2}
@@ -1661,7 +1673,7 @@ def lauf(MONTH, OUT, EXTERN):
                 karten += (f'<article class="zk {cl or "of"}" id="{n.lower()}"><div class="zk1"><div class="zk2"><span class="zn">{n}</span><span class="zk3"><h3>{e(gross(t["text_de"]))}</h3>{marken(t)}</span></div>'
                            f'<span class="zs"><i></i>{e(gross(st_))}</span></div>'
                            f'<div class="zk4"><div><span class="lab">Prüfmaßstab</span><span>{e(gross(t["pruefmassstab"]))}</span></div>'
-                           f'<div><span class="lab">Rechtsakt · Beleg</span><span>{e(BELEG[t["tz_id"]])}</span>{quelle}</div></div></article>')
+                           f'<div><span class="lab">Rechtsakt · Beleg</span><span>{e(BELEG[t["tz_id"]])}</span>{quelle}</div>{zust_hinweis(t["tz_id"])}</div></article>')
             nxt = akt[n_it + 1] if n_it + 1 < len(akt) else None
             body = f"""<section class="khead">
 <div class="kh1"><span class="lab">{e(cfg['name'])} · Vorhaben {e(iid)} · Programm {e(it['fundstelle'])}</span><h1 class="h48">{e(it['title_de'])}</h1>
@@ -2124,19 +2136,29 @@ def lauf(MONTH, OUT, EXTERN):
     open(os.path.join(OUT, "methodik.html"), "w", encoding="utf-8").write(page("So messen wir", body, "", "methodik.html", frei=True))
 
     # ---------- Daten
+    # Parlamente „in Vorbereitung“ (nicht veröffentlicht) bleiben aus den Downloads heraus
+    VERSTECKT = {r["parlament_id"] for r in PARLAMENTE if r["status"] != "aktiv"}
+    v_idx = {r["index_id"] for r in INDIZES if r["parlament"] in VERSTECKT}; v_kz = tuple(r["kuerzel"] + "-" for r in INDIZES if r["parlament"] in VERSTECKT)
+    def sichtbar(r):
+        return not (r.get("index_id", "") in v_idx or (r.get("tz_id", "") or r.get("item_id", "")).startswith(v_kz) and v_kz)
     qs = list(csv.DictReader(open(os.path.join(D, "quellen.csv"), encoding="utf-8")))
     with open(os.path.join(OUT, "daten", "quellen.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(qs[0].keys())); w.writeheader()
         for r in qs:
+            if not sichtbar(r): continue
             r = dict(r); r["bezeichnung"] = sauber(re.sub(r"\s*\((v1|v2)\)", "", r["bezeichnung"])); w.writerow(r)
-    for f in ("indizes.csv", "items.csv", "kpi_history.csv", "item_history.csv", "kernversprechen.csv", "themen_cap.csv"):
-        shutil.copy(os.path.join(D, f), os.path.join(OUT, "daten", f))
+    for f in ("indizes.csv", "items.csv", "kpi_history.csv", "item_history.csv", "kernversprechen.csv", "themen_cap.csv", "zustaendigkeit.csv"):
+        if not os.path.exists(os.path.join(D, f)): continue
+        zeilen = [r for r in csv.DictReader(open(os.path.join(D, f), encoding="utf-8-sig")) if sichtbar(r)]
+        if f == "zustaendigkeit.csv" and not zeilen: continue
+        with open(os.path.join(OUT, "daten", f), "w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(csv.DictReader(open(os.path.join(D, f), encoding="utf-8-sig")).fieldnames), lineterminator="\n"); w.writeheader(); w.writerows(zeilen)
     # Teilzusagen: nur der geltende Zuschnitt; archivierte Zwischenstände bleiben intern
     src = list(csv.DictReader(open(os.path.join(D, "teilzusagen.csv"), encoding="utf-8")))
     with open(os.path.join(OUT, "daten", "teilzusagen.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(src[0].keys())); w.writeheader()
         for r in src:
-            if r["status_zuschnitt"] == "archiviert": continue
+            if r["status_zuschnitt"] == "archiviert" or not sichtbar(r): continue
             r = dict(r); r["vorgaenger"] = ""; r["rechtsakt"] = sauber(r["rechtsakt"])
             r["anmerkung"] = "; ".join(x.strip() for x in r["anmerkung"].split(";") if x.strip() and not re.match(r"(v1|v2)\b", x.strip()))
             w.writerow(r)
@@ -2376,7 +2398,10 @@ def lauf(MONTH, OUT, EXTERN):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--stand", required=True); ap.add_argument("--out", required=True)
+    ap.add_argument("--vorschau", default="", help="Kennungen von Parlamenten „in Vorbereitung“, die nur für diesen Lauf wie „aktiv“ erzeugt werden (Vorschau, nicht veröffentlichen)")
     a = ap.parse_args()
+    for P in PARLAMENTE:
+        if P["parlament_id"] in a.vorschau.split(","): P["status"] = "aktiv"
     if os.path.abspath(a.out).startswith(BASE + os.sep) or os.path.abspath(a.out) == BASE:
         ap.error("--out muss außerhalb des Repo-Ordners liegen (der Zielordner wird gelöscht).")
     # Weitere Parlamente (Status „aktiv“ in parlamente.csv) zuerst: ihre Kennzahlen braucht der Hauptlauf für die gemeinsamen Seiten.
