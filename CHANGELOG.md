@@ -2,6 +2,10 @@
 
 Hier steht jede Änderung an der veröffentlichten Website mit Datum und einem Satz. Neueste Einträge zuerst. Inhaltliche und methodische Änderungen stehen zusätzlich im Abschnitt „Korrekturen“ der Seite „So messen wir“ bzw. im monatlichen Update.
 
+## 2026-12-26 (1)
+
+- Regel E41 „Zuständigkeit je Zusage“ gilt jetzt auch für Bundestag und Landtag Baden-Württemberg. Bund: 67 von 509 Zusagen liegen gemeinsam bei Bund und EU oder Ländern, BW: 24 von 477 gemeinsam mit Bund oder EU. Sie bleiben „offen“ und tragen an der Zusage den Hinweis „Wer entscheidet?“ mit Rechtsgrundlage. Neu im Balken: der Abschnitt „Nicht erfüllbar“ (schraffiert) für offene Zusagen, über die nach geltendem Recht allein die andere Ebene entscheidet. Das sind 3 im Bundestag (CDU/CSU 1, SPD 2) und 1 in Baden-Württemberg (Grüne). Die Legende nennt den Abschnitt nur dort, wo es solche Fälle gibt. Status und Prozentwerte ändern sich nicht. Die Datei `zustaendigkeit.csv` enthält jetzt alle drei Parlamente.
+
 ## 2026-12-25 (7)
 
 - Neue Seite „Zusagen suchen“ (suche.html): Volltextsuche über alle Zusagen von Bundestag und Landtag Baden-Württemberg (Text, Kapitel, Thema, Prüfmaßstab und Beleg), mit Filtern nach Parlament, Partei und Stand. Umlaute werden gleich behandelt („Bürgergeld“, „Buergergeld“). Jedes Ergebnis zeigt den Stand, auf Wunsch Prüfmaßstab und Beleg, und verlinkt zur Zusage. Verlinkt vom Bund-Block der Startseite. Dort brechen die Links auf dem Handy jetzt um, statt über den Rand zu laufen. Keine Änderung an Daten oder Methodik, nichts wird im Browser gespeichert.
