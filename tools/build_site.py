@@ -122,6 +122,9 @@ def proglink(cfg, rel="", satz=False):
     return t + f' <span style="white-space:nowrap">(<a href="{rel}{cfg["pdf"]}">Kopie als PDF</a>)</span>'
 
 # Flaggen nur für veröffentlichte Parlamente (Entscheidung 12.11.2026); jedes weitere Land bekommt seine Flagge bei Veröffentlichung.
+# Vor jeder neuen Flagge gegen das amtliche Muster des Landes prüfen (Gesetz und Anlage): Streifen und Farben, Wappen (Position, Größe), Seitenverhältnis.
+# Belegt: Bundesflagge 3:5 (Anordnung über die deutschen Flaggen 1996, I Nr. 1). BW: schwarz-gold, Landesflagge ohne Wappen. RLP: laut Wappen- und Flaggengesetz § 3 Abs. 1
+# schwarz-rot-gold MIT Landeswappen oben an der Stange (noch nicht umgesetzt, Wappen-Nutzung klären). Seitenverhältnis BW/RLP: amtlich noch nicht belegt.
 FLAGGEN = {"bund-21": ("Bundesflagge", ["#000000", "#DD0000", "#FFCE00"]),
            "baden-wuerttemberg-18": ("Landesflagge Baden-Württemberg", ["#000000", "#FFCE00"]),
            "rheinland-pfalz-19": ("Landesflagge Rheinland-Pfalz", ["#000000", "#DD0000", "#FFCE00"])}
