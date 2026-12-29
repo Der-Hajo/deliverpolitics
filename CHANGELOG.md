@@ -2,6 +2,10 @@
 
 Hier steht jede Änderung an der veröffentlichten Website mit Datum und einem Satz. Neueste Einträge zuerst. Inhaltliche und methodische Änderungen stehen zusätzlich im Abschnitt „Korrekturen“ der Seite „So messen wir“ bzw. im monatlichen Update.
 
+## 2026-12-29 (1)
+
+- Berichtigung auf der Seite Rheinland-Pfalz: Dort stand, die Wahlprogramme enthielten keine Kurzfassung, aus der sich Kernversprechen ergeben. Das trifft nicht zu (CDU: Kurzprogramm, SPD: zusammenfassende Abschnitte). Der Hinweis lautet jetzt, dass die Kernversprechen noch nicht ausgewertet sind. Eintrag in der Korrekturliste von „So messen wir“. Werte, Status und Daten ändern sich nicht; Baden-Württemberg bleibt unverändert.
+
 ## 2026-12-26 (1)
 
 - Regel E41 „Zuständigkeit je Zusage“ gilt jetzt auch für Bundestag und Landtag Baden-Württemberg. Bund: 67 von 509 Zusagen liegen gemeinsam bei Bund und EU oder Ländern, BW: 24 von 477 gemeinsam mit Bund oder EU. Sie bleiben „offen“ und tragen an der Zusage den Hinweis „Wer entscheidet?“ mit Rechtsgrundlage. Neu im Balken: der Abschnitt „Nicht erfüllbar“ (schraffiert) für offene Zusagen, über die nach geltendem Recht allein die andere Ebene entscheidet. Das sind 3 im Bundestag (CDU/CSU 1, SPD 2) und 1 in Baden-Württemberg (Grüne). Die Legende nennt den Abschnitt nur dort, wo es solche Fälle gibt. Status und Prozentwerte ändern sich nicht. Die Datei `zustaendigkeit.csv` enthält jetzt alle drei Parlamente.
