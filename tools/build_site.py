@@ -130,7 +130,10 @@ def proglink(cfg, rel="", satz=False):
 # Seitenverhältnis 5:3 gilt amtlich nur für den Bund; für BW ist im Landeshoheitszeichengesetz (Entwurf 2020) kein festes Verhältnis genannt, 5:3 ist dort eine Annahme.
 FLAGGEN = {"bund-21": ("Bundesflagge", ["#000000", "#DD0000", "#FFCE00"], None),
            "baden-wuerttemberg-18": ("Landesflagge Baden-Württemberg", ["#000000", "#FFCE00"], None),
-           "rheinland-pfalz-19": ("Rheinland-Pfalz (Kürzel RP; die Landesflagge trägt das Landeswappen)", None, "RP")}
+           "rheinland-pfalz-19": ("Rheinland-Pfalz (Kürzel RP; die Landesflagge trägt das Landeswappen)", None, "RP"),
+           # Sachsen-Anhalt: Landesflagge aus zwei Längsstreifen Gelb und Schwarz, ohne Wappen (§ 2 Abs. 1 Hoheitszeichengesetz LSA, Landesverfassung Art. 1 Abs. 2); das Wappen führt nur die Landesdienstflagge (§ 2 Abs. 2).
+           # Gelb oben, Schwarz unten (Flaggenlexika; die Anlage zum Gesetz war nicht lesbar). Seitenverhältnis amtlich nicht belegt, 5:3 ist eine Annahme.
+           "sachsen-anhalt-9": ("Landesflagge Sachsen-Anhalt", ["#FFCE00", "#000000"], None)}
 def flagge(pid, kl=""):
     """Flagge als waagerechte Streifen (ohne Bilddatei) oder, wenn sie ein Wappen trägt, Kürzel-Feld; leer, wenn für das Parlament nichts hinterlegt ist."""
     if pid not in FLAGGEN: return ""
@@ -1334,10 +1337,12 @@ def befund_bild(ziel, b, punkte, idx, fmt):
     im.save(ziel, optimize=True)
     return True
 
+STICHTAG_UEBER = {}   # Parlament -> abweichender Stichtag (JJJJ-MM-TT), z. B. für ein neu aufgenommenes Land mit Stand mitten im Monat
+
 def lauf(MONTH, OUT, EXTERN):
     """Erzeugt die Seiten des eingestellten Parlaments. Hauptlauf (Bund): ganze Website; EXTERN = Ergebnisse der übrigen Parlamente.
     Lauf für ein weiteres Parlament: nur dessen Ordner; gibt Kennzahlen für Startseite, Länderseite und Methodik zurück."""
-    ST = f"{MONTH}-{calendar.monthrange(int(MONTH[:4]), int(MONTH[5:]))[1]:02d}"; STD = de(ST)
+    ST = STICHTAG_UEBER.get(PDIR) or f"{MONTH}-{calendar.monthrange(int(MONTH[:4]), int(MONTH[5:]))[1]:02d}"; STD = de(ST)
     if os.path.exists(OUT): shutil.rmtree(OUT)
     for sub in ("assets", "vorhaben", "daten", "programme"): os.makedirs(os.path.join(OUT, sub))
     fehlende_pdf = []
@@ -1402,7 +1407,7 @@ def lauf(MONTH, OUT, EXTERN):
     def zust_hinweis(tid, offen=False):
         z = ZUST.get(tid)
         if not z or z["zustaendigkeit"] == "Land": return ""
-        bund = not tid.startswith(("RP-", "BW-"))   # Bundestag: eigene Ebene ist der Bund (E41 Nr. 6)
+        bund = not tid.startswith(("RP-", "BW-", "ST-"))   # Bundestag: eigene Ebene ist der Bund (E41 Nr. 6)
         eig, andere = ("Bund", "EU oder Länder") if bund else ("Land", "Bund oder EU")
         kopf = f"{eig} und {andere} gemeinsam." if z["zustaendigkeit"] == "gemeinsam" else f"Allein {andere}."
         nz = ""
@@ -1410,6 +1415,11 @@ def lauf(MONTH, OUT, EXTERN):
             nz = (f' <b>Nicht erfüllbar:</b> Darüber entscheidet nach geltendem Recht allein {andere.replace("EU oder Länder", "die EU oder die Länder").replace("Bund oder EU", "der Bund oder die EU")}. '
                   f'Die {"Bundesregierung" if bund else "Landesregierung"} kann es nicht selbst beschließen, nur {"im Rat" if bund else "im Bundesrat"} darauf hinwirken. Beschließt die zuständige Ebene es doch, zählt die Zusage als erfüllt.')
         return f'<div><span class="lab">Wer entscheidet?</span><span>{kopf} {e(z["rechtsgrundlage"])}.{nz} Der Status wird nach dem Prüfmaßstab bestimmt; die Zuständigkeit ändert ihn nicht.</span></div>'
+    # Hinweis zum Stand für ein Land, dessen Regierung erst kurz im Amt ist (Sachsen-Anhalt: Amtsantritt 08.12.2026)
+    STANDNOTE = {"sachsen-anhalt-9": "Die Landesregierung ist erst seit dem 08.12.2026 im Amt, am Stichtag also drei Wochen. Fristen laufen ab diesem Tag (E21). "
+                                     "Dass fast alle Zusagen ohne Beleg sind, liegt daran, dass in dieser Zeit kaum Rechtsakte entstanden sind. Das amtliche Vorschriftenverzeichnis des Landes (Stand 28.12.2026) führt seit dem 08.12.2026 "
+                                     "noch keine Vorschrift der neuen Regierung; später veröffentlichte Erlasse werden nachgetragen. Jeder Eintrag „kein Beleg“ gilt für den Stand vom 29.12.2026."}.get(PDIR, "")
+    STANDNOTE_H = f'<p class="note" style="margin:10px 0 0;max-width:76ch"><b>Zum Stand:</b> {e(STANDNOTE)}</p>' if STANDNOTE else ""
     stat = {}; BELEG = {}
     # beste amtliche Quelle je Teilzusage (für den Link am Beleg)
     RANG = {"bgbl": 0, "drucksache": 1, "amtlich": 2}
@@ -1454,7 +1464,7 @@ def lauf(MONTH, OUT, EXTERN):
         P_ = x_["P"]; namen_ = " und ".join(x_["IDX"][q]["name"] for q in x_["ORD"])
         ld.append({"@context": "https://schema.org", "@type": "Dataset", "name": f"Delivery Index {P_['name']} – Umsetzung der Wahlprogramme von {namen_} ({P_['wahlperiode']}. Wahlperiode)",
                    "description": f"Monatlicher Index, wie viele Zusagen aus den Wahlprogrammen von {namen_} im Landtag {P_['name']} umgesetzt sind – jede Zusage mit Prüfmaßstab und amtlichem Beleg. "
-                                  + ", ".join(f"{x_['IDX'][q]['name']} {pct(x_['stat'][q]['kpi'])} %" for q in x_["ORD"]) + f" (Stand {STD}).",
+                                  + ", ".join(f"{x_['IDX'][q]['name']} {pct(x_['stat'][q]['kpi'])} %" for q in x_["ORD"]) + f" (Stand {x_['std']}).",
                    "url": f"https://{DOMAIN}/{P_['parlament_id']}/", "inLanguage": "de", "creator": {"@type": "Person", "name": "Hajo Warmbier"},
                    "temporalCoverage": f"{P_['wahltag']}/{ST}", "spatialCoverage": P_["name"], "isAccessibleForFree": True,
                    "keywords": ["Wahlversprechen", "Wahlprogramm", "Landtag", P_["name"]] + [x_["IDX"][q]["name"] for q in x_["ORD"]] + ["Umsetzung", "Delivery Index"],
@@ -1731,7 +1741,7 @@ def lauf(MONTH, OUT, EXTERN):
                                     "Die Kapitel " + ", ".join(f"„{e(i['title_de'])}“" for i in aus) + " enthalten keine wertbare Zusage und sind deshalb nicht aufgeführt. "))
         body = f"""<section class="khead">
 <div class="kh1"><h1 class="h48">{e(cfg['name'])}: alle Zusagen</h1>
-<p class="lead18">Das vollständige {e(cfg['prog'])}, zerlegt in {s['n']} überprüfbare Zusagen aus {len(akt)} Kapiteln.</p>
+<p class="lead18">Das vollständige {e(cfg['prog'])}, zerlegt in {s['n']} überprüfbare Zusagen aus {len(akt)} Kapiteln.</p>{STANDNOTE_H}
 <span class="plinks"><a class="mehr" href="{cfg['pdf']}">{PWORT[p]} {e(PGEN[p])} (Kopie als PDF) →</a>{f'<a href="{e(cfg["url"])}" rel="noopener">Original bei {e(cfg["url_label"])} ↗</a>' if cfg["url"] else ""}</span></div>
 <article class="pcard"><div class="pc1"><span class="lab">Gesamtprogramm</span><span>{delta(p)}</span></div>
 <div class="pc2"><span class="pz">{s['rund']} %</span><span class="pv">{s['k']} von {s['n']} Zusagen erfüllt<br>Stand {STD}</span></div>
@@ -1751,11 +1761,12 @@ def lauf(MONTH, OUT, EXTERN):
     # ---------- Übersicht des Parlaments
     # Hinweis, warum es (noch) keinen Index Kernversprechen gibt: je Parlament eigener Grund (BW: Programme ohne Kurzfassung; RLP: Programme haben zusammenfassende Abschnitte, noch nicht ausgewertet)
     _KGRUND = {"baden-wuerttemberg-18": "Für Baden-Württemberg gibt es nur den Index Gesamtprogramm. Die Wahlprogramme enthalten keine Kurzfassung, aus der sich Kernversprechen ergeben",
+               "sachsen-anhalt-9": "Für Sachsen-Anhalt gibt es nur den Index Gesamtprogramm. Das Regierungsprogramm fasst sich nicht selbst zusammen, ein eigener Wert für Kernversprechen wird deshalb nicht ausgewiesen",
                }
     PNOTE = "" if KERN else (f'<p class="note" style="margin-top:14px">'
                              f'{_KGRUND.get(PDIR, "Für " + PARL["name"] + " sind die Kernversprechen noch nicht ausgewertet; bisher gibt es nur den Index Gesamtprogramm")} (<a href="methodik.html#e36">E36</a>).</p>')
     # Programmgrundlage auf der Übersicht eines Landesparlaments: Programme mit Link und PDF-Kopie, darunter der Hinweis zu Absichtssätzen
-    PGRUND = "" if HAUPT else (f'<section id="programmgrundlage" class="abs"><h2 class="h34">Programmgrundlage</h2>'
+    PGRUND = "" if HAUPT else (f'<section id="programmgrundlage" class="abs"><h2 class="h34">Programmgrundlage</h2>{STANDNOTE_H}'
                                f'<ul style="font-size:15px;color:var(--ink2);margin:0;padding-left:18px">'
                                + "".join(f"<li style='margin-bottom:6px'>{e(IDX[q]['name'])}: {proglink(IDX[q])}. {e(IDX[q]['basis'])}</li>" for q in ORD)
                                + f'</ul>{PNOTE}<div class="plain" style="margin-top:6px;max-width:76ch"><h3 class="serif" style="font-size:20px">Warum manche konkreten Vorhaben nicht zählen</h3>{w_hinweis(PDIR)}'
@@ -1961,8 +1972,8 @@ def lauf(MONTH, OUT, EXTERN):
         open(os.path.join(OUT, "assets/tour.js"), "w", encoding="utf-8").write(TOUR_JS.strip() + "\n")
 
     if HAUPT:
-        PARS = [dict(id=PDIR, ebene=("Bundestag" if BUND_E else "Landtag " + PARL["name"]), wp=PARL["wahlperiode"], IDX=IDX, ORD=ORD, stat=stat)]
-        PARS += [dict(id=x["P"]["parlament_id"], ebene="Landtag " + x["P"]["name"], wp=x["P"]["wahlperiode"], IDX=x["IDX"], ORD=x["ORD"], stat=x["stat"]) for x in L_AKT]
+        PARS = [dict(id=PDIR, ebene=("Bundestag" if BUND_E else "Landtag " + PARL["name"]), wp=PARL["wahlperiode"], IDX=IDX, ORD=ORD, stat=stat, std=STD, month=MONTH)]
+        PARS += [dict(id=x["P"]["parlament_id"], ebene="Landtag " + x["P"]["name"], wp=x["P"]["wahlperiode"], IDX=x["IDX"], ORD=x["ORD"], stat=x["stat"], std=x["std"], month=x["month"]) for x in L_AKT]
         BASIS = "https://deliverpolitics.org/"
         tchips = "".join(f'<button type="button" data-p="{e(q["id"])}" aria-pressed="false">{e(q["ebene"])}</button>' for q in PARS)
         tgrup = ""
@@ -1971,8 +1982,8 @@ def lauf(MONTH, OUT, EXTERN):
             teile = "".join(f'<div class="kteil"><h2>{e(nm)}</h2><div class="kkz">{sk["rund"]} %</div><div class="kkb" aria-hidden="true"><i style="width:{sk["k"] / sk["n"] * 100:.1f}%"></i></div><p class="kkn">{sk["k"]} von {sk["n"]} Zusagen erfüllt</p></div>' for nm, sk in liste)
             daten = json.dumps([dict(partei=nm, pct=sk["rund"], k=sk["k"], n=sk["n"]) for nm, sk in liste], ensure_ascii=False)
             url = f'{BASIS}{q["id"]}/'
-            return (f'<article class="kkarte{" beide" if len(liste) > 1 else ""}" data-datei="{e(datei)}" data-ebene="{e(q["ebene"])} · {q["wp"]}. Wahlperiode" data-stand="{STD}" data-parteien="{e(daten)}" data-url="{e(url)}">'
-                    f'<span class="kkl">{e(q["ebene"])} · {q["wp"]}. Wahlperiode · Stand {STD}</span><div class="kteile">{teile}</div>'
+            return (f'<article class="kkarte{" beide" if len(liste) > 1 else ""}" data-datei="{e(datei)}" data-ebene="{e(q["ebene"])} · {q["wp"]}. Wahlperiode" data-stand="{q["std"]}" data-parteien="{e(daten)}" data-url="{e(url)}">'
+                    f'<span class="kkl">{e(q["ebene"])} · {q["wp"]}. Wahlperiode · Stand {q["std"]}</span><div class="kteile">{teile}</div>'
                     f'<p class="kkq">Quelle: DeliverPolitics. Gezählt wird der Anteil der Zusagen, die nach geltendem Recht erfüllt sind.</p><p class="kzitat">{e(zit)}</p><div class="ktools"></div></article>')
         for q in PARS:
             url = f'{BASIS}{q["id"]}/'
@@ -1980,11 +1991,11 @@ def lauf(MONTH, OUT, EXTERN):
             lst = [(q["IDX"][k_]["name"], q["stat"][k_]) for k_ in q["ORD"]]
             slug = lambda t: re.sub("[^a-z0-9]+", "-", t.lower()).strip("-")
             kopf = f'{q["ebene"]}, {q["wp"]}. Wahlperiode'
-            zit2 = f'Stand {STD} ({kopf}): ' + "; ".join(f'{nm} {sk["k"]} von {sk["n"]} Zusagen erfüllt ({sk["rund"]} %)' for nm, sk in lst) + f'. {fuss}'
-            karten = tkarte(q, lst, "", zit2, f'deliverpolitics-{q["id"]}-beide-{MONTH}.png')
+            zit2 = f'Stand {q["std"]} ({kopf}): ' + "; ".join(f'{nm} {sk["k"]} von {sk["n"]} Zusagen erfüllt ({sk["rund"]} %)' for nm, sk in lst) + f'. {fuss}'
+            karten = tkarte(q, lst, "", zit2, f'deliverpolitics-{q["id"]}-beide-{q["month"]}.png')
             for nm, sk in lst:
-                zit = f'Stand {STD}: {sk["k"]} von {sk["n"]} Zusagen aus dem Wahlprogramm der {GEN.get(nm, nm)} sind erfüllt ({sk["rund"]} %, {kopf}). {fuss}'
-                karten += tkarte(q, [(nm, sk)], "", zit, f'deliverpolitics-{q["id"]}-{slug(nm)}-{MONTH}.png')
+                zit = f'Stand {q["std"]}: {sk["k"]} von {sk["n"]} Zusagen aus dem Wahlprogramm der {GEN.get(nm, nm)} sind erfüllt ({sk["rund"]} %, {kopf}). {fuss}'
+                karten += tkarte(q, [(nm, sk)], "", zit, f'deliverpolitics-{q["id"]}-{slug(nm)}-{q["month"]}.png')
             tgrup += f'<div class="tpar" data-p="{e(q["id"])}"><div class="kgrid">{karten}</div></div>'
         kbody = f"""<section class="khead" style="grid-template-columns:1fr"><div class="kh1"><h1 class="h48">Zahlen zum Teilen</h1>
 <p class="lead" style="margin:0">Fertige Karten zum Weitergeben, mit beiden Parteien nebeneinander oder einzeln. Auf jeder stehen Stichtag, Quelle und Zahl der Zusagen. Den Text kannst du kopieren, die Karte als Bild speichern.</p></div></section>
@@ -2347,7 +2358,7 @@ def lauf(MONTH, OUT, EXTERN):
     def beschreibung(rel_, h):
         st_ = f"Stand {STD}"
         if rel_ == "index.html":
-            land_ = "".join(f"; {x_['P']['name']}: " + ", ".join(f"{x_['IDX'][q]['name']} {x_['stat'][q]['rund']} %" for q in x_["ORD"]) for x_ in EXTERN)
+            land_ = "".join(f"; {x_['P']['name']} (Stand {x_['std']}): " + ", ".join(f"{x_['IDX'][q]['name']} {x_['stat'][q]['rund']} %" for q in x_["ORD"]) for x_ in EXTERN)
             return (f"Versprochen. Gehalten? Delivery Index ({st_}) – Bund: {gw}{land_} der Zusagen aus dem eigenen Wahlprogramm erfüllt – jede Zusage gegen geltendes Recht geprüft."
                     if EXTERN else f"Versprochen. Gehalten? Delivery Index ({st_}): {gw} der Zusagen aus dem eigenen Wahlprogramm erfüllt – jede Zusage gegen geltendes Recht geprüft.")
         if rel_ == f"{PDIR}/index.html":
@@ -2403,7 +2414,7 @@ def lauf(MONTH, OUT, EXTERN):
         if not KERN and os.path.exists(os.path.join(OUT, PDIR, "kernversprechen.html")): os.remove(os.path.join(OUT, PDIR, "kernversprechen.html"))
         if fehlende_pdf: print("Hinweis – Programmkopien nicht im Build enthalten:", ", ".join(fehlende_pdf))
         return dict(P=PARL, dir=OUT, IDX=dict(IDX), ORD=list(ORD), stat=stat, monat=sorted(changes.get(MONTH, [])), start=months[0],
-                    teile=ST_TEILE, pmeta=PMETA, wpz=WPZ, neu=len(NEU_MONAT), spot=spot)
+                    teile=ST_TEILE, pmeta=PMETA, wpz=WPZ, neu=len(NEU_MONAT), spot=spot, std=STD, month=MONTH)
     for x in EXTERN:  # Ordner der weiteren Parlamente übernehmen
         shutil.copytree(x["dir"], OUT, dirs_exist_ok=True); shutil.rmtree(x["dir"])
     PRIO9 = {f"{PDIR}/index.html"} | {x["P"]["parlament_id"] + "/index.html" for x in EXTERN}
@@ -2431,17 +2442,21 @@ def lauf(MONTH, OUT, EXTERN):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--stand", required=True); ap.add_argument("--out", required=True)
+    ap.add_argument("--stichtag", default="", help="Parlament=JJJJ-MM-TT: Stichtag abweichend vom Monatsende (Monat = --stand bzw. --stand-parlament)")
+    ap.add_argument("--stand-parlament", default="", help="Parlament=JJJJ-MM: Stand-Monat nur für dieses Parlament")
     ap.add_argument("--vorschau", default="", help="Kennungen von Parlamenten „in Vorbereitung“, die nur für diesen Lauf wie „aktiv“ erzeugt werden (Vorschau, nicht veröffentlichen)")
     a = ap.parse_args()
     for P in PARLAMENTE:
         if P["parlament_id"] in a.vorschau.split(","): P["status"] = "aktiv"
+    STAND_P = dict(x.split("=") for x in a.stand_parlament.split(",") if x)
+    STICHTAG_UEBER.update(dict(x.split("=") for x in a.stichtag.split(",") if x))
     if os.path.abspath(a.out).startswith(BASE + os.sep) or os.path.abspath(a.out) == BASE:
         ap.error("--out muss außerhalb des Repo-Ordners liegen (der Zielordner wird gelöscht).")
     # Weitere Parlamente (Status „aktiv“ in parlamente.csv) zuerst: ihre Kennzahlen braucht der Hauptlauf für die gemeinsamen Seiten.
     extern = []
     for P in PARLAMENTE:
         if P is not HP and P["status"] == "aktiv":
-            setze(P); extern.append(lauf(a.stand, a.out.rstrip("/") + "._" + P["parlament_id"], []))
+            setze(P); extern.append(lauf(STAND_P.get(P["parlament_id"], a.stand), a.out.rstrip("/") + "._" + P["parlament_id"], []))
     setze(HP); lauf(a.stand, a.out, extern)
 
 if __name__ == "__main__":
