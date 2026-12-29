@@ -124,14 +124,19 @@ def proglink(cfg, rel="", satz=False):
 # Flaggen nur für veröffentlichte Parlamente (Entscheidung 12.11.2026); jedes weitere Land bekommt seine Flagge bei Veröffentlichung.
 # Vor jeder neuen Flagge gegen das amtliche Muster des Landes prüfen (Gesetz und Anlage): Streifen und Farben, Wappen (Position, Größe), Seitenverhältnis.
 # Belegt: Bundesflagge 3:5 (Anordnung über die deutschen Flaggen 1996, I Nr. 1). BW: schwarz-gold, Landesflagge ohne Wappen. RLP: laut Wappen- und Flaggengesetz § 3 Abs. 1
-# schwarz-rot-gold MIT Landeswappen oben an der Stange (noch nicht umgesetzt, Wappen-Nutzung klären). Seitenverhältnis BW/RLP: amtlich noch nicht belegt.
-FLAGGEN = {"bund-21": ("Bundesflagge", ["#000000", "#DD0000", "#FFCE00"]),
-           "baden-wuerttemberg-18": ("Landesflagge Baden-Württemberg", ["#000000", "#FFCE00"]),
-           "rheinland-pfalz-19": ("Landesflagge Rheinland-Pfalz", ["#000000", "#DD0000", "#FFCE00"])}
+# schwarz-rot-gold MIT Landeswappen oben an der Stange. Das Wappen wird erst gezeigt, wenn die Nutzung geklärt ist (siehe unten). Seitenverhältnis BW/RLP: amtlich nicht belegt.
+# Dritter Eintrag: Kürzel, wenn die amtliche Flagge ein Wappen trägt, das hier nicht ohne Genehmigung gezeigt wird. Dann erscheint statt der (sonst falschen) Flagge
+# ein Feld gleicher Größe mit dem Kürzel. Gilt für jedes Land, dessen Flagge ein Wappen enthält (RLP; ggf. Berlin).
+# Seitenverhältnis 5:3 gilt amtlich nur für den Bund; für BW ist im Landeshoheitszeichengesetz (Entwurf 2020) kein festes Verhältnis genannt, 5:3 ist dort eine Annahme.
+FLAGGEN = {"bund-21": ("Bundesflagge", ["#000000", "#DD0000", "#FFCE00"], None),
+           "baden-wuerttemberg-18": ("Landesflagge Baden-Württemberg", ["#000000", "#FFCE00"], None),
+           "rheinland-pfalz-19": ("Rheinland-Pfalz (Kürzel RP; die Landesflagge trägt das Landeswappen)", None, "RP")}
 def flagge(pid, kl=""):
-    """Flagge als waagerechte Streifen (ohne Bilddatei); leer, wenn für das Parlament keine hinterlegt ist."""
+    """Flagge als waagerechte Streifen (ohne Bilddatei) oder, wenn sie ein Wappen trägt, Kürzel-Feld; leer, wenn für das Parlament nichts hinterlegt ist."""
     if pid not in FLAGGEN: return ""
-    lab, farben = FLAGGEN[pid]
+    lab, farben, kz = FLAGGEN[pid]
+    if kz:
+        return f'<span class="flagge kz{" " + kl if kl else ""}" role="img" aria-label="{e(lab)}"><span aria-hidden="true">{e(kz)}</span></span>'
     return (f'<span class="flagge{" " + kl if kl else ""}" role="img" aria-label="{e(lab)}">'
             + "".join(f'<span style="background:{f}"></span>' for f in farben) + '</span>')
 def _icon(pfade, g=28, sw=1.6):
@@ -964,7 +969,7 @@ a.vrow:hover{background:#FAFBFB;color:var(--ink)}a.vrow:hover>span:first-child{t
 .kzeile{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 16px}
 .kz1{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.kz1 .ebene{align-self:center}
 .kname{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:24px;font-weight:700;color:var(--ink);text-decoration:none}.kname:hover{text-decoration:underline}
-.kstand{font-size:14px;color:var(--ink2)}.flagge.xs{width:36px}
+.kstand{font-size:14px;color:var(--ink2)}.flagge.xs{width:36px}.flagge.kz{align-items:center;justify-content:center;background:#1a1a1a;border-color:#1a1a1a;color:#fff;font:700 18px/1 var(--sans, system-ui, sans-serif);letter-spacing:.04em}.flagge.kz.kl{font-size:15px}.flagge.kz.gr{font-size:20px}.flagge.kz.xs{font-size:12px}.flagge.kz span{flex:none}
 .seite>.pfad{padding:24px 0 0}.seite{padding-bottom:64px}
 .h48{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-weight:700;font-size:48px;line-height:1.08;margin:0}
 .lab{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
