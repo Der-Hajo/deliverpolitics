@@ -130,7 +130,10 @@ def proglink(cfg, rel="", satz=False):
 # Seitenverhältnis 5:3 gilt amtlich nur für den Bund; für BW ist im Landeshoheitszeichengesetz (Entwurf 2020) kein festes Verhältnis genannt, 5:3 ist dort eine Annahme.
 FLAGGEN = {"bund-21": ("Bundesflagge", ["#000000", "#DD0000", "#FFCE00"], None),
            "baden-wuerttemberg-18": ("Landesflagge Baden-Württemberg", ["#000000", "#FFCE00"], None),
-           "rheinland-pfalz-19": ("Rheinland-Pfalz (Kürzel RP; die Landesflagge trägt das Landeswappen)", None, "RP")}
+           "rheinland-pfalz-19": ("Rheinland-Pfalz (Kürzel RP; die Landesflagge trägt das Landeswappen)", None, "RP"),
+           # Sachsen-Anhalt: Landesflagge aus zwei Längsstreifen Gelb und Schwarz, ohne Wappen (§ 2 Abs. 1 Hoheitszeichengesetz LSA, Landesverfassung Art. 1 Abs. 2); das Wappen führt nur die Landesdienstflagge (§ 2 Abs. 2).
+           # Gelb oben, Schwarz unten (Flaggenlexika; die Anlage zum Gesetz war nicht lesbar). Seitenverhältnis amtlich nicht belegt, 5:3 ist eine Annahme.
+           "sachsen-anhalt-9": ("Landesflagge Sachsen-Anhalt", ["#FFCE00", "#000000"], None)}
 def flagge(pid, kl=""):
     """Flagge als waagerechte Streifen (ohne Bilddatei) oder, wenn sie ein Wappen trägt, Kürzel-Feld; leer, wenn für das Parlament nichts hinterlegt ist."""
     if pid not in FLAGGEN: return ""
@@ -1334,10 +1337,12 @@ def befund_bild(ziel, b, punkte, idx, fmt):
     im.save(ziel, optimize=True)
     return True
 
+STICHTAG_UEBER = {}   # Parlament -> abweichender Stichtag (JJJJ-MM-TT), z. B. für ein neu aufgenommenes Land mit Stand mitten im Monat
+
 def lauf(MONTH, OUT, EXTERN):
     """Erzeugt die Seiten des eingestellten Parlaments. Hauptlauf (Bund): ganze Website; EXTERN = Ergebnisse der übrigen Parlamente.
     Lauf für ein weiteres Parlament: nur dessen Ordner; gibt Kennzahlen für Startseite, Länderseite und Methodik zurück."""
-    ST = f"{MONTH}-{calendar.monthrange(int(MONTH[:4]), int(MONTH[5:]))[1]:02d}"; STD = de(ST)
+    ST = STICHTAG_UEBER.get(PDIR) or f"{MONTH}-{calendar.monthrange(int(MONTH[:4]), int(MONTH[5:]))[1]:02d}"; STD = de(ST)
     if os.path.exists(OUT): shutil.rmtree(OUT)
     for sub in ("assets", "vorhaben", "daten", "programme"): os.makedirs(os.path.join(OUT, sub))
     fehlende_pdf = []
@@ -1402,7 +1407,7 @@ def lauf(MONTH, OUT, EXTERN):
     def zust_hinweis(tid, offen=False):
         z = ZUST.get(tid)
         if not z or z["zustaendigkeit"] == "Land": return ""
-        bund = not tid.startswith(("RP-", "BW-"))   # Bundestag: eigene Ebene ist der Bund (E41 Nr. 6)
+        bund = not tid.startswith(("RP-", "BW-", "ST-"))   # Bundestag: eigene Ebene ist der Bund (E41 Nr. 6)
         eig, andere = ("Bund", "EU oder Länder") if bund else ("Land", "Bund oder EU")
         kopf = f"{eig} und {andere} gemeinsam." if z["zustaendigkeit"] == "gemeinsam" else f"Allein {andere}."
         nz = ""
@@ -1410,6 +1415,11 @@ def lauf(MONTH, OUT, EXTERN):
             nz = (f' <b>Nicht erfüllbar:</b> Darüber entscheidet nach geltendem Recht allein {andere.replace("EU oder Länder", "die EU oder die Länder").replace("Bund oder EU", "der Bund oder die EU")}. '
                   f'Die {"Bundesregierung" if bund else "Landesregierung"} kann es nicht selbst beschließen, nur {"im Rat" if bund else "im Bundesrat"} darauf hinwirken. Beschließt die zuständige Ebene es doch, zählt die Zusage als erfüllt.')
         return f'<div><span class="lab">Wer entscheidet?</span><span>{kopf} {e(z["rechtsgrundlage"])}.{nz} Der Status wird nach dem Prüfmaßstab bestimmt; die Zuständigkeit ändert ihn nicht.</span></div>'
+    # Hinweis zum Stand für ein Land, dessen Regierung erst kurz im Amt ist (Sachsen-Anhalt: Amtsantritt 08.12.2026)
+    STANDNOTE = {"sachsen-anhalt-9": "Die Landesregierung ist erst seit dem 08.12.2026 im Amt, am Stichtag also drei Wochen. Fristen laufen ab diesem Tag (E21). "
+                                     "Dass fast alle Zusagen ohne Beleg sind, liegt daran, dass in dieser Zeit kaum Rechtsakte entstanden sind. Erlasse, Richtlinien und Verordnungen seit dem 08.12.2026 "
+                                     "konnten nicht vollständig geprüft werden, weil die Amtsblätter des Landes nicht lesbar waren. Jeder Eintrag „kein Beleg“ gilt unter diesem Vorbehalt."}.get(PDIR, "")
+    STANDNOTE_H = f'<p class="note" style="margin:10px 0 0;max-width:76ch"><b>Zum Stand:</b> {e(STANDNOTE)}</p>' if STANDNOTE else ""
     stat = {}; BELEG = {}
     # beste amtliche Quelle je Teilzusage (für den Link am Beleg)
     RANG = {"bgbl": 0, "drucksache": 1, "amtlich": 2}
@@ -1731,7 +1741,7 @@ def lauf(MONTH, OUT, EXTERN):
                                     "Die Kapitel " + ", ".join(f"„{e(i['title_de'])}“" for i in aus) + " enthalten keine wertbare Zusage und sind deshalb nicht aufgeführt. "))
         body = f"""<section class="khead">
 <div class="kh1"><h1 class="h48">{e(cfg['name'])}: alle Zusagen</h1>
-<p class="lead18">Das vollständige {e(cfg['prog'])}, zerlegt in {s['n']} überprüfbare Zusagen aus {len(akt)} Kapiteln.</p>
+<p class="lead18">Das vollständige {e(cfg['prog'])}, zerlegt in {s['n']} überprüfbare Zusagen aus {len(akt)} Kapiteln.</p>{STANDNOTE_H}
 <span class="plinks"><a class="mehr" href="{cfg['pdf']}">{PWORT[p]} {e(PGEN[p])} (Kopie als PDF) →</a>{f'<a href="{e(cfg["url"])}" rel="noopener">Original bei {e(cfg["url_label"])} ↗</a>' if cfg["url"] else ""}</span></div>
 <article class="pcard"><div class="pc1"><span class="lab">Gesamtprogramm</span><span>{delta(p)}</span></div>
 <div class="pc2"><span class="pz">{s['rund']} %</span><span class="pv">{s['k']} von {s['n']} Zusagen erfüllt<br>Stand {STD}</span></div>
@@ -1751,11 +1761,12 @@ def lauf(MONTH, OUT, EXTERN):
     # ---------- Übersicht des Parlaments
     # Hinweis, warum es (noch) keinen Index Kernversprechen gibt: je Parlament eigener Grund (BW: Programme ohne Kurzfassung; RLP: Programme haben zusammenfassende Abschnitte, noch nicht ausgewertet)
     _KGRUND = {"baden-wuerttemberg-18": "Für Baden-Württemberg gibt es nur den Index Gesamtprogramm. Die Wahlprogramme enthalten keine Kurzfassung, aus der sich Kernversprechen ergeben",
+               "sachsen-anhalt-9": "Für Sachsen-Anhalt gibt es nur den Index Gesamtprogramm. Das Regierungsprogramm fasst sich nicht selbst zusammen, ein eigener Wert für Kernversprechen wird deshalb nicht ausgewiesen",
                }
     PNOTE = "" if KERN else (f'<p class="note" style="margin-top:14px">'
                              f'{_KGRUND.get(PDIR, "Für " + PARL["name"] + " sind die Kernversprechen noch nicht ausgewertet; bisher gibt es nur den Index Gesamtprogramm")} (<a href="methodik.html#e36">E36</a>).</p>')
     # Programmgrundlage auf der Übersicht eines Landesparlaments: Programme mit Link und PDF-Kopie, darunter der Hinweis zu Absichtssätzen
-    PGRUND = "" if HAUPT else (f'<section id="programmgrundlage" class="abs"><h2 class="h34">Programmgrundlage</h2>'
+    PGRUND = "" if HAUPT else (f'<section id="programmgrundlage" class="abs"><h2 class="h34">Programmgrundlage</h2>{STANDNOTE_H}'
                                f'<ul style="font-size:15px;color:var(--ink2);margin:0;padding-left:18px">'
                                + "".join(f"<li style='margin-bottom:6px'>{e(IDX[q]['name'])}: {proglink(IDX[q])}. {e(IDX[q]['basis'])}</li>" for q in ORD)
                                + f'</ul>{PNOTE}<div class="plain" style="margin-top:6px;max-width:76ch"><h3 class="serif" style="font-size:20px">Warum manche konkreten Vorhaben nicht zählen</h3>{w_hinweis(PDIR)}'
@@ -2431,17 +2442,21 @@ def lauf(MONTH, OUT, EXTERN):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--stand", required=True); ap.add_argument("--out", required=True)
+    ap.add_argument("--stichtag", default="", help="Parlament=JJJJ-MM-TT: Stichtag abweichend vom Monatsende (Monat = --stand bzw. --stand-parlament)")
+    ap.add_argument("--stand-parlament", default="", help="Parlament=JJJJ-MM: Stand-Monat nur für dieses Parlament")
     ap.add_argument("--vorschau", default="", help="Kennungen von Parlamenten „in Vorbereitung“, die nur für diesen Lauf wie „aktiv“ erzeugt werden (Vorschau, nicht veröffentlichen)")
     a = ap.parse_args()
     for P in PARLAMENTE:
         if P["parlament_id"] in a.vorschau.split(","): P["status"] = "aktiv"
+    STAND_P = dict(x.split("=") for x in a.stand_parlament.split(",") if x)
+    STICHTAG_UEBER.update(dict(x.split("=") for x in a.stichtag.split(",") if x))
     if os.path.abspath(a.out).startswith(BASE + os.sep) or os.path.abspath(a.out) == BASE:
         ap.error("--out muss außerhalb des Repo-Ordners liegen (der Zielordner wird gelöscht).")
     # Weitere Parlamente (Status „aktiv“ in parlamente.csv) zuerst: ihre Kennzahlen braucht der Hauptlauf für die gemeinsamen Seiten.
     extern = []
     for P in PARLAMENTE:
         if P is not HP and P["status"] == "aktiv":
-            setze(P); extern.append(lauf(a.stand, a.out.rstrip("/") + "._" + P["parlament_id"], []))
+            setze(P); extern.append(lauf(STAND_P.get(P["parlament_id"], a.stand), a.out.rstrip("/") + "._" + P["parlament_id"], []))
     setze(HP); lauf(a.stand, a.out, extern)
 
 if __name__ == "__main__":
