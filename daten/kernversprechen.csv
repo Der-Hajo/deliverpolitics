@@ -81,3 +81,105 @@ KV-SPD-02,DE-BT21-SPD-KERN,"S. 5, 66",Einkommensteuer-Entlastung für Gering- un
 KV-SPD-03,DE-BT21-SPD-KERN,"S. 5, 66",Mehrwertsteuer auf Lebensmittel auf 5 %,SPD-07-T11
 KV-SPD-04,DE-BT21-SPD-KERN,"S. 5, 66",„Made in Germany“-Bonus,SPD-01-T8
 KV-SPD-05,DE-BT21-SPD-KERN,S. 66,Deutschlandfonds einrichten,SPD-01-T7
+KV-RPCDU-01,DE-RP19-CDU-KERN,S. 6,"verpflichtende Sprachstandserhebung mit viereinhalb Jahren, mit Beginn des kommenden Schuljahres",RP-CDU-01a-T2
+KV-RPCDU-02,DE-RP19-CDU-KERN,S. 6,letztes Kita-Jahr verbindlich machen (Vorschuljahr),RP-CDU-01a-T1
+KV-RPCDU-03,DE-RP19-CDU-KERN,S. 6,zusätzliche Assistenz- und Teamkräfte in Kitas,RP-CDU-01a-T5
+KV-RPCDU-04,DE-RP19-CDU-KERN,S. 6,landesweite Grundschul-Garantie: Unterricht Montag bis Freitag von 8 bis 14 Uhr ohne Ausfall,RP-CDU-01b-T1
+KV-RPCDU-05,DE-RP19-CDU-KERN,S. 6,"kostenloses, gesundes Mittagessen für jedes Grundschulkind",RP-CDU-01b-T2
+KV-RPCDU-06,DE-RP19-CDU-KERN,S. 6,Hausaufgaben in der Schule erledigen (Hausaufgabenbetreuung in der Grundschule),RP-CDU-01b-T3
+KV-RPCDU-07,DE-RP19-CDU-KERN,S. 6,Schwimm-Offensive mit verbindlichem und verlässlich durchgeführtem Schwimmunterricht in der Grundschule,RP-CDU-01b-T5
+KV-RPCDU-08,DE-RP19-CDU-KERN,S. 6,Meisterausbildung kostenlos,RP-CDU-01c-T1
+KV-RPCDU-09,DE-RP19-CDU-KERN,S. 6,Berufsorientierung ab Klasse 7 durch zwei weitere verpflichtende Praktika an allen weiterführenden Schulen,RP-CDU-01c-T2
+KV-RPCDU-10,DE-RP19-CDU-KERN,S. 6,"keine neuen Steuern, Abgaben oder Steuererhöhungen in Rheinland-Pfalz",RP-CDU-02a-T1
+KV-RPCDU-11,DE-RP19-CDU-KERN,S. 7,in vielen Fällen von der Genehmigungspflicht zur Anzeigepflicht wechseln,RP-CDU-02b-T5
+KV-RPCDU-12,DE-RP19-CDU-KERN,S. 7,"Genehmigungsfiktion: Antrag gilt als genehmigt, wenn die Behörde nicht fristgerecht entscheidet",RP-CDU-02b-T6
+KV-RPCDU-13,DE-RP19-CDU-KERN,S. 7,Landesbetrieb Mobilität (LBM) personell und organisatorisch stärken,RP-CDU-02d-T3
+KV-RPCDU-14,DE-RP19-CDU-KERN,S. 7,Baustellenmanagement des LBM länderübergreifend koordinieren,RP-CDU-02d-T4
+KV-RPCDU-15,DE-RP19-CDU-KERN,S. 7,Landesbetrieb Liegenschafts- und Baubetreuung (LBB) gezielt stärken,RP-CDU-02d-T5
+KV-RPCDU-16,DE-RP19-CDU-KERN,S. 7,"Ausbau von Gigabit- und 5G-Netzen im ganzen Land beschleunigen, flächendeckend",RP-CDU-02d-T8
+KV-RPCDU-17,DE-RP19-CDU-KERN,S. 7,dauerhaft hohe Einstellungszahlen bei der Polizei,RP-CDU-03a-T1
+KV-RPCDU-18,DE-RP19-CDU-KERN,S. 7,Regelbeförderungen in den Besoldungsgruppen A 10 und A 11 einführen,RP-CDU-03a-T3
+KV-RPCDU-19,DE-RP19-CDU-KERN,S. 7,"Polizei-, Feuerwehr- und Justizvollzugszulage auf das Niveau des Bundes anheben",RP-CDU-03a-T5
+KV-RPCDU-20,DE-RP19-CDU-KERN,S. 7,"Polizei-, Feuerwehr- und Justizvollzugszulage ruhegehaltsfähig machen",RP-CDU-03a-T6
+KV-RPCDU-21,DE-RP19-CDU-KERN,S. 7,"Sicherheitsrat des Landes einrichten (Landesregierung, Sicherheitsbehörden, Zivilschutz, kommunale Spitzenverbände, Landeskommando der Bundeswehr)",RP-CDU-03c-T1
+KV-RPCDU-22,DE-RP19-CDU-KERN,S. 7,Mittelausschüttung an die Kommunen auf insgesamt 90 % der Feuerschutzsteuer erhöhen,RP-CDU-03e-T4
+KV-RPCDU-23,DE-RP19-CDU-KERN,S. 7,"Dankesprämie zu den Feuerwehr-Ehrenzeichen: 250 € (Silber, 25 Jahre), 350 € (Gold, 35 Jahre), 450 € (45 Jahre)",RP-CDU-03e-T6
+KV-RPCDU-24,DE-RP19-CDU-KERN,S. 7,"Fahrerlaubnis Klasse B und C für alle Feuerwehrangehörigen pauschal mit je 500 € Landesmitteln fördern, bei Verpflichtung zu mindestens 10 Jahren aktivem Dienst",RP-CDU-03e-T8
+KV-RPCDU-25,DE-RP19-CDU-KERN,S. 8,"Asylsuchende bleiben bis zum Abschluss ihres Verfahrens in den Erstaufnahmeeinrichtungen; nur wer eine Bleibeperspektive hat, wird auf die Kommunen verteilt",RP-CDU-04a-T1
+KV-RPCDU-26,DE-RP19-CDU-KERN,S. 8,Rückführungen unmittelbar aus Landeseinrichtungen durchführen,RP-CDU-04a-T2
+KV-RPCDU-27,DE-RP19-CDU-KERN,S. 8,"kriminelle ausreisepflichtige Personen kommen in einen Ausreisearrest, nicht in die Kommunen",RP-CDU-04a-T3
+KV-RPCDU-28,DE-RP19-CDU-KERN,S. 8,"zentrale Ausländerbehörde bei der ADD als Single Point of Contact: bündelt alle ausländerrechtlichen Verfahren, koordiniert Abschiebungen",RP-CDU-04a-T4
+KV-RPCDU-29,DE-RP19-CDU-KERN,S. 8,Integrations- und Sprachkurse ab dem ersten Tag verpflichtend,RP-CDU-04b-T1
+KV-RPCDU-30,DE-RP19-CDU-KERN,S. 8,"verpflichtende Orientierungskurse zu Demokratie, Gleichberechtigung und freiheitlichen Werten",RP-CDU-04b-T2
+KV-RPCDU-31,DE-RP19-CDU-KERN,S. 8,"Zahl der Medizinstudienplätze auf 650 erhöhen, mindestens 200 zusätzliche Vollstudienplätze",RP-CDU-05a-T1
+KV-RPCDU-32,DE-RP19-CDU-KERN,S. 8,eigenanteilfreie Finanzierung für sektorenübergreifende Praxiskliniken der Kommunen,RP-CDU-05a-T3
+KV-RPCDU-33,DE-RP19-CDU-KERN,S. 8,Terminservicestellen stärken und digitale Terminvermittlung ausbauen,RP-CDU-05a-T4
+KV-RPCDU-34,DE-RP19-CDU-KERN,S. 8,"Landesprogramm „Start, Stay & Comeback“",RP-CDU-05a-T6
+KV-RPCDU-35,DE-RP19-CDU-KERN,S. 8,"bis 2030 alle stationären, ambulanten und rettungsdienstlichen Akteure digital vernetzen",RP-CDU-05a-T10
+KV-RPCDU-36,DE-RP19-CDU-KERN,S. 8,Nachtsichtgeräte und automatische Hinderniserkennung werden Standard in der Luftrettung,RP-CDU-05a-T9
+KV-RPCDU-37,DE-RP19-CDU-KERN,S. 8,Einsatzzeiten und Zahl der Hubschrauberstandorte der Luftrettung am tatsächlichen Bedarf ausrichten,RP-CDU-05a-T8
+KV-RPCDU-38,DE-RP19-CDU-KERN,S. 8,"„Lebende Krankenhäuser-Fonds“ mit 150 Mio. € jährlich, um alle Kliniken zu erhalten, bis die Bundesreform greift",RP-CDU-05b-T1
+KV-RPCDU-39,DE-RP19-CDU-KERN,S. 8,mehr Tages- und Kurzzeitpflegeplätze fördern,RP-CDU-05c-T4
+KV-RPCDU-40,DE-RP19-CDU-KERN,S. 8,Förderung von Hebammenkreißsälen und Hebammenzentralen verbessern,RP-CDU-05a-T14
+KV-RPCDU-41,DE-RP19-CDU-KERN,S. 9,„Eigenheim-Zuschuss“: 10.000 € je Elternteil und 5.000 € je Kind unter 18 für die erste selbstgenutzte Immobilie,RP-CDU-06a-T5
+KV-RPCDU-42,DE-RP19-CDU-KERN,S. 9,Staatssekretär für Sport und Ehrenamt in der Staatskanzlei,RP-CDU-06e-T12
+KV-RPCDU-43,DE-RP19-CDU-KERN,S. 9,fester Ansprechpartner für Vereine und Ehrenamtliche in jedem Finanzamt,RP-CDU-06f-T1
+KV-RPCDU-44,DE-RP19-CDU-KERN,S. 9,"Versicherungs- und Haftungsschutz für Ehrenamtliche verbessern, landesweit einheitliche Standards",RP-CDU-06f-T3
+KV-RPCDU-45,DE-RP19-CDU-KERN,S. 9,Bewässerungszweckverbände ausbauen,RP-CDU-07a-T3
+KV-RPCDU-46,DE-RP19-CDU-KERN,S. 9,"eigene Marketingkampagne des Landes für Wein, Genuss- und Regionalprodukte",RP-CDU-07b-T1
+KV-RPCDU-47,DE-RP19-CDU-KERN,S. 9,Beantragung aller Förderprogramme für Landwirtschaft und Weinbau auf einer zentralen Plattform zusammenführen,RP-CDU-07a-T1
+KV-RPCDU-48,DE-RP19-CDU-KERN,S. 9,Erlass der Landesregierung zu Planwagen- und Funzelfahrten aufheben und rechtssichere Regeln schaffen,RP-CDU-07b-T7
+KV-RPCDU-49,DE-RP19-CDU-KERN,S. 9,Landesjagdgesetz (Fassung der Ampelregierung) ändern,RP-CDU-07c-T1
+KV-RPCDU-50,DE-RP19-CDU-KERN,S. 9,alle landesrechtlichen Voraussetzungen für ein aktives Wolfsmanagement schaffen,RP-CDU-07c-T2
+KV-RPCDU-51,DE-RP19-CDU-KERN,S. 10,"Klimaziele des Landesklimaschutzgesetzes an den Zielen des Bundes ausrichten (keine früheren Ziele, keine eigenen Sektorziele)",RP-CDU-08a-T1
+KV-RPCDU-52,DE-RP19-CDU-KERN,S. 10,Winterregen speichern und Grundwasserneubildung durch gesteuerte Versickerung verbessern,RP-CDU-08c-T4
+KV-RPCDU-53,DE-RP19-CDU-KERN,S. 10,verpflichtende Wasserverbände von Ober- und Unterliegern schaffen und vom Land finanziell und organisatorisch unterstützen,RP-CDU-08c-T3
+KV-RPCDU-54,DE-RP19-CDU-KERN,S. 10,"Waldbrandschutz verbessern: Waldbrandschutzstreifen, Brandschneisen und zusätzliche Löschwasserteiche als neuer Standard",RP-CDU-08d-T3
+KV-RPCDU-55,DE-RP19-CDU-KERN,S. 10,Unterstützung für private und kommunale Waldeigentümer beim Waldumbau zu klimastabilen Mischwäldern,RP-CDU-08d-T2
+KV-RPCDU-56,DE-RP19-CDU-KERN,S. 10,grundlegende Reform des Kommunalen Finanzausgleichs: mehr allgemeine Finanzzuweisungen statt kleinteiliger Förderprogramme,RP-CDU-09-T1
+KV-RPCDU-57,DE-RP19-CDU-KERN,S. 10,verbindliche Konnexitätsprüfung für Landesgesetze,RP-CDU-09-T4
+KV-RPCDU-58,DE-RP19-CDU-KERN,S. 10,Gesetzesfolgenabschätzung für Landesgesetze,RP-CDU-09-T5
+KV-RPCDU-59,DE-RP19-CDU-KERN,S. 10,Straßenausbaubeiträge endgültig abschaffen,RP-CDU-09-T6
+KV-RPCDU-60,DE-RP19-CDU-KERN,S. 10,Finanzierung des kommunalen Straßenausbaus aus allgemeinen Landesmitteln über eine dauerhafte Investitionskostenpauschale außerhalb des Kommunalen Finanzausgleichs,RP-CDU-09-T7
+KV-RPCDU-61,DE-RP19-CDU-KERN,S. 11,"eigener rheinland-pfälzischer Infrastrukturfonds, gespeist aus Haushaltsrücklagen und laufenden Mitteln, zusätzlich zum Sondervermögen des Bundes",RP-CDU-10a-T1
+KV-RPCDU-62,DE-RP19-CDU-KERN,S. 11,Genehmigungsstellen digitalisieren,RP-CDU-10a-T3
+KV-RPCDU-63,DE-RP19-CDU-KERN,S. 11,Genehmigungsschritte parallel statt nacheinander,RP-CDU-11c-T3
+KV-RPCDU-64,DE-RP19-CDU-KERN,S. 11,bessere Taktung im Regionalverkehr,RP-CDU-10b-T2
+KV-RPCDU-65,DE-RP19-CDU-KERN,S. 11,"Planungskapazitäten im LBM für kommunale Radwegeprojekte schaffen, Fokus auf Radschnellwege",RP-CDU-10b-T9
+KV-RPCDU-66,DE-RP19-CDU-KERN,S. 11,Mobilitätspunkte für Umstiege zwischen Verkehrsmitteln schaffen,RP-CDU-10b-T5
+KV-RPCDU-67,DE-RP19-CDU-KERN,S. 11,On-Demand-Verkehre und datengesteuerte Mobilitätsangebote im ländlichen Raum ausbauen,RP-CDU-10b-T3
+KV-RPCDU-68,DE-RP19-CDU-KERN,S. 11,"Deutschlandticket für alle Schülerinnen und Schüler und alle Auszubildenden, vom Land finanziert, unabhängig vom Wohnort",RP-CDU-10b-T8
+KV-RPCDU-69,DE-RP19-CDU-KERN,S. 11,Digitalcheck für jedes neue Gesetz („Kein neues Gesetz ohne Digitalcheck!“),RP-CDU-11a-T1
+KV-RPCDU-70,DE-RP19-CDU-KERN,S. 11,Digitalisierung an einer Stelle in der Landesregierung bündeln (alle Digital- und Verwaltungsprojekte),RP-CDU-11a-T3
+KV-RPCDU-71,DE-RP19-CDU-KERN,S. 11,landesweites Bürokratiemeldeportal; Hinweise systematisch auswerten,RP-CDU-11a-T2
+KV-RPSPD-01,DE-RP19-SPD-KERN,S. 6,"Sozialraumbudget weiterentwickeln, auch für Schulen in herausfordernden Lagen",RP-SPD-01.02-T1
+KV-RPSPD-02,DE-RP19-SPD-KERN,S. 6,Kita-Sozialarbeit ausbauen,RP-SPD-01.02-T3
+KV-RPSPD-03,DE-RP19-SPD-KERN,S. 6,Pflichtfach Informatik einführen,RP-SPD-01.04-T1
+KV-RPSPD-04,DE-RP19-SPD-KERN,S. 6,allen Schulen auch künftig eine kostenfreie KI-Plattform zur Verfügung stellen,RP-SPD-01.04-T3
+KV-RPSPD-05,DE-RP19-SPD-KERN,S. 6,Kitas ab dem zweiten Lebensjahr bleiben beitragsfrei,RP-SPD-01.01-T4
+KV-RPSPD-06,DE-RP19-SPD-KERN,S. 6,"alle Schulbücher und Arbeitshefte kostenfrei (Lernmittelfreiheit), Entlastung bis zu 2.500 € je Familie",RP-SPD-01.03-T2
+KV-RPSPD-07,DE-RP19-SPD-KERN,S. 6,digitale Schulbücher ab Klasse 5 ergänzen das Angebot („digitales Bücherregal“),RP-SPD-01.03-T3
+KV-RPSPD-08,DE-RP19-SPD-KERN,S. 6,"Rheinland-Pfalz-Plan für Bildung, Klima und Infrastruktur umsetzen: rund 2,9 Mrd. € Bundesmittel direkt an die Kommunen plus 600 Mio. € zusätzliche Landesmittel, einfaches Verfahren mit Flexibilität der Kommunen (Regionalbudgets); Gesamtvolumen 5,4 Mrd. €",RP-SPD-09.03-T2
+KV-RPSPD-09,DE-RP19-SPD-KERN,S. 7,Ausbildung in Gesundheitsberufen durchgängig gebührenfrei,RP-SPD-03.04-T7
+KV-RPSPD-10,DE-RP19-SPD-KERN,S. 7,Aufstiegsbonus weiter stärken,RP-SPD-02.08-T3
+KV-RPSPD-11,DE-RP19-SPD-KERN,S. 7,Landestariftreuegesetz novellieren: öffentliche Aufträge und Förderungen grundsätzlich an Tariftreue knüpfen,RP-SPD-02.02-T1
+KV-RPSPD-12,DE-RP19-SPD-KERN,S. 8,Bürgerenergiegesetz: Gemeinden im Umkreis von drei Kilometern werden verpflichtend an den Gewinnen neuer Wind- und Solaranlagen beteiligt,RP-SPD-07.01-T1
+KV-RPSPD-13,DE-RP19-SPD-KERN,S. 8,Kneipenprogramm „Wir lassen die Kneipe im Dorf“: neues investives Landesprogramm für den Erhalt ländlicher Gastronomie und Dorftreffs,RP-SPD-09.06-T5
+KV-RPSPD-14,DE-RP19-SPD-KERN,S. 8,Führerschein-Zuschuss: Land übernimmt für alle Erstanmelderinnen und Erstanmelder unter 25 Jahren die Verwaltungs- und Prüfungsgebühren,RP-SPD-11.04-T2
+KV-RPSPD-15,DE-RP19-SPD-KERN,Zukunftsversprechen Nr. 2 (S. 10–12),"Pakt für mehr Verlässlichkeit in der frühkindlichen Bildung mit Kommunen und Trägern schließen (stabile Öffnungszeiten, ausreichendes Personal)",RP-SPD-01.01-T2
+KV-RPSPD-16,DE-RP19-SPD-KERN,Zukunftsversprechen Nr. 2 (S. 10–12),Sprachnetzwerk Kita von 350 auf 1.000 Sprach-Kitas ausbauen,RP-SPD-01.02-T4
+KV-RPSPD-17,DE-RP19-SPD-KERN,Zukunftsversprechen Nr. 3 (S. 10–12),"„Standortgesellschaft Rheinland-Pfalz“ als zentrale Anlaufstelle gründen (Ansiedlungsberatung, Fördermittel, Gründungsförderung aus einer Hand, mit der ISB)",RP-SPD-02.03-T1
+KV-RPSPD-18,DE-RP19-SPD-KERN,Zukunftsversprechen Nr. 3 (S. 10–12),Gewerbeflächen-Turbo: Turboflächen für Gewerbe und Industrie in allen Landesteilen entwickeln,RP-SPD-02.03-T2
+KV-RPSPD-19,DE-RP19-SPD-KERN,Zukunftsversprechen Nr. 3 (S. 10–12),Landesbürgschaften für Unternehmen in der Transformation stärken; Konzept unter Beteiligung des Transformationsrats,RP-SPD-02.01-T1
+KV-RPSPD-20,DE-RP19-SPD-KERN,Zukunftsversprechen Nr. 4 (S. 10–12),"Azubi-Wohnheimplätze ausbauen: mit Betrieben, Gewerkschaften, Kammern und Verbänden bedarfsgerechtes Wohnangebot für die Berufseinstiegsphase dort schaffen, wo der Bedarf am größten ist",RP-SPD-06.01-T5
+KV-RPSPD-21,DE-RP19-SPD-KERN,Zukunftsversprechen Nr. 4 (S. 10–12),Wohnheimangebot für Studierende an stark nachgefragten Hochschulstandorten ausbauen,RP-SPD-06.01-T6
+KV-RPSPD-22,DE-RP19-SPD-KERN,Zukunftsversprechen Nr. 4 (S. 10–12),Soziale Wohnraumförderung auf dem erhöhten Niveau fortführen: jährlich 350 Mio. € gemeinsam mit dem Bund,RP-SPD-06.01-T1
+KV-RPSPD-23,DE-RP19-SPD-KERN,Zukunftsversprechen Nr. 4 (S. 10–12),"Mietpreisbegrenzungsverordnung, Kappungsgrenzen-Verordnung und Zweckentfremdungsregeln in einer Mieterschutzverordnung bündeln",RP-SPD-06.01-T8
+KV-RPSPD-24,DE-RP19-SPD-KERN,Zukunftsversprechen Nr. 7 (S. 10–12),Hebammenbonus: Gründungszuschuss 1.000 € pro Jahr für die ersten fünf Jahre bei erstmaliger Selbstständigkeit in Rheinland-Pfalz nach dem Studium; gleicher Zuschuss beim Wiedereinstieg nach mehr als zwei Jahren Familienpause,RP-SPD-03.08-T1
+KV-RPSPD-25,DE-RP19-SPD-KERN,Zukunftsversprechen Nr. 7 (S. 10–12),"„Family Doctors“: neue Versorgungsmodelle, in denen Haus-, Kinder- und Frauenärzte unter einem Dach arbeiten",RP-SPD-03.08-T3
+KV-RPSPD-26,DE-RP19-SPD-KERN,Zukunftsversprechen Nr. 7 (S. 10–12),Telenotarzt-System ausbauen,RP-SPD-08.08-T3
+KV-RPSPD-27,DE-RP19-SPD-KERN,Zukunftsversprechen Nr. 7 (S. 10–12),Luftrettung mit Randzeitenerweiterungen weiterentwickeln (Rettungshubschrauber auch nachts einsatzbereit),RP-SPD-08.08-T7
+KV-RPSPD-28,DE-RP19-SPD-KERN,Zukunftsversprechen Nr. 7 (S. 10–12),"Regioklinik schaffen: ambulante und stationäre Angebote, Pflege und Beratung unter einem Dach für Alltagsnotfälle nachts und am Wochenende",RP-SPD-03.02-T2
+KV-RPSPD-29,DE-RP19-SPD-KERN,Zukunftsversprechen Nr. 8 (S. 10–12),"Zahl der Fachkräfte im Landesprogramm GemeindeschwesterPlus verdoppeln, auf über 100 Vollzeitstellen",RP-SPD-04.02-T3
+KV-RPSPD-30,DE-RP19-SPD-KERN,Zukunftsversprechen Nr. 8 (S. 10–12),regional organisierte Pflege-Pools als flexible Vertretungsteams,RP-SPD-03.04-T9
+KV-RPSPD-31,DE-RP19-SPD-KERN,Zukunftsversprechen Nr. 9 (S. 10–12),in den kommenden Jahren über 10.500 Polizistinnen und Polizisten im Dienst,RP-SPD-08.01-T4
