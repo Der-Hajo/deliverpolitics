@@ -136,7 +136,7 @@ def flagge(pid, kl=""):
     if pid not in FLAGGEN: return ""
     lab, farben, kz = FLAGGEN[pid]
     if kz:
-        return f'<span class="flagge kz{" " + kl if kl else ""}" role="img" aria-label="{e(lab)}"><span aria-hidden="true">{e(kz)}</span></span>'
+        return f'<span class="flagge kurz{" " + kl if kl else ""}" role="img" aria-label="{e(lab)}"><span aria-hidden="true">{e(kz)}</span></span>'
     return (f'<span class="flagge{" " + kl if kl else ""}" role="img" aria-label="{e(lab)}">'
             + "".join(f'<span style="background:{f}"></span>' for f in farben) + '</span>')
 def _icon(pfade, g=28, sw=1.6):
@@ -969,7 +969,7 @@ a.vrow:hover{background:#FAFBFB;color:var(--ink)}a.vrow:hover>span:first-child{t
 .kzeile{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 16px}
 .kz1{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.kz1 .ebene{align-self:center}
 .kname{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:24px;font-weight:700;color:var(--ink);text-decoration:none}.kname:hover{text-decoration:underline}
-.kstand{font-size:14px;color:var(--ink2)}.flagge.xs{width:36px}.flagge.kz{align-items:center;justify-content:center;background:#1a1a1a;border-color:#1a1a1a;color:#fff;font:700 18px/1 var(--sans, system-ui, sans-serif);letter-spacing:.04em}.flagge.kz.kl{font-size:15px}.flagge.kz.gr{font-size:20px}.flagge.kz.xs{font-size:12px}.flagge.kz span{flex:none}
+.kstand{font-size:14px;color:var(--ink2)}.flagge.xs{width:36px}.flagge.kurz{align-items:center;justify-content:center;background:#1a1a1a;border-color:#1a1a1a;color:#fff;font:700 18px/1 var(--sans, system-ui, sans-serif);letter-spacing:.04em}.flagge.kurz.kl{font-size:15px}.flagge.kurz.gr{font-size:20px}.flagge.kurz.xs{font-size:12px}.flagge.kurz span{flex:none}
 .seite>.pfad{padding:24px 0 0}.seite{padding-bottom:64px}
 .h48{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-weight:700;font-size:48px;line-height:1.08;margin:0}
 .lab{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
