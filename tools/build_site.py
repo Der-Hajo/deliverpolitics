@@ -1417,8 +1417,8 @@ def lauf(MONTH, OUT, EXTERN):
         return f'<div><span class="lab">Wer entscheidet?</span><span>{kopf} {e(z["rechtsgrundlage"])}.{nz} Der Status wird nach dem Prüfmaßstab bestimmt; die Zuständigkeit ändert ihn nicht.</span></div>'
     # Hinweis zum Stand für ein Land, dessen Regierung erst kurz im Amt ist (Sachsen-Anhalt: Amtsantritt 08.12.2026)
     STANDNOTE = {"sachsen-anhalt-9": "Die Landesregierung ist erst seit dem 08.12.2026 im Amt, am Stichtag also drei Wochen. Fristen laufen ab diesem Tag (E21). "
-                                     "Dass fast alle Zusagen ohne Beleg sind, liegt daran, dass in dieser Zeit kaum Rechtsakte entstanden sind. Erlasse, Richtlinien und Verordnungen seit dem 08.12.2026 "
-                                     "konnten nicht vollständig geprüft werden, weil die Amtsblätter des Landes nicht lesbar waren. Jeder Eintrag „kein Beleg“ gilt unter diesem Vorbehalt."}.get(PDIR, "")
+                                     "Dass fast alle Zusagen ohne Beleg sind, liegt daran, dass in dieser Zeit kaum Rechtsakte entstanden sind. Das amtliche Vorschriftenverzeichnis des Landes (Stand 28.12.2026) führt seit dem 08.12.2026 "
+                                     "noch keine Vorschrift der neuen Regierung; später veröffentlichte Erlasse werden nachgetragen. Jeder Eintrag „kein Beleg“ gilt für den Stand vom 29.12.2026."}.get(PDIR, "")
     STANDNOTE_H = f'<p class="note" style="margin:10px 0 0;max-width:76ch"><b>Zum Stand:</b> {e(STANDNOTE)}</p>' if STANDNOTE else ""
     stat = {}; BELEG = {}
     # beste amtliche Quelle je Teilzusage (für den Link am Beleg)
