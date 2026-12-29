@@ -2,6 +2,11 @@
 
 Hier steht jede Änderung an der veröffentlichten Website mit Datum und einem Satz. Neueste Einträge zuerst. Inhaltliche und methodische Änderungen stehen zusätzlich im Abschnitt „Korrekturen“ der Seite „So messen wir“ bzw. im monatlichen Update.
 
+## 2026-12-29 (3)
+
+- Neu: Sachsen-Anhalt, 9. Wahlperiode (AfD, die einzige Regierungspartei), mit Gesamtprogramm, Mosaik und Updates; 255 Zusagen in 17 Vorhaben, Stand 29.12.2026: 10 erfüllt (3,9 %), 1 Frist verfehlt, 244 offen, davon 2 nicht erfüllbar (Rückführungsverträge, getrennte Pflegeausbildung). Die Regierung ist erst seit dem 08.12.2026 im Amt. Die übrigen Parlamente stehen weiter auf dem Stand 30.11.2026. Für die Kernversprechen gibt es keinen eigenen Wert, weil das Regierungsprogramm sich nicht selbst zusammenfasst.
+- Technik: Der Generator kann für ein Parlament einen eigenen Stand und Stichtag setzen (`--stand-parlament`, `--stichtag`).
+
 ## 2026-12-29 (2)
 
 - Messkriterien geprüft und die Entscheidungen vom 29.12.2026 umgesetzt (Vorschlag, noch nicht veröffentlicht). Regeln: Bestandszusagen gelten bis zum belegten Bruch als erfüllt (E23), „Fortsetzen“ ohne Steigerung ist Bestand, Fristen beginnen mit dem Amtsantritt der Regierung (E21), Rechtsakte zwischen Wahltag und Amtsantritt zählen nur bei Beteiligung der Partei (E4), ein verbindlicher Satz an anderer Stelle des Programms genügt (E5), Kernversprechen gibt es überall, wo das Programm zusammenfasst (E36), Vorhaben in Sachsen-Anhalt sind die 17 Kapitel (E25). Die Regeltexte nennen nicht mehr nur den Bund; die Kopfzeile nennt E1–E41.

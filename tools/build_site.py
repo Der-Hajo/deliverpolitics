@@ -1464,7 +1464,7 @@ def lauf(MONTH, OUT, EXTERN):
         P_ = x_["P"]; namen_ = " und ".join(x_["IDX"][q]["name"] for q in x_["ORD"])
         ld.append({"@context": "https://schema.org", "@type": "Dataset", "name": f"Delivery Index {P_['name']} – Umsetzung der Wahlprogramme von {namen_} ({P_['wahlperiode']}. Wahlperiode)",
                    "description": f"Monatlicher Index, wie viele Zusagen aus den Wahlprogrammen von {namen_} im Landtag {P_['name']} umgesetzt sind – jede Zusage mit Prüfmaßstab und amtlichem Beleg. "
-                                  + ", ".join(f"{x_['IDX'][q]['name']} {pct(x_['stat'][q]['kpi'])} %" for q in x_["ORD"]) + f" (Stand {STD}).",
+                                  + ", ".join(f"{x_['IDX'][q]['name']} {pct(x_['stat'][q]['kpi'])} %" for q in x_["ORD"]) + f" (Stand {x_['std']}).",
                    "url": f"https://{DOMAIN}/{P_['parlament_id']}/", "inLanguage": "de", "creator": {"@type": "Person", "name": "Hajo Warmbier"},
                    "temporalCoverage": f"{P_['wahltag']}/{ST}", "spatialCoverage": P_["name"], "isAccessibleForFree": True,
                    "keywords": ["Wahlversprechen", "Wahlprogramm", "Landtag", P_["name"]] + [x_["IDX"][q]["name"] for q in x_["ORD"]] + ["Umsetzung", "Delivery Index"],
@@ -1972,8 +1972,8 @@ def lauf(MONTH, OUT, EXTERN):
         open(os.path.join(OUT, "assets/tour.js"), "w", encoding="utf-8").write(TOUR_JS.strip() + "\n")
 
     if HAUPT:
-        PARS = [dict(id=PDIR, ebene=("Bundestag" if BUND_E else "Landtag " + PARL["name"]), wp=PARL["wahlperiode"], IDX=IDX, ORD=ORD, stat=stat)]
-        PARS += [dict(id=x["P"]["parlament_id"], ebene="Landtag " + x["P"]["name"], wp=x["P"]["wahlperiode"], IDX=x["IDX"], ORD=x["ORD"], stat=x["stat"]) for x in L_AKT]
+        PARS = [dict(id=PDIR, ebene=("Bundestag" if BUND_E else "Landtag " + PARL["name"]), wp=PARL["wahlperiode"], IDX=IDX, ORD=ORD, stat=stat, std=STD, month=MONTH)]
+        PARS += [dict(id=x["P"]["parlament_id"], ebene="Landtag " + x["P"]["name"], wp=x["P"]["wahlperiode"], IDX=x["IDX"], ORD=x["ORD"], stat=x["stat"], std=x["std"], month=x["month"]) for x in L_AKT]
         BASIS = "https://deliverpolitics.org/"
         tchips = "".join(f'<button type="button" data-p="{e(q["id"])}" aria-pressed="false">{e(q["ebene"])}</button>' for q in PARS)
         tgrup = ""
@@ -1982,8 +1982,8 @@ def lauf(MONTH, OUT, EXTERN):
             teile = "".join(f'<div class="kteil"><h2>{e(nm)}</h2><div class="kkz">{sk["rund"]} %</div><div class="kkb" aria-hidden="true"><i style="width:{sk["k"] / sk["n"] * 100:.1f}%"></i></div><p class="kkn">{sk["k"]} von {sk["n"]} Zusagen erfüllt</p></div>' for nm, sk in liste)
             daten = json.dumps([dict(partei=nm, pct=sk["rund"], k=sk["k"], n=sk["n"]) for nm, sk in liste], ensure_ascii=False)
             url = f'{BASIS}{q["id"]}/'
-            return (f'<article class="kkarte{" beide" if len(liste) > 1 else ""}" data-datei="{e(datei)}" data-ebene="{e(q["ebene"])} · {q["wp"]}. Wahlperiode" data-stand="{STD}" data-parteien="{e(daten)}" data-url="{e(url)}">'
-                    f'<span class="kkl">{e(q["ebene"])} · {q["wp"]}. Wahlperiode · Stand {STD}</span><div class="kteile">{teile}</div>'
+            return (f'<article class="kkarte{" beide" if len(liste) > 1 else ""}" data-datei="{e(datei)}" data-ebene="{e(q["ebene"])} · {q["wp"]}. Wahlperiode" data-stand="{q["std"]}" data-parteien="{e(daten)}" data-url="{e(url)}">'
+                    f'<span class="kkl">{e(q["ebene"])} · {q["wp"]}. Wahlperiode · Stand {q["std"]}</span><div class="kteile">{teile}</div>'
                     f'<p class="kkq">Quelle: DeliverPolitics. Gezählt wird der Anteil der Zusagen, die nach geltendem Recht erfüllt sind.</p><p class="kzitat">{e(zit)}</p><div class="ktools"></div></article>')
         for q in PARS:
             url = f'{BASIS}{q["id"]}/'
@@ -1991,11 +1991,11 @@ def lauf(MONTH, OUT, EXTERN):
             lst = [(q["IDX"][k_]["name"], q["stat"][k_]) for k_ in q["ORD"]]
             slug = lambda t: re.sub("[^a-z0-9]+", "-", t.lower()).strip("-")
             kopf = f'{q["ebene"]}, {q["wp"]}. Wahlperiode'
-            zit2 = f'Stand {STD} ({kopf}): ' + "; ".join(f'{nm} {sk["k"]} von {sk["n"]} Zusagen erfüllt ({sk["rund"]} %)' for nm, sk in lst) + f'. {fuss}'
-            karten = tkarte(q, lst, "", zit2, f'deliverpolitics-{q["id"]}-beide-{MONTH}.png')
+            zit2 = f'Stand {q["std"]} ({kopf}): ' + "; ".join(f'{nm} {sk["k"]} von {sk["n"]} Zusagen erfüllt ({sk["rund"]} %)' for nm, sk in lst) + f'. {fuss}'
+            karten = tkarte(q, lst, "", zit2, f'deliverpolitics-{q["id"]}-beide-{q["month"]}.png')
             for nm, sk in lst:
-                zit = f'Stand {STD}: {sk["k"]} von {sk["n"]} Zusagen aus dem Wahlprogramm der {GEN.get(nm, nm)} sind erfüllt ({sk["rund"]} %, {kopf}). {fuss}'
-                karten += tkarte(q, [(nm, sk)], "", zit, f'deliverpolitics-{q["id"]}-{slug(nm)}-{MONTH}.png')
+                zit = f'Stand {q["std"]}: {sk["k"]} von {sk["n"]} Zusagen aus dem Wahlprogramm der {GEN.get(nm, nm)} sind erfüllt ({sk["rund"]} %, {kopf}). {fuss}'
+                karten += tkarte(q, [(nm, sk)], "", zit, f'deliverpolitics-{q["id"]}-{slug(nm)}-{q["month"]}.png')
             tgrup += f'<div class="tpar" data-p="{e(q["id"])}"><div class="kgrid">{karten}</div></div>'
         kbody = f"""<section class="khead" style="grid-template-columns:1fr"><div class="kh1"><h1 class="h48">Zahlen zum Teilen</h1>
 <p class="lead" style="margin:0">Fertige Karten zum Weitergeben, mit beiden Parteien nebeneinander oder einzeln. Auf jeder stehen Stichtag, Quelle und Zahl der Zusagen. Den Text kannst du kopieren, die Karte als Bild speichern.</p></div></section>
@@ -2358,7 +2358,7 @@ def lauf(MONTH, OUT, EXTERN):
     def beschreibung(rel_, h):
         st_ = f"Stand {STD}"
         if rel_ == "index.html":
-            land_ = "".join(f"; {x_['P']['name']}: " + ", ".join(f"{x_['IDX'][q]['name']} {x_['stat'][q]['rund']} %" for q in x_["ORD"]) for x_ in EXTERN)
+            land_ = "".join(f"; {x_['P']['name']} (Stand {x_['std']}): " + ", ".join(f"{x_['IDX'][q]['name']} {x_['stat'][q]['rund']} %" for q in x_["ORD"]) for x_ in EXTERN)
             return (f"Versprochen. Gehalten? Delivery Index ({st_}) – Bund: {gw}{land_} der Zusagen aus dem eigenen Wahlprogramm erfüllt – jede Zusage gegen geltendes Recht geprüft."
                     if EXTERN else f"Versprochen. Gehalten? Delivery Index ({st_}): {gw} der Zusagen aus dem eigenen Wahlprogramm erfüllt – jede Zusage gegen geltendes Recht geprüft.")
         if rel_ == f"{PDIR}/index.html":
@@ -2414,7 +2414,7 @@ def lauf(MONTH, OUT, EXTERN):
         if not KERN and os.path.exists(os.path.join(OUT, PDIR, "kernversprechen.html")): os.remove(os.path.join(OUT, PDIR, "kernversprechen.html"))
         if fehlende_pdf: print("Hinweis – Programmkopien nicht im Build enthalten:", ", ".join(fehlende_pdf))
         return dict(P=PARL, dir=OUT, IDX=dict(IDX), ORD=list(ORD), stat=stat, monat=sorted(changes.get(MONTH, [])), start=months[0],
-                    teile=ST_TEILE, pmeta=PMETA, wpz=WPZ, neu=len(NEU_MONAT), spot=spot)
+                    teile=ST_TEILE, pmeta=PMETA, wpz=WPZ, neu=len(NEU_MONAT), spot=spot, std=STD, month=MONTH)
     for x in EXTERN:  # Ordner der weiteren Parlamente übernehmen
         shutil.copytree(x["dir"], OUT, dirs_exist_ok=True); shutil.rmtree(x["dir"])
     PRIO9 = {f"{PDIR}/index.html"} | {x["P"]["parlament_id"] + "/index.html" for x in EXTERN}
