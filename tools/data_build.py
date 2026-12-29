@@ -22,7 +22,6 @@ import argparse, calendar, csv, datetime as dt, os
 
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "daten")
 TYPEN_AKTIV = {"Handlung", "Bestand"}
-KERN_PREFIX = {"CDU": "DE-BT21-CDUCSU", "SPD": "DE-BT21-SPD"}
 
 
 def read(name):
@@ -61,6 +60,7 @@ def anteil(k, n):
 def pruefen(indizes, items, tzs, quellen):
     fehler, warn = [], []
     idx = {i["index_id"] for i in indizes}
+    KUERZEL = {i["index_id"]: i["kuerzel"] for i in indizes if i["kuerzel"]}  # Kürzel = Präfix der Zusage-Kennungen; Kernindex gehört zum Gesamtindex (index_id ohne „-KERN“)
     iids = {}
     for i in items:
         if i["item_id"] in iids:
@@ -125,7 +125,7 @@ def pruefen(indizes, items, tzs, quellen):
             fehler.append(f"{k['kv_id']}: Index {k['index_id']} unbekannt")
         if k["tz_id"] not in aktiv:
             fehler.append(f"{k['kv_id']}: Teilzusage {k['tz_id']} nicht aktiv")
-        elif not k["index_id"].startswith(KERN_PREFIX.get(k["tz_id"].split("-")[0], "?")):
+        elif not k["tz_id"].startswith(KUERZEL.get(k["index_id"][:-5], "?") + "-"):
             fehler.append(f"{k['kv_id']}: Teilzusage {k['tz_id']} gehört nicht zu {k['index_id']}")
         if k["tz_id"] in gesehen:
             fehler.append(f"{k['kv_id']}: Teilzusage {k['tz_id']} doppelt")

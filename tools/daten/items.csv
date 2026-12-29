@@ -107,6 +107,7 @@ RP-CDU-03c,DE-RP19-CDU,aktiv,"Kampf gegen Extremismus, Terror und Clankriminalit
 RP-CDU-03d,DE-RP19-CDU,aktiv,Schutz vor Cyberkriminalität und kritischer Infrastruktur,,S. 27,,,geprüft,2026-12-24
 RP-CDU-03e,DE-RP19-CDU,aktiv,Brand- und Katastrophenschutz und Bundeswehr,,S. 27–29,,,geprüft,2026-12-24
 RP-CDU-03f,DE-RP19-CDU,aktiv,Sicherheit durch Präsenz – Gemeinsam für ein sicheres Land,,S. 29,,,geprüft,2026-12-24
+RP-CDU-03g,DE-RP19-CDU,ausgeschlossen,Glücksspiel,Gambling,S. 29,"Abschnitt ohne wertbare Zusage (E25–E30: nur Bekenntnis und „fortlaufend modernisieren“ ohne Richtung); wird ausgewiesen, zählt nicht.","Section without a measurable commitment (E25–E30); shown, not counted.",geprüft,2026-12-29
 RP-CDU-04a,DE-RP19-CDU,aktiv,Steuerung und Begrenzung von Migration,,S. 30–31,,,geprüft,2026-12-24
 RP-CDU-04b,DE-RP19-CDU,aktiv,"Integration durch Sprache, Arbeit und Wertevermittlung",,S. 31–32,,,geprüft,2026-12-24
 RP-CDU-05a,DE-RP19-CDU,aktiv,Sicherstellung der medizinischen Versorgung im ganzen Land,,S. 33–35,,,geprüft,2026-12-24
@@ -119,6 +120,7 @@ RP-CDU-06d,DE-RP19-CDU,aktiv,"Gesellschaftlicher Zusammenhalt – Demokratie sch
 RP-CDU-06e,DE-RP19-CDU,aktiv,"Kultur, Sport und Heimat – Identität bewahren, Zukunft gestalten",,S. 41–43,,,geprüft,2026-12-24
 RP-CDU-06f,DE-RP19-CDU,aktiv,Ehrenamt macht Rheinland-Pfalz stark,,S. 43–44,,,geprüft,2026-12-24
 RP-CDU-06g,DE-RP19-CDU,aktiv,"Religionsgemeinschaften – Werte, Bildung und soziale Verantwortung",,S. 44,,,geprüft,2026-12-24
+RP-CDU-06h,DE-RP19-CDU,ausgeschlossen,Unabhängige Medien,Independent media,S. 44–45,"Abschnitt ohne wertbare Zusage (E25–E30: nur „wollen“ und „setzen uns ein“); wird ausgewiesen, zählt nicht.","Section without a measurable commitment (E25–E30); shown, not counted.",geprüft,2026-12-29
 RP-CDU-06i,DE-RP19-CDU,aktiv,Europa als Motor für Wohlstand und Sicherheit,,S. 45–46,,,geprüft,2026-12-24
 RP-CDU-07a,DE-RP19-CDU,aktiv,Landwirtschaft – Garant unserer Versorgung,,S. 47–48,,,geprüft,2026-12-24
 RP-CDU-07b,DE-RP19-CDU,aktiv,Weinbau – Kulturerbe und Zukunftsbranche,,S. 48–49,,,geprüft,2026-12-24
@@ -127,6 +129,7 @@ RP-CDU-08a,DE-RP19-CDU,aktiv,Klimaschutz mit Innovation statt Ideologie,,S. 50�
 RP-CDU-08b,DE-RP19-CDU,aktiv,"Photovoltaik aufs Dach bringen, weniger Verbrauch von Freiflächen",,S. 51,,,geprüft,2026-12-24
 RP-CDU-08c,DE-RP19-CDU,aktiv,Wassermanagement im Klimawandel verbessern,,S. 51–52,,,geprüft,2026-12-24
 RP-CDU-08d,DE-RP19-CDU,aktiv,"Nachhaltige Landnutzung, Grünflächen im städtischen Raum und widerstandsfähiger Wald",,S. 52,,,geprüft,2026-12-24
+RP-CDU-08e,DE-RP19-CDU,ausgeschlossen,Energieversorgung,Energy supply,S. 53,"Abschnitt ohne wertbare Zusage (E25–E30: nur Ziele und „setzen auf“); wird ausgewiesen, zählt nicht.","Section without a measurable commitment (E25–E30); shown, not counted.",geprüft,2026-12-29
 RP-CDU-09,DE-RP19-CDU,aktiv,Kommunen und ländliche Räume – Lebensräume mit Zukunft,,S. 54–55,,,geprüft,2026-12-24
 RP-CDU-10a,DE-RP19-CDU,aktiv,Infrastruktur erhalten und modernisieren,,S. 56–57,,,geprüft,2026-12-24
 RP-CDU-10b,DE-RP19-CDU,aktiv,Mobilität für Stadt und Land,,S. 57–58,,,geprüft,2026-12-24
@@ -157,17 +160,21 @@ RP-SPD-02.08,DE-RP19-SPD,aktiv,Rheinland-Pfalz ist das Land des starken Handwerk
 RP-SPD-02.09,DE-RP19-SPD,aktiv,"Qualifizierung, Weiterbildung und lebenslanges Lernen",,S. 32–34,,,geprüft,2026-12-24
 RP-SPD-02.10,DE-RP19-SPD,aktiv,Wir machen Rheinland-Pfalz zur ersten Adresse für Urlaub in Deutschland,,S. 34–35,,,geprüft,2026-12-24
 RP-SPD-02.11,DE-RP19-SPD,aktiv,Wir sichern die Zukunft unserer hochwertigen Land- und Weinwirtschaft,,S. 35–38,,,geprüft,2026-12-24
+RP-SPD-03.01,DE-RP19-SPD,ausgeschlossen,Unser Ziel,Our goal,S. 39,"Abschnitt ohne wertbare Zusage (E25–E30); wird ausgewiesen, zählt nicht.","Section without a measurable commitment (E25–E30); shown, not counted.",geprüft,2026-12-29
 RP-SPD-03.02,DE-RP19-SPD,aktiv,Wir sichern gute Versorgung für alle und in jeder Lebenslage,,S. 39–41,,,geprüft,2026-12-24
 RP-SPD-03.03,DE-RP19-SPD,aktiv,Wir stärken Infrastrukturen für starke Versorgung,,S. 41,,,geprüft,2026-12-24
 RP-SPD-03.04,DE-RP19-SPD,aktiv,Wir investieren in Menschen,,S. 41–42,,,geprüft,2026-12-24
 RP-SPD-03.05,DE-RP19-SPD,aktiv,Wir stärken Prävention,,S. 42–43,,,geprüft,2026-12-24
+RP-SPD-03.06,DE-RP19-SPD,ausgeschlossen,Organspende,Organ donation,S. 43,"Abschnitt ohne wertbare Zusage (E25–E30); wird ausgewiesen, zählt nicht.","Section without a measurable commitment (E25–E30); shown, not counted.",geprüft,2026-12-29
 RP-SPD-03.07,DE-RP19-SPD,aktiv,Wir nutzen die Chancen des digitalen Fortschritts,,S. 43–44,,,geprüft,2026-12-24
 RP-SPD-03.08,DE-RP19-SPD,aktiv,Wir sichern die verlässliche Versorgung von Familien,,S. 44–45,,,geprüft,2026-12-24
 RP-SPD-03.09,DE-RP19-SPD,aktiv,Wir rücken die Gesundheit von Frauen in den Mittelpunkt,,S. 45,,,geprüft,2026-12-24
 RP-SPD-03.10,DE-RP19-SPD,aktiv,Wir nehmen die seelische Gesundheit in den Fokus,,S. 46,,,geprüft,2026-12-24
 RP-SPD-03.11,DE-RP19-SPD,aktiv,Wir gestalten die Zukunft der Pflege,,S. 46–48,,,geprüft,2026-12-24
 RP-SPD-03.12,DE-RP19-SPD,aktiv,Wir treffen Vorsorge gegen künftige Krisen,,S. 48,,,geprüft,2026-12-24
+RP-SPD-04.01,DE-RP19-SPD,ausgeschlossen,Starker Sozialstaat,A strong welfare state,S. 49,"Abschnitt ohne wertbare Zusage (E25–E30); wird ausgewiesen, zählt nicht.","Section without a measurable commitment (E25–E30); shown, not counted.",geprüft,2026-12-29
 RP-SPD-04.02,DE-RP19-SPD,aktiv,"Wir kümmern uns: wohnortnah, aufsuchend und digital",,S. 49–51,,,geprüft,2026-12-24
+RP-SPD-04.03,DE-RP19-SPD,ausgeschlossen,Ältere Menschen,Older people,S. 51,"Abschnitt ohne wertbare Zusage (E25–E30); wird ausgewiesen, zählt nicht.","Section without a measurable commitment (E25–E30); shown, not counted.",geprüft,2026-12-29
 RP-SPD-04.04,DE-RP19-SPD,aktiv,Wir geben Familien Rückenwind für ein gutes Leben,,S. 51–53,,,geprüft,2026-12-24
 RP-SPD-04.05,DE-RP19-SPD,aktiv,Wir schaffen Räume für Begegnung,,S. 53–54,,,geprüft,2026-12-24
 RP-SPD-04.06,DE-RP19-SPD,aktiv,Wir gehen auf dem Weg zur inklusiven Gesellschaft weiter voran,,S. 54–55,,,geprüft,2026-12-24
@@ -181,7 +188,10 @@ RP-SPD-05.06,DE-RP19-SPD,aktiv,Gute Arbeit in der Wissenschaft,,S. 59,,,geprüft
 RP-SPD-05.07,DE-RP19-SPD,aktiv,Forschung und Innovation – Wissen schafft Zukunft,,S. 60,,,geprüft,2026-12-24
 RP-SPD-05.08,DE-RP19-SPD,aktiv,Ideen schneller in die Praxis bringen,,S. 60,,,geprüft,2026-12-24
 RP-SPD-05.09,DE-RP19-SPD,aktiv,Biotechnologie – Zukunft aus Rheinland-Pfalz,,S. 60,,,geprüft,2026-12-24
+RP-SPD-05.10,DE-RP19-SPD,ausgeschlossen,Künstliche Intelligenz,Artificial intelligence,S. 60–61,"Abschnitt ohne wertbare Zusage (E25–E30); wird ausgewiesen, zählt nicht.","Section without a measurable commitment (E25–E30); shown, not counted.",geprüft,2026-12-29
+RP-SPD-05.11,DE-RP19-SPD,ausgeschlossen,Wissenschaftliche Weiterbildung und Promotion,Academic continuing education and doctorates,S. 61,"Abschnitt ohne wertbare Zusage (E25–E30); wird ausgewiesen, zählt nicht.","Section without a measurable commitment (E25–E30); shown, not counted.",geprüft,2026-12-29
 RP-SPD-06.01,DE-RP19-SPD,aktiv,Bezahlbar wohnen – in Stadt und Land,,S. 62–63,,,geprüft,2026-12-24
+RP-SPD-06.02,DE-RP19-SPD,ausgeschlossen,Bauland und Leerstand,Building land and vacancies,S. 63,"Abschnitt ohne wertbare Zusage (E25–E30); wird ausgewiesen, zählt nicht.","Section without a measurable commitment (E25–E30); shown, not counted.",geprüft,2026-12-29
 RP-SPD-06.03,DE-RP19-SPD,aktiv,"Bauen effizienter, günstiger und klimagerecht machen",,S. 64,,,geprüft,2026-12-24
 RP-SPD-06.04,DE-RP19-SPD,aktiv,Wir gestalten das Wohnen der Zukunft,,S. 64–65,,,geprüft,2026-12-24
 RP-SPD-06.05,DE-RP19-SPD,aktiv,"Erst die Wohnung, dann alles andere",,S. 65,,,geprüft,2026-12-24
@@ -198,8 +208,10 @@ RP-SPD-08.06,DE-RP19-SPD,aktiv,Wir erhöhen die Sicherheit im Straßenverkehr,,S
 RP-SPD-08.07,DE-RP19-SPD,aktiv,Wir schaffen den bundesweit modernsten Brand- und Katastrophenschutz,,S. 78–79,,,geprüft,2026-12-24
 RP-SPD-08.08,DE-RP19-SPD,aktiv,"Wir sichern eine moderne, vernetzte und flächendeckende Notfallversorgung",,S. 80–81,,,geprüft,2026-12-24
 RP-SPD-08.09,DE-RP19-SPD,aktiv,"Wir stärken denen den Rücken, die uns schützen",,S. 81,,,geprüft,2026-12-24
+RP-SPD-08.10,DE-RP19-SPD,ausgeschlossen,Bundeswehr und US-Standorte,Bundeswehr and US sites,S. 81–82,"Abschnitt ohne wertbare Zusage (E25–E30); wird ausgewiesen, zählt nicht.","Section without a measurable commitment (E25–E30); shown, not counted.",geprüft,2026-12-29
 RP-SPD-08.11,DE-RP19-SPD,aktiv,Wir stehen für eine moderne und leistungsfähige Justiz,,S. 82–84,,,geprüft,2026-12-24
 RP-SPD-08.12,DE-RP19-SPD,aktiv,Wir gestalten einen modernen Verbraucherschutz in der digitalen Welt,,S. 84–85,,,geprüft,2026-12-24
+RP-SPD-09.01,DE-RP19-SPD,ausgeschlossen,Heimat gestalten,Shaping home,S. 86,"Abschnitt ohne wertbare Zusage (E25–E30); wird ausgewiesen, zählt nicht.","Section without a measurable commitment (E25–E30); shown, not counted.",geprüft,2026-12-29
 RP-SPD-09.02,DE-RP19-SPD,aktiv,Wir sichern gleichwertige Lebensverhältnisse in Stadt und Land,,S. 86,,,geprüft,2026-12-24
 RP-SPD-09.03,DE-RP19-SPD,aktiv,Wir investieren in die Zukunft,,S. 86–87,,,geprüft,2026-12-24
 RP-SPD-09.04,DE-RP19-SPD,aktiv,Wir lassen die Kommunen nicht allein,,S. 87–88,,,geprüft,2026-12-24
@@ -209,9 +221,12 @@ RP-SPD-09.07,DE-RP19-SPD,aktiv,Wir gestalten die digitale Transformation der Ver
 RP-SPD-09.08,DE-RP19-SPD,aktiv,Wir gestalten in Rheinland-Pfalz einen modernen Staat,,S. 92–94,,,geprüft,2026-12-24
 RP-SPD-09.09,DE-RP19-SPD,aktiv,"Wir sichern stabile Finanzen für einen Staat, der handelt",,S. 95–96,,,geprüft,2026-12-24
 RP-SPD-10.01,DE-RP19-SPD,aktiv,Wir investieren in eine zukunftsfähige Infrastruktur,,S. 97–98,,,geprüft,2026-12-24
+RP-SPD-10.02,DE-RP19-SPD,ausgeschlossen,"Mobilität, die zu den Menschen passt",Mobility that fits people,S. 98,"Abschnitt ohne wertbare Zusage (E25–E30); wird ausgewiesen, zählt nicht.","Section without a measurable commitment (E25–E30); shown, not counted.",geprüft,2026-12-29
 RP-SPD-10.03,DE-RP19-SPD,aktiv,Wir halten unsere Straßen und Brücken fit,,S. 98–99,,,geprüft,2026-12-24
 RP-SPD-10.04,DE-RP19-SPD,aktiv,Wir bekennen uns zur Mobilität mit dem Auto – auch in Zukunft,,S. 99–100,,,geprüft,2026-12-24
 RP-SPD-10.05,DE-RP19-SPD,aktiv,Wir sorgen für schnelle und direkte Verbindungen mit Bus und Bahn,,S. 100–101,,,geprüft,2026-12-24
+RP-SPD-10.06,DE-RP19-SPD,ausgeschlossen,Radwegenetz,Cycle path network,S. 101–102,"Abschnitt ohne wertbare Zusage (E25–E30); wird ausgewiesen, zählt nicht.","Section without a measurable commitment (E25–E30); shown, not counted.",geprüft,2026-12-29
+RP-SPD-10.07,DE-RP19-SPD,ausgeschlossen,Schiene,Rail,S. 102,"Abschnitt ohne wertbare Zusage (E25–E30); wird ausgewiesen, zählt nicht.","Section without a measurable commitment (E25–E30); shown, not counted.",geprüft,2026-12-29
 RP-SPD-10.08,DE-RP19-SPD,aktiv,Wir ertüchtigen und modernisieren unsere Wasserstraßen,,S. 102–103,,,geprüft,2026-12-24
 RP-SPD-10.09,DE-RP19-SPD,aktiv,Wir wollen eine gesunde und sichere Mobilität,,S. 103–104,,,geprüft,2026-12-24
 RP-SPD-11.01,DE-RP19-SPD,aktiv,Wir stärken Demokratie als Lebensform,,S. 105–107,,,geprüft,2026-12-24

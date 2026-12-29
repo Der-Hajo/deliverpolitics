@@ -1,6 +1,6 @@
 # DeliverPolitics – Entscheidungen
 
-Fassung November 2026. Teil A fasst das **geltende Regelwerk** zusammen. Teil B enthält die **einzelnen Entscheidungen** mit Begründung. Die Nummern E1–E41 sind feste Kennungen, auf die Daten und Website verweisen. Jede Entscheidung gilt, bis sie ausdrücklich geändert wird; Änderungen werden datiert unter „Korrekturen“ ausgewiesen.
+Fassung Dezember 2026 (Änderungen vom 29.12.2026 stehen unter „Korrekturen“). Teil A fasst das **geltende Regelwerk** zusammen. Teil B enthält die **einzelnen Entscheidungen** mit Begründung. Die Nummern E1–E41 sind feste Kennungen, auf die Daten und Website verweisen. Jede Entscheidung gilt, bis sie ausdrücklich geändert wird; Änderungen werden datiert unter „Korrekturen“ ausgewiesen.
 
 ---
 
@@ -30,7 +30,7 @@ Fassung November 2026. Teil A fasst das **geltende Regelwerk** zusammen. Teil B 
     - nicht-gesetzliche Maßnahme: Organisationsakt, Kabinettsbeschluss mit Mittelzusage oder Förderrichtlinie ab Wirksamkeit (E10, E32);
     - Verwaltungspraxis: wenn tatsächlich und dauerhaft praktiziert und nicht rechtskräftig untersagt (E10);
     - Mittel („ausbauen“, „stärken“): Haushaltsansatz über dem letzten vor der Wahl beschlossenen (E30).
-16. **Zurechnung:** Es zählen nur Beschlüsse des zuständigen Organs (Bundestag, Bundesrat, Bundesregierung, Bundesministerium; bei Zusagen nach E40 auch Organe der EU und der Länder) **am oder nach dem Wahltag** (23.02.2025) (E4, E40).
+16. **Zurechnung:** Es zählen nur Beschlüsse des zuständigen Organs (Bund: Bundestag, Bundesrat, Bundesregierung, Bundesministerium; Land: Landtag, Landesregierung, Landesministerien; bei Zusagen nach E40 auch Organe der EU und anderer Ebenen) **am oder nach dem Wahltag des jeweiligen Parlaments** (Bund 23.02.2025, Baden-Württemberg 08.03.2026, Rheinland-Pfalz 22.03.2026). Zwischen Wahltag und Amtsantritt der Regierung zählen Rechtsakte nur, wenn die Partei an Regierung oder Parlamentsmehrheit beteiligt war (E4, E40).
 17. **Umfang:** Engere Umsetzung erfüllt nicht, weitere erfüllt (E9). Zahlen im Programmtext gehören zum Test (E22).
 18. **Beleglage:** Ohne Beleg einer beschlossenen Maßnahme ist eine Handlungszusage nicht erfüllt; nicht messbare Zusagen gelten als nicht erfüllt (E6, E32).
 19. **Fristen** sind Teil der Zusage. Verstreicht eine Frist ohne Umsetzung, ist die Teilzusage dauerhaft nicht erfüllt. Ohne Frist gilt die Wahlperiode; „sofort“ heißt im ersten Regierungshalbjahr; Ziele für die Zeit nach der Wahlperiode sind erfüllt, sobald sie erreicht sind (E13, E21).
@@ -44,7 +44,7 @@ Fassung November 2026. Teil A fasst das **geltende Regelwerk** zusammen. Teil B 
 25. **Eindeutige Kriterien:** Für jede Teilzusage trifft genau eine Bewertung zu; Vorrangregeln werden nicht verwendet (E7).
 
 ### 5. Zeitreihe und Veröffentlichung
-26. **Stichtag** ist der Monatsletzte, 24:00 Uhr. Die Reihe beginnt im Februar 2025; bis September 2026 rekonstruiert, ab Oktober 2026 monatlich festgestellt und eingefroren. Korrekturen festgestellter Monate nur dokumentiert (E14, E16).
+26. **Stichtag** ist der Monatsletzte, 24:00 Uhr. Die Reihe beginnt im Monat des Wahltags. Monate vor der ersten Monatsfeststellung des Parlaments sind rekonstruiert (Bund und Baden-Württemberg bis September 2026, Rheinland-Pfalz bis Oktober 2026); danach wird jeder Monat festgestellt und eingefroren. Korrekturen festgestellter Monate nur dokumentiert (E14, E16).
 27. **Verfahrensstand** wird je Teilzusage ausgewiesen (Status, z. B. „beschlossen, gilt ab …“, und Beleg) (E8).
 28. **Daten:** alle Vorhaben, Teilzusagen, Prüfmaßstäbe und Belege offen als CSV; Berechnung nur durch das Build-Skript (E16).
 29. **Beta und Feedback:** Methodik in Erprobung; Rückmeldungen per E-Mail an feedback@deliverpolitics.org; Methodikänderungen erscheinen datiert unter Korrekturen. Leitplanke: Eine Änderung wird übernommen, wenn sie die Messung genauer macht, ohne neue Ermessensspielräume zu schaffen; im Zweifel gilt die einfachere Regel (E17, E18).
@@ -141,7 +141,9 @@ Fassung November 2026. Teil A fasst das **geltende Regelwerk** zusammen. Teil B 
 ---
 
 ## E4 – Zurechnung ab Wahltag
-**Entscheidung:** Als Umsetzung zählt nur eine Maßnahme, die das zuständige Organ – Bundestag, Bundesrat, Bundesregierung oder Bundesministerium – **am oder nach dem Wahltag (23.02.2025)** beschlossen hat. Früher beschlossene Maßnahmen zählen auch dann nicht, wenn ihre Wirkung in die Wahlperiode fällt.
+**Entscheidung:** Als Umsetzung zählt nur eine Maßnahme, die das zuständige Organ – im Bund Bundestag, Bundesrat, Bundesregierung oder Bundesministerium, im Land Landtag, Landesregierung oder Landesministerium – **am oder nach dem Wahltag des jeweiligen Parlaments** beschlossen hat (Bund 23.02.2025, Baden-Württemberg 08.03.2026, Rheinland-Pfalz 22.03.2026). Früher beschlossene Maßnahmen zählen auch dann nicht, wenn ihre Wirkung in die Wahlperiode fällt.
+
+**Zwischen Wahltag und Amtsantritt (Hajo, 29.12.2026):** Rechtsakte, die nach dem Wahltag und vor dem Amtsantritt der neuen Regierung beschlossen werden, zählen nur, wenn die Partei an der Regierung oder an der Parlamentsmehrheit beteiligt war, die sie beschlossen hat. Sonst zählt erst der Amtsantritt. Anwendung: CDU-12-T7 (EU-Sanktionspaket gegen Russland) zählt für die CDU/CSU erst ab dem 17. Paket vom 20.05.2025; das 16. Paket vom 24.02.2025 fiel in die Amtszeit der alten Bundesregierung. Die Monatswerte Februar bis April 2025 sinken dadurch um eine Zusage, durch CDU-15-T26 (E23) steigen sie wieder; Stand 30.11.2026: CDU/CSU 102 von 335.
 
 **Begründung:** Das Wahlprogramm ist das Angebot für die kommende Wahlperiode; maßgeblich ist, was mit dem neuen Mandat bewirkt wurde. Der Wahltag statt des Amtsantritts, weil zwischen Wahl und Regierungsbildung bereits mit den Stimmen der neuen Mehrheit gehandelt werden kann.
 
@@ -158,6 +160,8 @@ Fassung November 2026. Teil A fasst das **geltende Regelwerk** zusammen. Teil B 
 - *Forderungen ohne handelndes Subjekt* („müssen … übertragen werden“, „soll … genutzt werden“).
 
 Enthält ein Satz neben einem Ziel eine Handlungszusage, zählt diese.
+
+**Verbindlicher Satz an anderer Stelle (Hajo, 29.12.2026):** Steht dieselbe Maßnahme an anderer Stelle des Programms mit Zusageverb („wir führen ein“, „werden wir erweitern“), gilt dieser Wortlaut, auch wenn ein anderer Satz sie als Ziel oder Absicht formuliert (E12, E28). Fehlt ein solcher Satz im ganzen Programm, zählt die Maßnahme nicht; Einzelfälle siehe Korrekturen (BW-GRU-1.1-T6, 4.2-T12, 4.3-T15, BW-CDU-23-T2 ausgeschlossen; Sonderfall CDU-07-T1 nach E24).
 
 **Offengelegte Nebenwirkung:** Ziele und Bemühen werden seltener eingelöst als eigene Handlungszusagen. Dass sie nicht zählen, hebt den Anteil tendenziell. Das ist eine Eigenschaft der Regel, keine Verzerrung der Recherche.
 
@@ -218,7 +222,7 @@ Enthält ein Satz neben einem Ziel eine Handlungszusage, zählt diese.
 ## E14 – Monatliche Zeitreihe
 **Entscheidung:**
 1. **Stichtag:** letzter Tag des Monats, 24:00 Uhr.
-2. **Beginn:** Februar 2025 (Monat des Wahltags). Die Monate bis einschließlich September 2026 sind **rekonstruiert** und so gekennzeichnet; ab Oktober 2026 wird jeder Monat zum Stichtag **festgestellt** und eingefroren. Spätere Erkenntnisse ändern einen festgestellten Monat nur als dokumentierte Korrektur.
+2. **Beginn:** der Monat des Wahltags (Bund Februar 2025, Baden-Württemberg und Rheinland-Pfalz März 2026). Monate vor der ersten Monatsfeststellung des Parlaments sind **rekonstruiert** und so gekennzeichnet (Bund und Baden-Württemberg bis September 2026, Rheinland-Pfalz bis Oktober 2026); danach wird jeder Monat zum Stichtag **festgestellt** und eingefroren. Spätere Erkenntnisse ändern einen festgestellten Monat nur als dokumentierte Korrektur.
 3. **Datum der Erfüllung:** der Tag, ab dem die **einschlägige Vorschrift gilt** – nicht der Beschluss und nicht das allgemeine Inkrafttreten eines Mantelgesetzes. Beispiel: Entfernungspauschale (Steueränderungsgesetz 2025, in Kraft 24.12.2025) gilt ab 01.01.2026. Beschlossene, aber noch nicht geltende Maßnahmen zählen erst ab Geltung.
 4. **Befristete Regelungen** zählen bis zum Ablauf (`entfallen_ab`), z. B. die Aussetzung des Familiennachzugs bis 23.07.2027.
 5. **Bestandszusagen** gelten ab Beginn der Reihe als eingehalten (E23).
@@ -272,6 +276,7 @@ Enthält ein Satz neben einem Ziel eine Handlungszusage, zählt diese.
 - Vor Fristablauf: nicht erfüllt, solange nicht umgesetzt; erfüllt ab Geltung, wenn rechtzeitig umgesetzt.
 - Frist verstrichen ohne Umsetzung: die Teilzusage ist **dauerhaft nicht erfüllt**, auch bei späterer Umsetzung; diese wird im Beleg genannt.
 - Ohne Frist gilt die Wahlperiode; unbestimmte Zeitangaben nach E13.
+- **Beginn (Hajo, 29.12.2026):** Fristen wie „im ersten Regierungsjahr“ beginnen mit dem Amtsantritt der Regierung (Bund 06.05.2025, Sachsen-Anhalt 08.12.2026), nicht mit dem Wahltag. Wiederkehrende Zusagen („jedes Jahr“) werden je Jahr nach Jahresende gewertet; ein verfehltes Jahr macht spätere Jahre nicht unerfüllbar.
 
 **Begründung:** Wer eine Frist zusagt und verfehlt, hat das Versprechen in dieser Form nicht eingelöst.
 **Anwendungen:** Mindestlohn 15 € „spätestens ab 2026“ (SPD-07-T2): Frist 01.01.2026, verfehlt. Überprüfung der Nationalen Sicherheitsstrategie „im ersten Regierungsjahr“ (CDU-12-T3): Frist 06.05.2026, verfehlt.
@@ -290,6 +295,8 @@ Enthält ein Satz neben einem Ziel eine Handlungszusage, zählt diese.
 - **Erfüllt**, solange der Zustand unverändert gilt, ab Beginn der Zeitreihe.
 - **Bruch:** Ändert ein geltender Rechtsakt den Zustand nach dem Wahltag (E32, E40), ist die Teilzusage ab Geltung **dauerhaft nicht erfüllt**, auch wenn die Änderung später zurückgenommen wird.
 - **Vage Bekenntnisse** ohne prüfbaren Zustand („Wir stehen zum Mindestlohn“) zählen nicht.
+- **Haushaltsmaßstab (Hajo, 29.12.2026):** Gilt der Zustand als Haushaltsansatz oder Stellenzahl über dem Vorwahlstand, ist die Zusage erfüllt, bis ein beschlossener Haushalt den Ansatz unterschreitet; ein Haushaltsentwurf ist kein Bruch. Ohne belegten Bruch gilt jede Bestandszusage als erfüllt (E32 Nr. 2).
+- **„Fortsetzen“ ohne Steigerung** („wird fortgesetzt“, „wir ermöglichen weiterhin“) ist eine Bestandszusage, wenn das Programm am Wahltag lief (belegt); „fortführen und ausbauen“ in einem Satz bleibt eine Handlung (E26 Nr. 2).
 
 **Begründung:** Auch das Versprechen, etwas zu erhalten oder nicht zu tun, ist ein Versprechen an die Wähler (E18). Die Beschränkung auf prüfbare Zustände verhindert Bewertungsspielräume.
 
@@ -311,6 +318,7 @@ Enthält ein Satz neben einem Ziel eine Handlungszusage, zählt diese.
 **Zusammenfassende Abschnitte** (CDU/CSU: Teil I und Kurzfassung; SPD: Einleitung „Worauf es jetzt ankommt“ und Kapitel 25 „Unser Versprechen“) bilden keine eigenen Vorhaben; ihre Zusagen zählen im inhaltlich passenden Kapitel, Doppelungen einmal, bei abweichendem Wortlaut der verbindlichere (E12).
 **Begründung:** Vergleichbarkeit. Die Kurzfassungen der Parteien sind sehr unterschiedlich umfangreich (SPD rund 400, CDU/CSU rund 2.700 Wörter), die vollständigen Programme vergleichbar (rund 28.700 bzw. 27.700 Wörter).
 **Ergebnis:** CDU/CSU 21 Vorhaben; SPD 24 Kapitel, davon 23 mit Teilzusagen (Kapitel 22 „Europa“ ohne wertbare Zusage).
+**Klarstellung (Hajo, 29.12.2026):** Die Ebene der Vorhaben wird vor der Zerlegung festgelegt und begründet. Nummerierte Forderungen sind Fundstellen, keine Vorhaben (Sachsen-Anhalt: 17 Kapitel als Vorhaben, 323 Forderungen als Fundstellen). Abschnitte ohne Teilzusage werden ausgewiesen und zählen nicht (Rheinland-Pfalz: CDU 3, SPD 12). Der Index hängt nicht vom Zuschnitt ab, weil er Zusagen zählt (E34).
 
 ---
 
@@ -345,7 +353,7 @@ Enthält ein Satz neben einem Ziel eine Handlungszusage, zählt diese.
 ---
 
 ## E31 – Vollabgleich
-**Durchgeführt (18.10.2026):** Jeder Satz mit Zusageverb in allen Kapiteln beider Programme wurde maschinell aus dem Programmtext gezogen und gegen Teilzusagen und Ausschlüsse abgeglichen; nicht eindeutig zugeordnete Sätze wurden einzeln geprüft.
+**Durchgeführt (Stand 18.10.2026; Bund):** Jeder Satz mit Zusageverb in allen Kapiteln beider Programme wurde maschinell aus dem Programmtext gezogen und gegen Teilzusagen und Ausschlüsse abgeglichen; nicht eindeutig zugeordnete Sätze wurden einzeln geprüft.
 **Ergebnis:** CDU/CSU 21 Vorhaben, 324 Teilzusagen (289 Handlung, 35 Bestand); SPD 23 Vorhaben, 168 Teilzusagen (136 Handlung, 32 Bestand).
 
 ---
@@ -362,7 +370,7 @@ Enthält ein Satz neben einem Ziel eine Handlungszusage, zählt diese.
 **Entscheidung:** Bestandszusagen zählen ab Beginn der Reihe als erfüllt und gehen mit vollem Gewicht in den Index ein; ein Bruch ist dauerhaft (E23, E32, E40).
 **Geprüfte Alternativen (CDU/CSU / SPD, 30.09.2026):** geltende Regel 28,1 / 35,1 (Start Februar 2025: 10,8 / 19,0) · Index nur aus Handlungen, Bestand als eigene Kennzahl 19,7 / 21,3 · Bestand zählt nur bei Bruch 19,7 / 21,0 · Bestand halb gewichtet 24,1 / 28,9.
 **Begründung:** Eine Zusage, einen Zustand zu erhalten, ist eine Zusage wie jede andere; sie einzuhalten ist Umsetzung. Die Alternativen würden erfüllte Zusagen unberücksichtigt lassen, asymmetrisch werten oder ein frei gewähltes Gewicht einführen (Leitplanke).
-**Transparenz:** Anteil und Zahl erfüllter Bestandszusagen werden je Index ausgewiesen, damit ihr Einfluss auf den Startwert nachvollziehbar ist.
+**Transparenz:** Anteil und Zahl erfüllter Bestandszusagen werden je Index ausgewiesen, damit ihr Einfluss auf den Startwert nachvollziehbar ist. Die genannten Vergleichswerte stammen vom 30.09.2026.
 
 ---
 
@@ -395,7 +403,7 @@ Enthält ein Satz neben einem Ziel eine Handlungszusage, zählt diese.
 **Entscheidung:** Neben dem Gesamtprogramm wird je Partei ein zweiter Index gebildet: **Kernversprechen**, der Anteil der erfüllten Versprechen aus den Abschnitten, mit denen die Partei ihr Programm selbst zusammenfasst. **Hauptzahl und Rangfolge bleibt das Gesamtprogramm.**
 
 **Regeln:**
-1. *Auswahl durch die Partei:* CDU/CSU: die Kurzfassung (S. 1–8 des Programm-PDF). SPD, die keine Kurzfassung hat: die Einleitung „Worauf es jetzt ankommt“ (S. 5) und der Abschnitt „Unser Versprechen“ (S. 66). Das sind die zusammenfassenden Abschnitte nach E25.
+1. *Auswahl durch die Partei:* Überall, wo das Programm zusammenfasst, bildet jede Partei ihren eigenen Index. Bund: CDU/CSU die Kurzfassung (S. 1–8 des Programm-PDF); SPD, die keine Kurzfassung hat, die Einleitung „Worauf es jetzt ankommt“ (S. 5) und der Abschnitt „Unser Versprechen“ (S. 66). Rheinland-Pfalz (29.12.2026): CDU das Kurzprogramm (S. 6–11); SPD die Einleitung (S. 5–8) und die Zukunftsversprechen (S. 10–12). Das sind die zusammenfassenden Abschnitte nach E25. Hat ein Programm keine solchen Abschnitte (Baden-Württemberg) oder ist es noch nicht ausgewertet (Sachsen-Anhalt), steht „Kein eigener Wert“, nie 0 %. Parteien werden nur über das Gesamtprogramm verglichen.
 2. *Nur selbst genannte Instrumente:* Ein Satz dieser Abschnitte ergibt ein Kernversprechen, wenn er selbst ein prüfbares Instrument nennt und nach den allgemeinen Regeln zählt (E5–E7, E20, E23, E26, E30). Ziele ohne Instrument (z. B. „günstige Energiepreise“, „stabile Rente“) zählen nicht, auch wenn das Programm sie an anderer Stelle konkretisiert; die dort genannten Maßnahmen zählen im Gesamtprogramm.
 3. *Einheit:* Jedes Kernversprechen ist genau eine Teilzusage des Gesamtprogramms, mit deren Prüfmaßstab, Beleg und Status. Nennt ein Satz mehrere Instrumente, zählt jedes einzeln (E26).
 4. *Gleiche Regeln:* Index = Anteil erfüllter Kernversprechen (E34); Bestandszusagen wie im Gesamtprogramm (E33); Monatswerte rückwirkend ab dem Wahltag (E14).
@@ -404,6 +412,7 @@ Enthält ein Satz neben einem Ziel eine Handlungszusage, zählt diese.
 **Begründung:** Wähler erinnern sich vor allem an die Versprechen, die die Parteien selbst in den Vordergrund gestellt haben; der zweite Index zeigt, was daraus wurde. Weil die Partei die Auswahl trifft und nur selbst genannte Instrumente zählen, kann jeder die Liste mit den zusammenfassenden Seiten in der Hand nachprüfen, und es entsteht kein neuer Ermessensspielraum (Leitplanke). Regel 2 hat eine Folge, die offen ausgewiesen wird: Eine Partei, die vorne Ziele nennt und erst hinten die Maßnahmen, hat weniger Kernversprechen. Hauptzahl bleibt das Gesamtprogramm, weil die zusammenfassenden Abschnitte sehr unterschiedlich umfangreich sind (E25) und Bestandszusagen bei wenigen Versprechen stärker ins Gewicht fallen.
 
 **Ergebnis (Abgleich Oktober 2026):** CDU/CSU 77 Kernversprechen, SPD 5. Alle Sätze der zusammenfassenden Abschnitte mit Entscheidung und Grund sind dokumentiert.
+**Ergebnis Rheinland-Pfalz (Satz für Satz, 29.12.2026):** CDU 71 Kernversprechen, SPD 31; Sätze ohne Instrument stehen mit Grund unter „Sätze der Verdichtung, die nicht als Kernversprechen zählen“.
 
 ## E37 – Gemessene Parteien und Parlamente
 **Entscheidung:** Gemessen werden in jedem Parlament die Parteien, **die die Regierung bilden**, jede an ihrem eigenen Wahlprogramm (E1, E2). Ihre Zusagen zählen ab dem Wahltag (E4). Wechselt die Regierung in der Wahlperiode, bleiben die bisherigen Regierungsparteien im Index, die neue kommt hinzu. Neben dem Bundestag können Landtage aufgenommen werden; jedes Parlament hat einen eigenen Bereich mit denselben Regeln. Der Bund wird auf der Startseite hervorgehoben.
@@ -444,7 +453,7 @@ Enthält ein Satz neben einem Ziel eine Handlungszusage, zählt diese.
 3. *Eigenes Tun als Zusage:* Sagt die Partei selbst eine Handlung der Bundesregierung zu („wir schlagen vor“, „wir stoßen an“), gilt diese Handlung als zugesagt; erfüllt mit öffentlichem Beleg (Ratsdokument, Kabinettsbeschluss, amtliche Mitteilung). Ob die andere Ebene folgt, ist unerheblich – entsprechend der Bundesratsinitiative (E39 Nr. 3).
 4. *Bestandszusagen:* gebrochen, wenn ein geltender Rechtsakt gleich welcher Ebene den zugesagten Zustand ändert. Ein Rechtsakt, der eine Änderung nur ermöglicht, bricht die Zusage nicht; dann zählt erst die tatsächliche Änderung (E32 Nr. 1).
 5. *Abstimmungsverhalten:* Zusagen zum eigenen Abstimmungsverhalten im Rat („werden nicht zustimmen“) werden weiter am Abstimmungsverhalten gemessen (E27).
-6. *Zurechnung:* Es zählen Rechtsakte, die am oder nach dem Wahltag beschlossen wurden (E4).
+6. *Zurechnung:* Es zählen Rechtsakte, die am oder nach dem Wahltag des jeweiligen Parlaments beschlossen wurden (E4); zwischen Wahltag und Amtsantritt nur bei Beteiligung der Partei.
 7. *Transparenz:* Der Beleg nennt die beschließende Ebene und, soweit veröffentlicht, wie Deutschland im Rat abgestimmt hat. Das Abstimmungsverhalten ändert den Status nicht.
 8. *Landesparlamente:* gilt entsprechend; E39 Nr. 1 entfällt, E39 Nr. 2–4 bleiben.
 
@@ -455,9 +464,9 @@ Enthält ein Satz neben einem Ziel eine Handlungszusage, zählt diese.
 ## E41 – Zuständigkeit je Zusage
 **Beschluss (Hajo, 25.12.2026):**
 1. Jede Zusage wird einer Ebene zugeordnet: Land, Land und Bund oder EU gemeinsam, oder allein Bund oder EU. Maßgeblich ist das geltende Recht; außerhalb von „Land“ wird die Rechtsgrundlage genannt.
-2. Im Zweifel gilt die Zusage als Landeszusage, bei Mitwirkung von Bund oder EU als gemeinsam.
+2. Im Zweifel gilt die Zusage als Landeszusage; wirken Bund oder EU mit, gilt sie als gemeinsam.
 3. Den Abschnitt „Nicht erfüllbar“ im Balken erhält nur eine offene Zusage, die allein Bund oder EU beschließen können und das Land nach geltendem Recht nicht selbst beschließen kann. Beschließt die zuständige Ebene die Maßnahme nach dem Wahltag, wird sie nach E40 „erfüllt“.
-4. Eigene Handlungen des Landes im Bundesrat (Initiative, Abstimmung) liegen beim Land (E39 Nr. 2 und 3).
+4. Eigene Handlungen des Landes im Bundesrat (Initiative, Abstimmung) liegen beim Land (E39 Nr. 2 und 3). Beim Land liegt der Bundesrat damit auf der eigenen Ebene; beim Bund begründet er keine Gemeinsamkeit (Nr. 7).
 5. Die Zuordnung ändert keinen Status und keinen Prozentwert.
 
 **Erklärsatz für Besucher:** „Nicht erfüllbar: Darüber entscheidet nach geltendem Recht allein der Bund oder die EU. Die Landesregierung kann es nicht selbst beschließen, nur im Bundesrat darauf hinwirken. Beschließt der Bund es doch, zählt die Zusage als erfüllt.“

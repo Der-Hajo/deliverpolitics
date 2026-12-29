@@ -2,6 +2,17 @@
 
 Hier steht jede Änderung an der veröffentlichten Website mit Datum und einem Satz. Neueste Einträge zuerst. Inhaltliche und methodische Änderungen stehen zusätzlich im Abschnitt „Korrekturen“ der Seite „So messen wir“ bzw. im monatlichen Update.
 
+## 2026-12-29 (2)
+
+- Messkriterien geprüft und die Entscheidungen vom 29.12.2026 umgesetzt. Regeln: Bestandszusagen gelten bis zum belegten Bruch als erfüllt (E23), „Fortsetzen“ ohne Steigerung ist Bestand, Fristen beginnen mit dem Amtsantritt der Regierung (E21), Rechtsakte zwischen Wahltag und Amtsantritt zählen nur bei Beteiligung der Partei (E4), ein verbindlicher Satz an anderer Stelle des Programms genügt (E5), Kernversprechen gibt es überall, wo das Programm zusammenfasst (E36), Vorhaben in Sachsen-Anhalt sind die 17 Kapitel (E25). Die Regeltexte nennen nicht mehr nur den Bund; die Kopfzeile nennt E1–E41.
+- Daten: Vier Zusagen in Baden-Württemberg ausgeschlossen (Grüne 1.1 T6, 4.2 T12, 4.3 T15, CDU 23 T2), eine Zusage der CDU Rheinland-Pfalz ergänzt (08c T4), sechs Zusagen als Bestand erfüllt (BW-GRU-1.1-T21, BW-CDU-14-T3, BW-CDU-22-T1, RP-SPD-02.11-T7, RP-SPD-06.01-T1, CDU-15-T26), CDU-12-T7 erst ab 20.05.2025. Oktober und November 2026 als Korrektur festgehalten. Stand 30.11.2026: CDU/CSU 102 von 335 (30,4 %), SPD 66 von 174 (37,9 %); Grüne BW 31 von 218 (14,2 %), CDU BW 29 von 255 (11,4 %); SPD Rheinland-Pfalz 68 von 337 (20,2 %), CDU Rheinland-Pfalz 20 von 266 (7,5 %).
+- Rheinland-Pfalz: Kernversprechen ausgewertet (CDU 3 von 71, SPD 4 von 31), neue Seite „Kernversprechen“ und Berichtigung des falschen Satzes zur Kurzfassung; 3 Abschnitte der CDU und 12 der SPD ohne wertbare Zusage ausgewiesen. Einträge in „Korrekturen“ von „So messen wir“ (auch E41 und die Aufnahme von Rheinland-Pfalz nachgetragen).
+- Technik: `tools/data_build.py` prüft Kernversprechen jetzt über das Kürzel des Index statt über eine feste Liste.
+
+## 2026-12-29 (1)
+
+- Berichtigung auf der Seite Rheinland-Pfalz: Dort stand, die Wahlprogramme enthielten keine Kurzfassung, aus der sich Kernversprechen ergeben. Das trifft nicht zu (CDU: Kurzprogramm, SPD: zusammenfassende Abschnitte). Der Hinweis lautet jetzt, dass die Kernversprechen noch nicht ausgewertet sind. Eintrag in der Korrekturliste von „So messen wir“. Werte, Status und Daten ändern sich nicht; Baden-Württemberg bleibt unverändert.
+
 ## 2026-12-26 (1)
 
 - Regel E41 „Zuständigkeit je Zusage“ gilt jetzt auch für Bundestag und Landtag Baden-Württemberg. Bund: 67 von 509 Zusagen liegen gemeinsam bei Bund und EU oder Ländern, BW: 24 von 477 gemeinsam mit Bund oder EU. Sie bleiben „offen“ und tragen an der Zusage den Hinweis „Wer entscheidet?“ mit Rechtsgrundlage. Neu im Balken: der Abschnitt „Nicht erfüllbar“ (schraffiert) für offene Zusagen, über die nach geltendem Recht allein die andere Ebene entscheidet. Das sind 3 im Bundestag (CDU/CSU 1, SPD 2) und 1 in Baden-Württemberg (Grüne). Die Legende nennt den Abschnitt nur dort, wo es solche Fälle gibt. Status und Prozentwerte ändern sich nicht. Die Datei `zustaendigkeit.csv` enthält jetzt alle drei Parlamente.
