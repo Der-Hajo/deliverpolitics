@@ -2,6 +2,12 @@
 
 Hier steht jede Änderung an der veröffentlichten Website mit Datum und einem Satz. Neueste Einträge zuerst. Inhaltliche und methodische Änderungen stehen zusätzlich im Abschnitt „Korrekturen“ der Seite „So messen wir“ bzw. im monatlichen Update.
 
+## 2027-01-01 (1)
+
+- Dezember-Update, Stichtag 31.12.2026, für Bund, Baden-Württemberg und Rheinland-Pfalz; Sachsen-Anhalt bleibt auf dem Stand 29.12.2026. Bund: CDU/CSU 105 von 335 (31,3 %, vorher 102), SPD unverändert 66 von 174 (37,9 %). Neu erfüllt im Dezember: aktive Cyberabwehr (CDU-09-T20, ab 03.12.), Rettungsdienste/Notfallreform (CDU-19-T11, ab 18.12.), Freileitungen statt Erdkabel bei neuen Gleichstromvorhaben (CDU-03-T2, ab 22.12.). Baden-Württemberg (Grüne 31/218, CDU 29/255) und Rheinland-Pfalz (SPD 68/337, CDU 20/266) unverändert.
+- Beschlossen, Geltung später (zählt ab dem jeweiligen Datum): Frühstart-Rente und Stromsteuer 1 €/MWh 2027 (01.01.2027), Gewalthilfeausführungsgesetz BW (01.01.2027), Herstellerabgabe auf Zuckergetränke (01.01.2028).
+- Nicht geändert, weil noch ohne Beleg: Mittelzusagen (E30) in Bund (58) und BW (39) bis zum Vorliegen des beschlossenen Haushalts 2027; EU-Rechtsakte (E40).
+
 ## 2026-12-29 (3)
 
 - Neu: Sachsen-Anhalt, 9. Wahlperiode (AfD, die einzige Regierungspartei), mit Gesamtprogramm, Mosaik und Updates; 255 Zusagen in 17 Vorhaben, Stand 29.12.2026: 10 erfüllt (3,9 %), 1 Frist verfehlt, 244 offen, davon 2 nicht erfüllbar (Rückführungsverträge, getrennte Pflegeausbildung). Die Regierung ist erst seit dem 08.12.2026 im Amt. Die übrigen Parlamente stehen weiter auf dem Stand 30.11.2026. Für die Kernversprechen gibt es keinen eigenen Wert, weil das Regierungsprogramm sich nicht selbst zusammenfasst.
