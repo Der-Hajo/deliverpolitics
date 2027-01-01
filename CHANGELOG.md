@@ -2,6 +2,10 @@
 
 Hier steht jede Änderung an der veröffentlichten Website mit Datum und einem Satz. Neueste Einträge zuerst. Inhaltliche und methodische Änderungen stehen zusätzlich im Abschnitt „Korrekturen“ der Seite „So messen wir“ bzw. im monatlichen Update.
 
+## 2027-01-01 (2)
+
+- Spotlight Dezember 2026 ergänzt („Drei Zusagen im Dezember wirksam“: aktive Cyberabwehr, Rettungsdienste, Freileitungen statt Erdkabel, alle CDU/CSU) mit Grafiken und Texten zum Teilen; die Startseite verlinkt darauf statt auf das Novemberspotlight. Keine Änderung an Daten oder Methodik.
+
 ## 2027-01-01 (1)
 
 - Dezember-Update, Stichtag 31.12.2026, für Bund, Baden-Württemberg und Rheinland-Pfalz; Sachsen-Anhalt bleibt auf dem Stand 29.12.2026. Bund: CDU/CSU 105 von 335 (31,3 %, vorher 102), SPD unverändert 66 von 174 (37,9 %). Neu erfüllt im Dezember: aktive Cyberabwehr (CDU-09-T20, ab 03.12.), Rettungsdienste/Notfallreform (CDU-19-T11, ab 18.12.), Freileitungen statt Erdkabel bei neuen Gleichstromvorhaben (CDU-03-T2, ab 22.12.). Baden-Württemberg (Grüne 31/218, CDU 29/255) und Rheinland-Pfalz (SPD 68/337, CDU 20/266) unverändert.

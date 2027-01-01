@@ -91,6 +91,38 @@
     }
   },
   {
+    "id": "2026-12",
+    "datum": "2027-01-01",
+    "monat": "Dezember 2026",
+    "stand": "2026-12",
+    "titel": "Drei Zusagen im Dezember wirksam",
+    "einleitung": "Im Dezember 2026 sind drei weitere Zusagen aus dem Wahlprogramm der CDU/CSU wirksam geworden. Bei der SPD im Bund kam im Dezember keine hinzu.",
+    "punkte": [
+      {
+        "tz": "CDU-09-T20",
+        "titel": "Aktive Cyberabwehr des Bundes",
+        "text": "Befugnisse von BSI, BKA und Bundespolizei gegen laufende Cyberangriffe. Gilt seit 03.12.2026."
+      },
+      {
+        "tz": "CDU-19-T11",
+        "titel": "Rettungsdienste gestärkt",
+        "text": "Notfallrettung ist ein eigener Leistungsbereich im SGB V. Gilt seit 18.12.2026."
+      },
+      {
+        "tz": "CDU-03-T2",
+        "titel": "Freileitungen statt Erdkabel",
+        "text": "Neue Gleichstromvorhaben werden als Freileitung geplant, Erdkabel nur noch für bisherige Vorhaben. Gilt seit 22.12.2026."
+      }
+    ],
+    "beitraege": {
+      "linkedin": "Versprochen. Gehalten?\n\nIm Dezember 2026 sind drei weitere Zusagen aus dem Wahlprogramm der CDU/CSU wirksam geworden:\n\n✅ Aktive Cyberabwehr des Bundes: Befugnisse von BSI, BKA und Bundespolizei gegen laufende Cyberangriffe (seit 03.12.2026).\n✅ Rettungsdienste gestärkt: Die Notfallrettung ist ein eigener Leistungsbereich im SGB V (seit 18.12.2026).\n✅ Freileitungen statt Erdkabel: Neue Gleichstromvorhaben werden als Freileitung geplant (seit 22.12.2026).\n\nStand des Delivery Index (31.12.2026): Die CDU/CSU hat 31 %, die SPD 38 % der Zusagen aus ihrem eigenen Wahlprogramm eingelöst.\n\nDeliverPolitics prüft jede Zusage gegen geltendes Recht und verlinkt den Beleg. Ein unabhängiges Projekt in der Beta-Phase – Feedback ist willkommen.\n\n👉 https://deliverpolitics.org/spotlight/2026-12.html\n\n#Wahlversprechen #Bundestag #Transparenz #Politik",
+      "instagram": "Versprochen. Gehalten? Im Dezember sind drei Zusagen aus dem Wahlprogramm der CDU/CSU wirksam geworden.\n\n✅ Aktive Cyberabwehr des Bundes\n✅ Rettungsdienste gestärkt\n✅ Freileitungen statt Erdkabel bei neuen Gleichstromvorhaben\n\nDelivery Index am 31.12.2026: CDU/CSU 31 %, SPD 38 % des eigenen Wahlprogramms umgesetzt. Jede Zusage mit Beleg auf deliverpolitics.org (Link in der Bio).\n\n#Wahlversprechen #Bundestag #Politik #Transparenz #Demokratie",
+      "story": "Link-Sticker auf: https://deliverpolitics.org/spotlight/2026-12.html",
+      "whatsapp": "Versprochen. Gehalten? Im Dezember wurden drei Wahlversprechen der CDU/CSU wirksam. Mit Belegen: https://deliverpolitics.org/spotlight/2026-12.html",
+      "status": "Versprochen. Gehalten? Mehr auf deliverpolitics.org"
+    }
+  },
+  {
     "id": "2026-11-bw",
     "parlament": "baden-wuerttemberg-18",
     "datum": "2026-12-02",
