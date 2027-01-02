@@ -2,6 +2,11 @@
 
 Hier steht jede Änderung an der veröffentlichten Website mit Datum und einem Satz. Neueste Einträge zuerst. Inhaltliche und methodische Änderungen stehen zusätzlich im Abschnitt „Korrekturen“ der Seite „So messen wir“ bzw. im monatlichen Update.
 
+## 2027-01-02 (3)
+
+- Spotlights: Die Texte zum Teilen (LinkedIn, Instagram, WhatsApp) sind für alle Monate neu geschrieben, in ganzen Sätzen und ohne Emojis.
+- Berichtigt: In den Texten zum Teilen für September und Oktober 2026 standen noch die Prozentwerte vor den Korrekturen (September SPD 35 statt 36 %, CDU/CSU 28 statt 30 %; Oktober CDU/CSU 28 statt 30 %). Seiten und Bilder zeigten bereits die richtigen Werte. Status und Daten ändern sich nicht.
+
 ## 2027-01-02 (2)
 
 - Neues Design für die ganze Website: Ein Kästchen ist eine Zusage, anklickbar bis zu Prüfmaßstab und Beleg. Farbe steht nur noch für den Stand und wird durch eine Form ergänzt (halb = beschlossen, Schrägstrich = gebrochen, leerer Rahmen = nicht erfüllbar). Flaggen und die Farben für Bund und Länder entfallen. Status, Werte, Prüfmaßstäbe, Belege und Datendownloads ändern sich nicht.

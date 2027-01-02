@@ -61,7 +61,7 @@ Weitere Programme in `tools/` (seit Dezember 2026):
 | `node tools/qa_dyn.js ../site-build` | Erzeugte Seiten im Browser prüfen: Handy-Breite, Konsolenfehler, Kontrast, Tastaturfokus, Anfragen an fremde Server (braucht Node.js und Playwright) |
 | `python3 tools/make_icons.py` | Website-Symbole in `tools/icon/` neu zeichnen, nur nötig, wenn sich das Zeichen ändert |
 
-Aufbau der Seiten: Ein Kästchen ist eine Zusage, die Farbe zeigt nur den Stand. Gestaltung und Bedienung liegen an einer Stelle (`tools/design/style.css`, `tools/design/app.js`) und gelten für alle Seiten; geändert wird dort, nicht in `assets/`. Neue Korrekturen kommen oben in `tools/texte/korrekturen.html`. Frühere Adressen (`spd.html`, `gesamtprogramm.html`, `mosaik.html`, `updates.html`, `themen.html` usw.) leiten auf die neuen Seiten weiter.
+Aufbau der Seiten: Ein Kästchen ist eine Zusage, die Farbe zeigt nur den Stand. Gestaltung und Bedienung liegen an einer Stelle (`tools/design/style.css`, `tools/design/app.js`) und gelten für alle Seiten; geändert wird dort, nicht in `assets/`. Neue Korrekturen kommen oben in `tools/texte/korrekturen.html`. Die Spotlights samt Texten zum Teilen stehen in `tools/daten/befunde.json`. Die Texte sind in ganzen Sätzen geschrieben, ohne Emojis und Gedankenstriche, mit höchstens zwei Hashtags; das Programm bricht ab, wenn ein Symbol vorkommt oder ein Prozentwert nicht zur Monatsreihe passt. Frühere Adressen (`spd.html`, `gesamtprogramm.html`, `mosaik.html`, `updates.html`, `themen.html` usw.) leiten auf die neuen Seiten weiter.
 
 ## Wie werden Änderungen veröffentlicht?
 
