@@ -59,7 +59,7 @@ Fassung Dezember 2026 (Änderungen vom 29.12.2026 stehen unter „Korrekturen“
 
 34. **Landesparlamente:** Es gilt E40 entsprechend: Maßnahmen, die Bund oder EU beschließen müssen, zählen ebenfalls. Zusagen zum eigenen Abstimmungsverhalten des Landes im Bundesrat zählen als Unterlassungszusage. Eine Bundesratsinitiative zählt als Handlung, wenn das Land sie zusagt („wir starten“); Bemühen („setzen uns ein“) zählt nicht (E39).
 
-35. **Zuständigkeit je Zusage:** Jede Zusage wird nach geltendem Recht einer Ebene zugeordnet: der eigenen Ebene des Parlaments, gemeinsam mit einer anderen Ebene, oder allein einer anderen Ebene (beim Landtag: allein Bund oder EU; beim Bundestag: allein EU oder Länder). Bei gemeinsamen Zusagen steht an der Zusage der Hinweis „Wer entscheidet?“ mit der Rechtsgrundlage. Offene Zusagen, die allein eine andere Ebene beschließen kann, erscheinen im Balken als „Nicht erfüllbar“. Status und Prozentwerte ändern sich dadurch nicht (E41).
+35. **Zuständigkeit je Zusage:** Jede Zusage wird nach geltendem Recht einer Ebene zugeordnet: der eigenen Ebene des Parlaments, gemeinsam mit einer anderen Ebene, oder allein einer anderen Ebene (beim Landtag: allein Bund oder EU; beim Bundestag: allein EU oder Länder). Bei gemeinsamen Zusagen steht an der Zusage der Hinweis „Wer entscheidet?“ mit der Rechtsgrundlage. Offene Zusagen, die allein eine andere Ebene beschließen kann, erscheinen in der Übersicht als „Nicht erfüllbar“. Status und Prozentwerte ändern sich dadurch nicht (E41).
 
 ### 6. Offene Fragen der Beta
 - Vorhersehbarkeit von Koalitionen; Programme als Verhandlungspositionen; unvorhersehbare Blockaden (E18).
@@ -465,7 +465,7 @@ Enthält ein Satz neben einem Ziel eine Handlungszusage, zählt diese.
 **Beschluss (Hajo, 25.12.2026):**
 1. Jede Zusage wird einer Ebene zugeordnet: Land, Land und Bund oder EU gemeinsam, oder allein Bund oder EU. Maßgeblich ist das geltende Recht; außerhalb von „Land“ wird die Rechtsgrundlage genannt.
 2. Im Zweifel gilt die Zusage als Landeszusage; wirken Bund oder EU mit, gilt sie als gemeinsam.
-3. Den Abschnitt „Nicht erfüllbar“ im Balken erhält nur eine offene Zusage, die allein Bund oder EU beschließen können und das Land nach geltendem Recht nicht selbst beschließen kann. Beschließt die zuständige Ebene die Maßnahme nach dem Wahltag, wird sie nach E40 „erfüllt“.
+3. Als „Nicht erfüllbar“ gekennzeichnet wird nur eine offene Zusage, die allein Bund oder EU beschließen können und das Land nach geltendem Recht nicht selbst beschließen kann. Beschließt die zuständige Ebene die Maßnahme nach dem Wahltag, wird sie nach E40 „erfüllt“.
 4. Eigene Handlungen des Landes im Bundesrat (Initiative, Abstimmung) liegen beim Land (E39 Nr. 2 und 3). Beim Land liegt der Bundesrat damit auf der eigenen Ebene; beim Bund begründet er keine Gemeinsamkeit (Nr. 7).
 5. Die Zuordnung ändert keinen Status und keinen Prozentwert.
 

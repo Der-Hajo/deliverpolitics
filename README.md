@@ -28,15 +28,15 @@ Dieses Repository enthält die **fertig erzeugte, öffentliche Website** (statis
 | Ordner/Datei | Inhalt |
 |---|---|
 | `index.html` und weitere `*.html` | Seiten der Website |
-| `bund-21/` | Index Bund, 21. Wahlperiode (Gesamtprogramm, Kernversprechen, Updates, Vorhaben) |
-| `baden-wuerttemberg-18/` | Index Baden-Württemberg, 18. Wahlperiode (Gesamtprogramm, Updates, Vorhaben) |
-| `sachsen-anhalt-9/` | Index Sachsen-Anhalt, 9. Wahlperiode (Gesamtprogramm, Mosaik, Updates, Vorhaben); nur die AfD wird gemessen |
-| `rheinland-pfalz-19/` | Index Rheinland-Pfalz, 19. Wahlperiode (Gesamtprogramm, Themen, Mosaik, Updates, Vorhaben) |
+| `bund-21/` | Index Bund, 21. Wahlperiode (Überblick, alle Zusagen, Verlauf, Kernversprechen, Vorhaben) |
+| `baden-wuerttemberg-18/` | Index Baden-Württemberg, 18. Wahlperiode (Überblick, alle Zusagen, Verlauf, Vorhaben) |
+| `sachsen-anhalt-9/` | Index Sachsen-Anhalt, 9. Wahlperiode (Überblick, alle Zusagen, Verlauf, Vorhaben); nur die AfD wird gemessen |
+| `rheinland-pfalz-19/` | Index Rheinland-Pfalz, 19. Wahlperiode (Überblick, alle Zusagen, Verlauf, Kernversprechen, Vorhaben) |
 | `spotlight/` | Monatliche Schlaglichter |
 | `daten/` | Datendownloads (CSV) |
 | `programme/` | Kopien der Wahlprogramme als PDF (zur Nachprüfbarkeit); Länder unter `programme/laender/` |
-| `assets/` | Stylesheets, Skripte, Bilder |
-| `tools/` | Programm, das die Seiten erzeugt (`build_site.py`), mit allen Eingabedaten (`tools/daten/`) und dem Regelwerk (`entscheidungen.md`) |
+| `assets/` | Gestaltung (`style.css`), Skript (`app.js`), Schrift Archivo mit Lizenz, Bilder |
+| `tools/` | Programm, das die Seiten erzeugt (`build_site.py`), mit allen Eingabedaten (`tools/daten/`) dem Regelwerk (`entscheidungen.md`), der Gestaltung (`tools/design/`) und festen Texten (`tools/texte/`, darunter die Liste der Korrekturen) |
 | `CNAME` | Eintrag für die Domain deliverpolitics.org |
 | [`CHANGELOG.md`](CHANGELOG.md) | Änderungen an der Website mit Datum |
 
@@ -44,13 +44,13 @@ Das Programm, das die Seiten erzeugt, und seine Eingabedaten liegen seit Novembe
 
 ## Wie wird die Website erzeugt?
 
-Mit Python 3 und den Paketen `markdown` und `Pillow` (für die Vorschaubilder), im Repo-Ordner:
+Mit Python 3 und den Paketen `markdown` und `Pillow` (für die Vorschau- und Spotlight-Bilder), im Repo-Ordner:
 
 ```
-python3 tools/build_site.py --stand 2026-11 --out ../site-build
+python3 tools/build_site.py --stand 2026-12 --stand-parlament sachsen-anhalt-9=2026-12 --stichtag sachsen-anhalt-9=2026-12-29 --out ../site-build
 ```
 
-`--stand` ist der letzte ausgewiesene Monat. Der Zielordner muss außerhalb des Repos liegen; er wird vor jedem Lauf gelöscht. Danach wird sein Inhalt in den Repo-Ordner übernommen (ohne `tools/`, `CNAME`, `README.md`, `CHANGELOG.md`). Welche Parlamente erzeugt werden, steht in `tools/daten/parlamente.csv` (Status „aktiv“).
+`--stand` ist der letzte ausgewiesene Monat; `--stand-parlament` und `--stichtag` setzen ihn für ein einzelnes Parlament. Das Programm bricht ab, wenn die gezählten Zusagen von der Monatsreihe abweichen. Der Zielordner muss außerhalb des Repos liegen; er wird vor jedem Lauf gelöscht. Danach wird sein Inhalt in den Repo-Ordner übernommen (ohne `tools/`, `CNAME`, `README.md`, `CHANGELOG.md`). Welche Parlamente erzeugt werden, steht in `tools/daten/parlamente.csv` (Status „aktiv“).
 
 Weitere Programme in `tools/` (seit Dezember 2026):
 
@@ -58,8 +58,10 @@ Weitere Programme in `tools/` (seit Dezember 2026):
 |---|---|
 | `python3 tools/data_build.py --bis 2026-11` | Monatsreihe berechnen (`kpi_history.csv`, `item_history.csv`) und Daten prüfen; mit `--feststellen` wird der letzte Monat eingefroren |
 | `python3 tools/qa_static.py ../site-build` | Erzeugte Seiten prüfen: Links, Anker, IDs, Überschriften, Titel (braucht `beautifulsoup4`) |
-| `node tools/qa_dyn.js ../site-build` | Erzeugte Seiten im Browser prüfen: Handy-Breite, Konsolenfehler, Kontrast, Tastaturfokus (braucht Node.js und Playwright) |
-| `python3 tools/make_icons.py` | Ersatz-Icons erzeugen, nur falls die Originale in `tools/icon/` fehlen |
+| `node tools/qa_dyn.js ../site-build` | Erzeugte Seiten im Browser prüfen: Handy-Breite, Konsolenfehler, Kontrast, Tastaturfokus, Anfragen an fremde Server (braucht Node.js und Playwright) |
+| `python3 tools/make_icons.py` | Website-Symbole in `tools/icon/` neu zeichnen, nur nötig, wenn sich das Zeichen ändert |
+
+Aufbau der Seiten: Ein Kästchen ist eine Zusage, die Farbe zeigt nur den Stand. Gestaltung und Bedienung liegen an einer Stelle (`tools/design/style.css`, `tools/design/app.js`) und gelten für alle Seiten; geändert wird dort, nicht in `assets/`. Neue Korrekturen kommen oben in `tools/texte/korrekturen.html`. Frühere Adressen (`spd.html`, `gesamtprogramm.html`, `mosaik.html`, `updates.html`, `themen.html` usw.) leiten auf die neuen Seiten weiter.
 
 ## Wie werden Änderungen veröffentlicht?
 
