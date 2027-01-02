@@ -2,6 +2,10 @@
 
 Hier steht jede Änderung an der veröffentlichten Website mit Datum und einem Satz. Neueste Einträge zuerst. Inhaltliche und methodische Änderungen stehen zusätzlich im Abschnitt „Korrekturen“ der Seite „So messen wir“ bzw. im monatlichen Update.
 
+## 2027-01-02
+
+- Sachsen-Anhalt, VI.7 (Stellen bei der Polizei): Der Prüfmaßstab nennt jetzt ausdrücklich den Frauenvorrang bei gleichwertiger Qualifikation (§§ 4 und 5 Frauenfördergesetz) als Quote; die Zusage ist damit eine Handlungszusage. Status und Werte ändern sich nicht.
+
 ## 2027-01-01 (2)
 
 - Spotlight Dezember 2026 ergänzt („Drei Zusagen im Dezember wirksam“: aktive Cyberabwehr, Rettungsdienste, Freileitungen statt Erdkabel, alle CDU/CSU) mit Grafiken und Texten zum Teilen; die Startseite verlinkt darauf statt auf das Novemberspotlight. Keine Änderung an Daten oder Methodik.
