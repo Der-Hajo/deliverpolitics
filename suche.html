@@ -3,48 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zusagen suchen – DeliverPolitics</title>
-<meta name="description" content="Zusagen suchen – DeliverPolitics – Delivery Index, Stand 31.12.2026.">
+<title>Suche – DeliverPolitics</title>
+<meta name="description" content="Suche in allen 1840 Zusagen der Wahlprogramme aus Bund und Ländern, mit Filter nach Parlament, Partei und Stand.">
 <link rel="canonical" href="https://deliverpolitics.org/suche.html">
-
 <meta name="author" content="Hajo Warmbier">
+<meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DeliverPolitics">
 <meta property="og:locale" content="de_DE">
-<meta property="og:title" content="Zusagen suchen – DeliverPolitics">
-<meta property="og:description" content="Zusagen suchen – DeliverPolitics – Delivery Index, Stand 31.12.2026.">
+<meta property="og:title" content="Suche – DeliverPolitics">
+<meta property="og:description" content="Suche in allen 1840 Zusagen der Wahlprogramme aus Bund und Ländern, mit Filter nach Parlament, Partei und Stand.">
 <meta property="og:url" content="https://deliverpolitics.org/suche.html">
 <meta property="og:image" content="https://deliverpolitics.org/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Delivery Index, Stand 31.12.2026: SPD 38 %, CDU/CSU 31 %">
+<meta property="og:image:alt" content="Deutscher Bundestag, Stand 31.12.2026: SPD 38 % der Zusagen erfüllt, CDU/CSU 31 % der Zusagen erfüllt">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=564bf5eb">
+<script>document.documentElement.className="js"</script>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-<div class="beta"><div><span class="tag">BETA</span><span>Methodik in Erprobung</span><a href="projekt.html#feedback">Feedback geben</a></div></div>
-<div class="wrap"><header class="top"><a href="index.html" class="brand serif">DELIVERPOLITICS</a><nav class="main" aria-label="Hauptnavigation"><a href="index.html">Aktuell</a><a href="bund-21/index.html">Bund</a><a href="laender.html">Länder</a><a href="so-messen-wir.html">So messen wir</a><a href="projekt.html">Projekt</a></nav></header></div>
-<main id="inhalt" class="wrap">
-<section class="khead" style="grid-template-columns:1fr"><div class="kh1"><h1 class="h48">Zusagen suchen</h1>
-<p class="lead" style="margin:0">Suche in allen Zusagen der Wahlprogramme, im Bund und in Baden-Württemberg. Du kannst nach Partei und Stand filtern.</p></div></section>
-<div class="suche" id="suche" data-quellen="[{&quot;id&quot;: &quot;bund-21&quot;, &quot;name&quot;: &quot;Bundestag&quot;, &quot;json&quot;: &quot;bund-21/mosaik.json&quot;}, {&quot;id&quot;: &quot;baden-wuerttemberg-18&quot;, &quot;name&quot;: &quot;Landtag Baden-Württemberg&quot;, &quot;json&quot;: &quot;baden-wuerttemberg-18/mosaik.json&quot;}, {&quot;id&quot;: &quot;rheinland-pfalz-19&quot;, &quot;name&quot;: &quot;Landtag Rheinland-Pfalz&quot;, &quot;json&quot;: &quot;rheinland-pfalz-19/mosaik.json&quot;}, {&quot;id&quot;: &quot;sachsen-anhalt-9&quot;, &quot;name&quot;: &quot;Landtag Sachsen-Anhalt&quot;, &quot;json&quot;: &quot;sachsen-anhalt-9/mosaik.json&quot;}]">
-<p class="mlade" role="status">Die Zusagen werden geladen …</p>
-<noscript><p class="note2">Die Suche braucht JavaScript. Alle Zusagen stehen auch als Listen bei den Parteien und Themen: <a href="bund-21/index.html">Bund</a>.</p></noscript>
-<div class="sbedien" hidden>
-<form id="s-form" role="search"><label for="s-q" class="sr">Suche in allen Zusagen</label><input type="search" id="s-q" placeholder="z. B. Rente, Bürgergeld, Bundeswehr" autocomplete="off"></form>
-<div class="sgrp"><span id="s-l1">Parlament</span><div class="tchips" id="s-par" role="group" aria-labelledby="s-l1"></div></div>
-<div class="sgrp"><span id="s-l2">Partei</span><div class="tchips" id="s-partei" role="group" aria-labelledby="s-l2"></div></div>
-<div class="sgrp"><span id="s-l3">Stand</span><div class="tchips" id="s-status" role="group" aria-labelledby="s-l3"></div></div>
-<p id="s-count" role="status" aria-live="polite"></p>
-<ol id="s-liste"></ol>
-<p><button type="button" class="sbtn" id="s-mehr" hidden>Weitere anzeigen</button></p>
-</div></div>
+<div class="w">
+<header class="top"><a class="logo" href="index.html"><span class="lm" aria-hidden="true"><i class="e"></i><i class="e"></i><i class="e"></i><i class="o"></i></span>DeliverPolitics</a><a class="beta" href="projekt.html#feedback">Beta, Feedback geben</a><nav class="main" aria-label="Hauptnavigation"><a href="bund-21/index.html">Bund</a><a href="laender.html">Länder</a><a href="neu.html">Neu</a><a href="so-messen-wir.html">So messen wir</a><a href="suche.html" aria-current="page">Suche</a></nav></header>
+<main id="inhalt" tabindex="-1">
+<h1>Suche</h1><p class="sub">Durchsuche alle Zusagen aus Bund und Ländern.</p><div id="liste" data-par="bund-21 baden-wuerttemberg-18 rheinland-pfalz-19 sachsen-anhalt-9"><p class="lade" role="status">Die Zusagen werden geladen.</p>
+<div class="stat"><p class="empty">Die Suche braucht JavaScript. Alle Zusagen stehen auch als Listen bereit:</p><ul class="fl"><li><a href="bund-21/zusagen.html">Bundestag</a></li><li><a href="baden-wuerttemberg-18/zusagen.html">Baden-Württemberg</a></li><li><a href="rheinland-pfalz-19/zusagen.html">Rheinland-Pfalz</a></li><li><a href="sachsen-anhalt-9/zusagen.html">Sachsen-Anhalt</a></li></ul></div></div>
 </main>
-<footer class="foot">Unabhängig · werbefrei · <a href="projekt.html#offenlegung">Offenlegung</a> · <a href="projekt.html#ki">Erstellt mit Unterstützung von KI</a> · <a href="spotlight.html">Alle Spotlights</a> · <a href="daten.html">Daten (CSV)</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
-<script src="assets/suche.js" defer></script>
+<footer><p>Unabhängig und werbefrei. Ein Privatprojekt von Hajo Warmbier, <a href="projekt.html#ki">erstellt mit Unterstützung von KI</a>.</p>
+<p class="fl"><a href="projekt.html">Projekt und Offenlegung</a><a href="spotlight.html">Spotlights</a><a href="teilen.html">Zahlen zum Teilen</a><a href="daten.html">Daten (CSV)</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></p></footer>
+</div>
+<script src="assets/app.js?v=d3ada72a" defer></script>
 </body>
 </html>

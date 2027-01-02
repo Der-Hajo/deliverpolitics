@@ -1,7 +1,8 @@
 // DeliverPolitics – Browserprüfung der erzeugten Website: node tools/qa_dyn.js <site-ordner>  (braucht Node.js und Playwright)
+// Öffnet jede Seite über einen lokalen Webserver (das Skript lädt Daten, das geht nicht über file://), vier Seiten gleichzeitig.
 // Prüft: seitliches Scrollen bei 375 px, Konsolenfehler, Farbkontrast (WCAG AA), Tastaturfokus.
 const { chromium } = require('playwright');
-const fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path'), http = require('http');
 const OUT = process.argv[2];
 const pages = [];
 (function walk(d){ for (const f of fs.readdirSync(d)) { const p = path.join(d,f); if (fs.statSync(p).isDirectory()) walk(p); else if (f.endsWith('.html') && !fs.readFileSync(p, 'utf8').includes('http-equiv="refresh"')) pages.push(p); } })(OUT);
@@ -25,21 +26,28 @@ const contrastJS = () => {
   }
   return out;
 };
+const TYP = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
+const server = http.createServer((q, r) => fs.readFile(path.join(OUT, decodeURIComponent(q.url.split('?')[0])), (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': TYP[path.extname(q.url.split('?')[0])] || 'application/octet-stream' }); r.end(e ? '' : d); }));
 (async () => {
-  const b = await chromium.launch();
-  const desk = await b.newPage({ viewport: { width: 1280, height: 900 } });
-  const mob = await b.newPage({ viewport: { width: 375, height: 800 } });
-  const errs = []; desk.on('console', m => { if (m.type()==='error') errs.push(m.text()); }); desk.on('pageerror', e => errs.push(String(e)));
-  const overflow = [], contrast = {};
-  for (const p of pages) {
-    const url = 'file://' + p, rel = path.relative(OUT, p);
-    await desk.goto(url);
-    for (const c of await desk.evaluate(contrastJS)) (contrast[c] = contrast[c] || []).push(rel);
-    await mob.goto(url);
-    const w = await mob.evaluate(() => document.documentElement.scrollWidth);
-    if (w > 376) overflow.push(`${rel}: ${w}px`);
-  }
-  await desk.goto('file://' + path.join(OUT, 'index.html'));
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const BASIS = `http://127.0.0.1:${server.address().port}/`, b = await chromium.launch();
+  const errs = [], overflow = [], contrast = {}, fremd = new Set(), rest = [...pages];
+  const neu = async (width, height) => { const p = await b.newPage({ viewport: { width, height } });
+    p.on('console', m => { if (m.type() === 'error') errs.push(p.url().replace(BASIS, '') + ': ' + m.text()); }); p.on('pageerror', e => errs.push(p.url().replace(BASIS, '') + ': ' + e));
+    p.on('request', q => { if (!q.url().startsWith(BASIS) && !q.url().startsWith('data:')) fremd.add(q.url()); }); return p; };
+  await Promise.all([1, 2, 3, 4].map(async () => {
+    const desk = await neu(1280, 900), mob = await neu(375, 800);
+    for (let p; (p = rest.shift());) {
+      const rel = path.relative(OUT, p).replace(/\\/g, '/'), url = BASIS + rel;
+      await desk.goto(url); if (/(zusagen|suche)\.html$/.test(rel)) await desk.waitForSelector('#liste .hits');
+      for (const c of await desk.evaluate(contrastJS)) (contrast[c] = contrast[c] || []).push(rel);
+      await mob.goto(url); if (/(zusagen|suche)\.html$/.test(rel)) await mob.waitForSelector('#liste .hits');
+      const w = await mob.evaluate(() => document.documentElement.scrollWidth);
+      if (w > 376) overflow.push(`${rel}: ${w}px`);
+    }
+  }));
+  const desk = await neu(1280, 900);
+  await desk.goto(BASIS + 'index.html');
   const foc = [];
   for (let i = 0; i < 6; i++) { await desk.keyboard.press('Tab'); foc.push(await desk.evaluate(() => { const a = document.activeElement, cs = getComputedStyle(a); return `${a.tagName} outline=${cs.outlineStyle}/${cs.outlineWidth}`; })); }
   console.log('Seiten geprüft:', pages.length);
@@ -48,5 +56,6 @@ const contrastJS = () => {
   const ck = Object.keys(contrast); console.log('Kontrastprobleme:', ck.length ? '' : 'keine');
   for (const k of ck) console.log('  ', k, '→', contrast[k].length, 'Seiten, z. B.', contrast[k][0]);
   console.log('Fokusfolge (Tab):'); foc.forEach(f => console.log('  ', f));
-  await b.close();
+  console.log('Anfragen an fremde Server:', fremd.size ? [...fremd] : 'keine');
+  await b.close(); server.close();
 })();

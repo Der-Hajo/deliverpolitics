@@ -2,7 +2,15 @@
 
 Hier steht jede Änderung an der veröffentlichten Website mit Datum und einem Satz. Neueste Einträge zuerst. Inhaltliche und methodische Änderungen stehen zusätzlich im Abschnitt „Korrekturen“ der Seite „So messen wir“ bzw. im monatlichen Update.
 
-## 2027-01-02
+## 2027-01-02 (2)
+
+- Neues Design für die ganze Website: Ein Kästchen ist eine Zusage, anklickbar bis zu Prüfmaßstab und Beleg. Farbe steht nur noch für den Stand und wird durch eine Form ergänzt (halb = beschlossen, Schrägstrich = gebrochen, leerer Rahmen = nicht erfüllbar). Flaggen und die Farben für Bund und Länder entfallen. Status, Werte, Prüfmaßstäbe, Belege und Datendownloads ändern sich nicht.
+- Aufbau: kürzere Startseite; je Parlament „Überblick“, „Alle Zusagen“ (Filter nach Partei, Stand, Thema, Kapitel) und „Verlauf“; neue Seite „Neu“ mit allen Änderungen aller Parlamente, darin auch verfehlte Fristen und Brüche, die in den bisherigen Update-Listen fehlten.
+- Frühere Adressen der Parteilisten, Gesamtprogramm-, Mosaik-, Themen- und Update-Seiten leiten auf die neuen Seiten weiter (weicht von der Entscheidung vom 21.10.2026 ab, keine Weiterleitungen anzulegen). `mosaik.json` je Parlament entfällt, an seine Stelle tritt `zusagen.json`.
+- Spotlight-Grafiken, Vorschaubild und Symbole im neuen Design neu erzeugt, Zahlen unverändert. Schrift „Archivo“ (SIL Open Font License) wird von der eigenen Domain geladen, nicht von fremden Servern.
+- E41: zwei Formulierungen zur Darstellung angepasst („in der Übersicht“ statt „im Balken“), Regel unverändert. Ein falscher Link in der Korrekturliste zu den Kernversprechen Rheinland-Pfalz berichtigt.
+
+## 2027-01-02 (1)
 
 - Sachsen-Anhalt, VI.7 (Stellen bei der Polizei): Der Prüfmaßstab nennt jetzt ausdrücklich den Frauenvorrang bei gleichwertiger Qualifikation (§§ 4 und 5 Frauenfördergesetz) als Quote; die Zusage ist damit eine Handlungszusage. Status und Werte ändern sich nicht.
 
