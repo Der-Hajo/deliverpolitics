@@ -551,6 +551,10 @@ def lauf(MONTH, OUT):
         BT = [("linkedin", "LinkedIn", "Das Vorschaubild erscheint automatisch, oder Querformat anhängen", "quer"), ("instagram", "Instagram", "Mit dem quadratischen Bild; Links sind in Beiträgen nicht klickbar", "quadrat"),
               ("story", "Instagram-Story", "Mit dem Hochformat", "story"), ("whatsapp", "WhatsApp", "Das Vorschaubild erscheint automatisch", ""), ("status", "WhatsApp-Status", "Mit dem Hochformat", "story")]
         bt = b.get("beitraege") or {}
+        for k, x in bt.items():  # Hajo, 02.01.2027: keine Symbole, keine Gedankenstriche; Prozentwerte müssen zur Monatsreihe passen
+            if re.search("[\u2013\u2014\u2190-\u21ff\u2300-\u2bff\ufe0f\U0001f000-\U0001faff]", x): raise SystemExit(f'Spotlight {b["id"]}, {k}: Der Text enthält ein Symbol oder einen Gedankenstrich.')
+            falsch = {int(n) for n in re.findall(r"(\d+)\s%", x)} - {int(kh[(p["index_id"], b["stand"])]["actual"]) for p in parteien}
+            if falsch: raise SystemExit(f'Spotlight {b["id"]}, {k}: {falsch} % passt nicht zur Monatsreihe.')
         texte = "".join(f'<div class="teil"><label for="t-{k}"><b>{n}</b> {e(hin)}</label><textarea id="t-{k}" readonly rows="{min(20, sum(1 + len(x) // 95 for x in bt[k].split(chr(10))) + 1)}">{e(bt[k])}</textarea>'
                         + (f'<a class="small" href="~/spotlight/{b["id"]}-{bild}.png" download>Bild herunterladen</a>' if bild else "") + "</div>" for k, n, hin, bild in BT if bt.get(k))
         seite(OUT, f'spotlight/{b["id"]}.html', f'Spotlight {b["monat"]}: {b["titel"]}', f'Spotlight {b["monat"]}: {b["einleitung"]}',
